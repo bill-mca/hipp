@@ -13,7 +13,7 @@ Library to pre-process scanned historical images for Structure from Motion (SfM)
 
 #### Fiducial Marker Detection 
 - Built-in application to create fiducial marker templates
-- OpenCV template matching to detect fiducial marker coordinates
+- OpenCV template matching to detect fiducial marker coordinates ([how it works](./docs/fiducial-template-matching.md))
 - Fiducial markers are detected at sub-pixel precision
 - Can detect 4 midside and/or 4 corner fiducials
 - Replaces poor matches with np.nan based on threshold
