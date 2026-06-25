@@ -1,0 +1,29 @@
+{
+  "_comment": "Worked CAC80 config for evaluate_hipp.py (T53). Williamson Eagle 9 cone, 1955-11-03, ~16068x16074 raw scans from ~/hap-frames/CAC/CAC80/. Coordinates were placed by eye on reference frame 5010 (see docs/hipp-cac80-evaluation.md). Corner fiducials are the trustworthy set; midside is included so the tool can show the contrast and the all-8 case.",
+  "frames": [
+    "~/hap-frames/CAC/CAC80/CAC80_frame5008.tif",
+    "~/hap-frames/CAC/CAC80/CAC80_frame5009.tif",
+    "~/hap-frames/CAC/CAC80/CAC80_frame5010.tif",
+    "~/hap-frames/CAC/CAC80/CAC80_frame5011.tif",
+    "~/hap-frames/CAC/CAC80/CAC80_frame5012.tif",
+    "~/hap-frames/CAC/CAC80/CAC80_frame5013.tif"
+  ],
+  "reference": "~/hap-frames/CAC/CAC80/CAC80_frame5010.tif",
+  "fiducials": {
+    "corner": {
+      "tl": [650, 600],
+      "tr": [15470, 690],
+      "br": [15405, 15460],
+      "bl": [495, 15417]
+    },
+    "midside": {
+      "left": [627, 7999],
+      "top": [8063, 615],
+      "right": [15432, 8074],
+      "bottom": [7989, 15439]
+    }
+  },
+  "corner_half": 400,
+  "midside_buffer": 250,
+  "position_reject_px": 150
+}

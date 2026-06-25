@@ -1,0 +1,34 @@
+{
+  "_comment": "SO345 MID-SIDE config for evaluate_hipp.py. NOTE: this is the FALLBACK set — SO345's better fiducials are the corner X-crosses (see example_config_so345_corners.json and docs/hipp-so345-evaluation.md). 1980 urban survey, camera null in GA metadata, ~20640x19721 16-bit scans from ~/hap-frames/SO/SO345/. The mid-side mark is a wedge/spike apex poking into the black rebate at each edge midpoint; it is point-like and sits mid-rebate (not at the inner edge), so use midside_template=box. It also sits on a long straight rebate edge, so without a tight window its along-edge coordinate runs away (46/64 rejected) — hence search_margin_px. Apex coords placed by eye on reference frame 080.",
+  "frames": [
+    "~/hap-frames/SO/SO345/SO345_frame028.tif",
+    "~/hap-frames/SO/SO345/SO345_frame029.tif",
+    "~/hap-frames/SO/SO345/SO345_frame030.tif",
+    "~/hap-frames/SO/SO345/SO345_frame031.tif",
+    "~/hap-frames/SO/SO345/SO345_frame032.tif",
+    "~/hap-frames/SO/SO345/SO345_frame079.tif",
+    "~/hap-frames/SO/SO345/SO345_frame080.tif",
+    "~/hap-frames/SO/SO345/SO345_frame081.tif",
+    "~/hap-frames/SO/SO345/SO345_frame082.tif",
+    "~/hap-frames/SO/SO345/SO345_frame083.tif",
+    "~/hap-frames/SO/SO345/SO345_frame112.tif",
+    "~/hap-frames/SO/SO345/SO345_frame113.tif",
+    "~/hap-frames/SO/SO345/SO345_frame114.tif",
+    "~/hap-frames/SO/SO345/SO345_frame115.tif",
+    "~/hap-frames/SO/SO345/SO345_frame116.tif",
+    "~/hap-frames/SO/SO345/SO345_frame117.tif"
+  ],
+  "reference": "~/hap-frames/SO/SO345/SO345_frame080.tif",
+  "fiducials": {
+    "midside": {
+      "left":   [1140, 9850],
+      "top":    [10815, 210],
+      "right":  [20405, 9850],
+      "bottom": [10770, 19480]
+    }
+  },
+  "midside_template": "box",
+  "midside_half": 120,
+  "search_margin_px": 200,
+  "position_reject_px": 150
+}

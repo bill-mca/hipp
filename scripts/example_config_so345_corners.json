@@ -1,0 +1,32 @@
+{
+  "_comment": "SO345 CORNER fiducials. Correction to the earlier 'mid-side only' finding: SO345 DOES have corner fiducials — a white diagonal X (saltire) cross set in the black film rebate near each corner (the earlier 900px unstretched corner crops were too small and too dark to show them). The X is a localized 2D feature in a flat black field, so unlike the mid-side wedge apex it has no along-edge translational symmetry and should match cleanly in HIPP's wide quarter-frame windows (no tight search window needed). Coords placed by eye on reference frame 080 with CLAHE stretch. This config also carries the mid-side wedges so evaluate_hipp.py reports corner4 vs midside4 vs all8.",
+  "frames": [
+    "~/hap-frames/SO/SO345/SO345_frame028.tif",
+    "~/hap-frames/SO/SO345/SO345_frame029.tif",
+    "~/hap-frames/SO/SO345/SO345_frame030.tif",
+    "~/hap-frames/SO/SO345/SO345_frame031.tif",
+    "~/hap-frames/SO/SO345/SO345_frame032.tif",
+    "~/hap-frames/SO/SO345/SO345_frame079.tif",
+    "~/hap-frames/SO/SO345/SO345_frame080.tif",
+    "~/hap-frames/SO/SO345/SO345_frame081.tif",
+    "~/hap-frames/SO/SO345/SO345_frame082.tif",
+    "~/hap-frames/SO/SO345/SO345_frame083.tif",
+    "~/hap-frames/SO/SO345/SO345_frame112.tif",
+    "~/hap-frames/SO/SO345/SO345_frame113.tif",
+    "~/hap-frames/SO/SO345/SO345_frame114.tif",
+    "~/hap-frames/SO/SO345/SO345_frame115.tif",
+    "~/hap-frames/SO/SO345/SO345_frame116.tif",
+    "~/hap-frames/SO/SO345/SO345_frame117.tif"
+  ],
+  "reference": "~/hap-frames/SO/SO345/SO345_frame080.tif",
+  "fiducials": {
+    "corner": {
+      "tl": [1955, 950],
+      "tr": [19660, 975],
+      "br": [19585, 18755],
+      "bl": [1865, 18695]
+    }
+  },
+  "corner_half": 400,
+  "position_reject_px": 150
+}

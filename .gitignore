@@ -130,3 +130,6 @@ dmypy.json
 
 #Macos files
 **.DS_Store
+
+# Local working data (eval outputs, raw images, previews)
+workspace/
