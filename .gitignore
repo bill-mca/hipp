@@ -133,3 +133,10 @@ dmypy.json
 
 # Local working data (eval outputs, raw images, previews)
 workspace/
+
+# Fiducial Studio (web UI): deps, build output, runtime cache + saved attempts
+fidstudio/frontend/node_modules/
+fidstudio/frontend/dist/
+fidstudio/cache/
+fidstudio/workspace/
+fidstudio/.runtime/
