@@ -18,7 +18,7 @@ detection quality across a whole image set in seconds:
 Consumes the config + results.json that evaluate_hipp.py wrote (it does NOT
 re-run detection -- it draws what the matcher already found). Only needs
 opencv-python + numpy + hipp (for the same CLAHE/stretch the matcher saw).
-Part of the T53 toolkit; see docs/hipp-new-imageset-runbook.md.
+Part of the T53 toolkit.
 
 Examples
 --------

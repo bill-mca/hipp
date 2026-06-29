@@ -8,8 +8,7 @@ fiducials, corner fiducials, or both, and what style each mark is (dark-on-light
 vs cross-on-bright-patch vs cross-on-terrain). With --reticle it drops a cross-hair
 at a guessed (x,y) to help refine a fiducial coordinate by eye.
 
-Only needs opencv-python + numpy (no HIPP). Part of the T53 toolkit; see
-docs/hipp-new-imageset-runbook.md.
+Only needs opencv-python + numpy (no HIPP). Part of the T53 toolkit.
 
 Examples
 --------

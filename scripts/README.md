@@ -6,10 +6,9 @@ detect fiducials and recover a stable principal point on a GA image cohort,
 (T54) or per-cone self-calibration (T55).
 
 Read the evidence first: [`docs/hipp-cac80-evaluation.md`](../../docs/hipp-cac80-evaluation.md).
-Follow the procedure: [`docs/hipp-new-imageset-runbook.md`](../../docs/hipp-new-imageset-runbook.md).
 
 These run on **hectar** (raw scans + gdal are local). `evaluate_hipp.py` imports
-`hipp`, so run it inside the HIPP venv from the runbook (§1). `preview_fiducials.py`
+`hipp`, so run it inside the HIPP venv. `preview_fiducials.py`
 needs only `opencv-python` + `numpy`.
 
 | tool | needs HIPP venv? | purpose |
@@ -28,7 +27,7 @@ Both scripts print full usage with `--help`.
 # 1. inspect the layout
 python preview_fiducials.py --frame ~/hap-frames/CAC/CAC80/CAC80_frame5010.tif --out /tmp/preview
 
-# 2. evaluate (inside the HIPP venv — see runbook §1)
+# 2. evaluate (inside the HIPP venv)
 python evaluate_hipp.py --config example_config_cac80.json --out /tmp/hipp_eval
 ```
 

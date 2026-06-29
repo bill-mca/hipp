@@ -11,7 +11,7 @@ with the two cohort-appropriate fixes found in T53:
 
 Evaluates whichever fiducial groups the config provides (corner, midside) plus the
 combined all-8 config, reports principal-point repeatability, and writes QC
-overlays. Run inside the HIPP venv (see docs/hipp-new-imageset-runbook.md).
+overlays. Run inside the HIPP venv.
 
 The detection / scoring logic lives in fidstudio/backend/engine.py so that this CLI
 and the Fiducial Studio web UI share one implementation; this file is a thin wrapper.

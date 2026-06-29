@@ -3,7 +3,7 @@
 A local web UI for defining and testing fiducial-mark templates on GA historical
 aerial scans — fast enough to blast through many image sets in one sitting. It
 replaces the hand-edited JSON + `preview_fiducials.py --reticle` + notebook loop
-(see `../hipp-new-imageset-runbook.md`) with an interactive workflow:
+with an interactive workflow:
 
 **survey → define a template by selecting a region → post-process it → test on
 held-out frames → full-cohort QA → compare attempts → pick a winner → export.**
@@ -57,7 +57,7 @@ Open http://localhost:5173. Image sets are discovered under `~/hap-frames`
 7. **Compare** attempts (left rail → compare): sort by best RMS, eyeball overlays,
    **set winner**, **export**.
 
-Rule of thumb (from the runbook): `pp_radial_rms` < ~30 px good · 30–150 marginal ·
+Rule of thumb: `pp_radial_rms` < ~30 px good · 30–150 marginal ·
 >150 suspect. Corners typically beat mid-sides ~5×.
 
 ## Export
