@@ -1,0 +1,136 @@
+# Backlog — Fiducial detection across the hap-frames test library
+
+**Goal:** identify the fiducial marks in every frame of every image set in
+`~/hap-frames/`, following `docs/fiducial-detection-guidelines.md`, then
+report on the process and results.
+
+**Method:** one work session per image set (Sessions 1–4), then one reporting
+session (Session 5). Each image-set session runs the full guidelines pipeline
+independently — characterize, template, detect, iterate, verify, spot-check —
+and must leave behind enough logged history for Session 5 to reconstruct the
+iteration narrative.
+
+## The image sets
+
+| Session | Set | Frames | Path | Notes |
+|---|---|---|---|---|
+| 1 | SO345 | 15 | `~/hap-frames/SO/SO345/` | Existing templates + a sample frame (SO345_frame028) already in `workspace/input_data/` — use as the Stage 2 seed |
+| 2 | CAC88 | 14 | `~/hap-frames/CAC/CAC88/` | Small set; pilot for the CAC camera |
+| 3 | CAC80 | 63 | `~/hap-frames/CAC/CAC80/` | May seed templates from CAC88 results, but re-validate per guidelines |
+| 4 | CAC81 | 84 | `~/hap-frames/CAC/CAC81/` | Largest set; same seeding caveat |
+| 5 | — | — | — | Final report across all four sets |
+
+Frames are full-resolution 16-bit grayscale TIFFs, roughly 20,000 × 20,000 px
+and up to ~780 MB each. Plan for that: process frames one at a time or in
+small batches, downsample for coarse window/mark localization where the
+pipeline allows, and expect per-frame dimensions to vary within a film.
+
+## Ground rules (all sessions)
+
+- **Originals are immutable.** Never modify anything under `~/hap-frames/`.
+  Copy or hardlink frames into the project workspace; all processing happens
+  there.
+- **Follow the guidelines.** `docs/fiducial-detection-guidelines.md` is the
+  process definition: Stage 1–6 in order, convergence checklist before
+  declaring a set done.
+- **Nothing transfers without re-validation.** Templates or thresholds seeded
+  from another film (or from the low-res preview work) must be re-tuned and
+  re-validated at full resolution on the new set.
+- **Outputs** go in `workspace/hap_eval_<FILM>/` (untracked; large artifacts
+  stay out of git):
+  - `templates/` — final template chips (standard + high-res)
+  - `fiducial_coordinates.csv` — per-frame subpixel coordinates + match
+    scores for every mark position
+  - `qc/` — metric tables and plots (score distributions, opposing
+    distances, angles, principal points, detection-crop grids)
+  - `iteration_log.md` — see logging requirement below
+- **Commit to git** (small files only): configs, final templates,
+  per-set summary metrics, `iteration_log.md` copies if useful, and updates
+  to `backlog.md` / `progress.md`. Push to Gitea only.
+- **Logging requirement (critical for Session 5):** every template iteration
+  must be recorded in the set's `iteration_log.md` at the time it happens:
+  what was changed (template / preprocessing / window / threshold — one
+  change per iteration), and the resulting median + spread of match scores
+  per mark position. Session 5 cannot reconstruct this after the fact.
+- Update `progress.md` at session end: status per set, blockers, and the
+  convergence checklist state.
+
+---
+
+## Session 1 — SO345 (15 frames)
+
+- [ ] Stage 1: characterize SO345 — mark layout (corner/mid-side/both), mark
+      appearance, polarity, per-frame pixel dimensions, resolution. Record in
+      `workspace/hap_eval_SO345/characterization.md`.
+- [ ] Stage 2: seed templates from the existing
+      `workspace/input_data/fiducials/` chips (they derive from
+      SO345_frame028); verify they match this set's marks at full res, else
+      re-extract.
+- [ ] Stage 3: run windowed detection over all 15 frames; capture the full
+      per-mark, per-frame score table.
+- [ ] Stage 4: iterate templates per the guidelines until the score
+      distribution is high and unimodal; log every iteration in
+      `iteration_log.md`; tune the rejection threshold last.
+- [ ] Stage 5: compute geometric QC over the set — opposing-mark distances,
+      intersection angles, principal-point consistency and stability. Flag
+      outlier frames.
+- [ ] Stage 6: adversarial visual spot-check (worst scores, worst geometry,
+      random control); save the crop grids to `qc/`.
+- [ ] Work through the convergence checklist; record its state in
+      `progress.md`. List any individual problem frames with cause.
+- [ ] Commit configs, templates, summary metrics, logs; push to Gitea.
+
+## Session 2 — CAC88 (14 frames)
+
+- [ ] Same Stage 1–6 process as Session 1, but seed templates from scratch
+      (Stage 2: pick a clean CAC88 frame; corner and mid-side marks get
+      separate templates if both exist).
+- [ ] Note in `characterization.md` anything that distinguishes the CAC
+      camera from SO345 (mark shape, layout, frame format) — Session 5 needs
+      this comparison.
+- [ ] Convergence checklist, problem frames, commit + push as in Session 1.
+
+## Session 3 — CAC80 (63 frames)
+
+- [ ] Stage 1 characterization first — confirm whether CAC80 is genuinely the
+      same camera/format as CAC88 before reusing anything.
+- [ ] Stage 2: may seed from CAC88's final templates, but treat them as a
+      first hypothesis: run Stage 3 and read the score distribution before
+      trusting them.
+- [ ] Stages 3–6 over all 63 frames. With a set this size, use the score and
+      geometry distributions to drive iteration; do not eyeball everything.
+- [ ] Convergence checklist, problem frames, commit + push.
+
+## Session 4 — CAC81 (84 frames)
+
+- [ ] Same process as Session 3, seeding from whichever CAC template
+      performed best so far and re-validating.
+- [ ] Largest set: batch processing and per-frame memory hygiene matter most
+      here. Record wall-clock and any performance notes for the report.
+- [ ] Convergence checklist, problem frames, commit + push.
+
+## Session 5 — Final report
+
+Write `docs/hap-frames-fiducial-report.md` covering, for each image set and
+across the four:
+
+- [ ] **Characteristics of each image set:** camera/mark layout, mark
+      appearance, polarity, resolution, frame-dimension variability, frame
+      count, and anything unusual (damage, data strips, scanner artifacts).
+- [ ] **How detection was progressively constrained:** the iteration
+      narrative per set, reconstructed from the `iteration_log.md` files —
+      initial template choice, what the score distributions showed, what was
+      changed at each iteration and why, how the rejection threshold was
+      placed, and how many iterations each set took.
+- [ ] **Metrics:** per set, the final numbers behind the convergence
+      checklist — match-score distribution (median/spread per mark
+      position), opposing-distance spread across frames, intersection-angle
+      deviation, principal-point stability (and corner vs mid-side agreement
+      where both exist), RMSE vs hand-clicked marks if any were made.
+      Present as tables; include the QC plots.
+- [ ] **Problem frames:** every frame that failed convergence, with cause and
+      disposition.
+- [ ] **Process assessment:** what in the guidelines worked, what needed
+      adaptation (e.g. full-res memory handling, template transfer between
+      CAC films), and recommended guideline amendments.
+- [ ] Commit the report; push to Gitea.
