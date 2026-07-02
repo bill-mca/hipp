@@ -1,0 +1,58 @@
+CAC81: 24 REVIEW (red CHECK), 31 weak-score (amber), 29 OK, of 84 frames.
+REVIEW = a geometry outlier (verify the CHECK mark); weak = low score but geometry OK.
+
+REVIEW  CAC81_frame5001.tif  —  REVIEW: ML-MR dist -65px -> MR
+REVIEW  CAC81_frame5002.tif  —  REVIEW: midside angle -0.22deg -> MR/MT
+REVIEW  CAC81_frame5003.tif  —  REVIEW: ML-MR dist -55px -> MR
+REVIEW  CAC81_frame5009.tif  —  REVIEW: ML-MR dist -103px -> ML; midside angle -0.32deg -> MT/ML
+REVIEW  CAC81_frame5010.tif  —  REVIEW: TL-BR dist -52px -> TL; corner angle -0.13deg -> TL/TR; MT-MB dist +25px -> MT
+REVIEW  CAC81_frame5019.tif  —  REVIEW: midside angle -0.25deg -> MB/MR
+REVIEW  CAC81_frame5020.tif  —  REVIEW: midside angle -0.18deg -> MB/MT
+REVIEW  CAC81_frame5022.tif  —  REVIEW: MT-MB dist -38px -> MB
+REVIEW  CAC81_frame5023.tif  —  REVIEW: TR-BL dist -118px -> BL
+REVIEW  CAC81_frame5024.tif  —  REVIEW: TR-BL dist -68px -> BL; corner angle -0.15deg -> BL/BR; midside angle -0.17deg -> MB/ML
+REVIEW  CAC81_frame5025.tif  —  REVIEW: MT-MB dist -37px -> MB
+REVIEW  CAC81_frame5026.tif  —  REVIEW: TL-BR dist -967px -> BR; TR-BL dist -845px -> BL; ML-MR dist -664px -> ML; MT-MB dist -506px -> MT; midside angle -0.29deg -> ML/MR
+REVIEW  CAC81_frame5027.tif  —  REVIEW: MT-MB dist +34px -> MB
+REVIEW  CAC81_frame5028.tif  —  REVIEW: MT-MB dist -73px -> MB
+REVIEW  CAC81_frame5030.tif  —  REVIEW: MT-MB dist -39px -> MB
+REVIEW  CAC81_frame5031.tif  —  REVIEW: midside angle -0.29deg -> MB/MR
+REVIEW  CAC81_frame5035.tif  —  REVIEW: MT-MB dist +55px -> MB; midside angle -0.23deg -> MB/MR
+REVIEW  CAC81_frame5037.tif  —  REVIEW: MT-MB dist -42px -> MB
+REVIEW  CAC81_frame5039.tif  —  REVIEW: TL-BR dist -68px -> TL; corner angle -0.16deg -> TL/BL
+REVIEW  CAC81_frame5040.tif  —  REVIEW: corner angle -0.22deg -> BL/BR
+REVIEW  CAC81_frame5043.tif  —  REVIEW: TL-BR dist +17px -> BR; TR-BL dist +13px -> BL
+REVIEW  CAC81_frame5050.tif  —  REVIEW: MT-MB dist -58px -> MT
+REVIEW  CAC81_frame5052.tif  —  REVIEW: midside angle -0.27deg -> MB/ML
+REVIEW  CAC81_frame5089.tif  —  REVIEW: TR-BL dist +33px -> TR
+WEAK    CAC81_frame5006.tif  —  weak score (geometry OK): TR 0.19
+WEAK    CAC81_frame5008.tif  —  weak score (geometry OK): TL 0.34, MT 0.30
+WEAK    CAC81_frame5018.tif  —  weak score (geometry OK): BL 0.15
+WEAK    CAC81_frame5021.tif  —  weak score (geometry OK): TL 0.29, TR 0.28
+WEAK    CAC81_frame5029.tif  —  weak score (geometry OK): BL 0.30, MB 0.39
+WEAK    CAC81_frame5032.tif  —  weak score (geometry OK): BL 0.13
+WEAK    CAC81_frame5033.tif  —  weak score (geometry OK): BL 0.34, MB 0.30
+WEAK    CAC81_frame5038.tif  —  weak score (geometry OK): TL 0.31
+WEAK    CAC81_frame5046.tif  —  weak score (geometry OK): BR 0.25
+WEAK    CAC81_frame5047.tif  —  weak score (geometry OK): BL 0.29
+WEAK    CAC81_frame5053.tif  —  weak score (geometry OK): BL 0.31, MB 0.26
+WEAK    CAC81_frame5054.tif  —  weak score (geometry OK): BL 0.34
+WEAK    CAC81_frame5055.tif  —  weak score (geometry OK): TL 0.22, BL 0.23
+WEAK    CAC81_frame5056.tif  —  weak score (geometry OK): BL 0.33
+WEAK    CAC81_frame5057.tif  —  weak score (geometry OK): BL 0.32
+WEAK    CAC81_frame5058.tif  —  weak score (geometry OK): MB 0.34
+WEAK    CAC81_frame5059.tif  —  weak score (geometry OK): BL 0.39
+WEAK    CAC81_frame5061.tif  —  weak score (geometry OK): BL 0.28
+WEAK    CAC81_frame5066.tif  —  weak score (geometry OK): MB 0.34
+WEAK    CAC81_frame5078.tif  —  weak score (geometry OK): MT 0.35
+WEAK    CAC81_frame5079.tif  —  weak score (geometry OK): MT 0.27
+WEAK    CAC81_frame5082.tif  —  weak score (geometry OK): TR 0.30
+WEAK    CAC81_frame5084.tif  —  weak score (geometry OK): MR 0.34
+WEAK    CAC81_frame5085.tif  —  weak score (geometry OK): TR 0.24
+WEAK    CAC81_frame5086.tif  —  weak score (geometry OK): TR 0.36
+WEAK    CAC81_frame5087.tif  —  weak score (geometry OK): TR 0.13, MT 0.37
+WEAK    CAC81_frame5088.tif  —  weak score (geometry OK): TL 0.21
+WEAK    CAC81_frame5090.tif  —  weak score (geometry OK): TL 0.33, MT 0.28
+WEAK    CAC81_frame5091.tif  —  weak score (geometry OK): TL 0.22
+WEAK    CAC81_frame5092.tif  —  weak score (geometry OK): ML 0.38
+WEAK    CAC81_frame5093.tif  —  weak score (geometry OK): MB 0.36

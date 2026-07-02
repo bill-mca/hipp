@@ -1,0 +1,9 @@
+SO345: 0 REVIEW (red CHECK), 6 weak-score (amber), 9 OK, of 15 frames.
+REVIEW = a geometry outlier (verify the CHECK mark); weak = low score but geometry OK.
+
+WEAK    SO345_frame031.tif  —  weak score (geometry OK): TL 0.37
+WEAK    SO345_frame032.tif  —  weak score (geometry OK): TL 0.38
+WEAK    SO345_frame079.tif  —  weak score (geometry OK): TL 0.50
+WEAK    SO345_frame081.tif  —  weak score (geometry OK): TL 0.48
+WEAK    SO345_frame113.tif  —  weak score (geometry OK): TL 0.38
+WEAK    SO345_frame115.tif  —  weak score (geometry OK): TL 0.46

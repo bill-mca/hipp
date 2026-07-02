@@ -1,0 +1,7 @@
+CAC88: 1 REVIEW (red CHECK), 3 weak-score (amber), 10 OK, of 14 frames.
+REVIEW = a geometry outlier (verify the CHECK mark); weak = low score but geometry OK.
+
+REVIEW  CAC88_frame5091.tif  —  REVIEW: midside angle -0.15deg -> MB/MT
+WEAK    CAC88_frame5086.tif  —  weak score (geometry OK): TR 0.32
+WEAK    CAC88_frame5087.tif  —  weak score (geometry OK): MB 0.33
+WEAK    CAC88_frame5089.tif  —  weak score (geometry OK): BR 0.14
