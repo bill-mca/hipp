@@ -101,14 +101,18 @@ pipeline allows, and expect per-frame dimensions to vary within a film.
 
 ## Session 3 — CAC80 (63 frames)
 
-- [ ] Stage 1 characterization first — confirm whether CAC80 is genuinely the
-      same camera/format as CAC88 before reusing anything.
-- [ ] Stage 2: may seed from CAC88's final templates, but treat them as a
-      first hypothesis: run Stage 3 and read the score distribution before
-      trusting them.
-- [ ] Stages 3–6 over all 63 frames. With a set this size, use the score and
-      geometry distributions to drive iteration; do not eyeball everything.
-- [ ] Convergence checklist, problem frames, commit + push.
+- [x] Stage 1 characterization — confirmed **same CAC camera/format as CAC88**
+      (8 marks, dark `+` crosses, 8-bit ~16060²). Two new wrinkles: grainy
+      low-contrast film + two internal scan-scale regimes (≤5022 vs ≥5025).
+- [x] Stage 2: seeded CAC88 templates (verified as iter 0), then re-extracted
+      native CAC80 templates; the real fix was preprocessing, not templates.
+- [x] Stages 3–6 over all 63 frames, distribution-driven. Key iteration:
+      **Gaussian pre-blur before black-hat (`blackhat:25:2.5`)** to beat film
+      grain, then median-centred tight windows. Geometry evaluated within each
+      scale regime.
+- [x] Convergence checklist, problem frames, commit + push. (Mid-sides converged
+      to ~1 px; corners ~8–11 px within regime; corner/mid-side PP agree ~5 px;
+      16 grainy/damaged frames flagged — 5124/5125/5001 worst.)
 
 ## Session 4 — CAC81 (84 frames)
 

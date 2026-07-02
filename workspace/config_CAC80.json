@@ -1,0 +1,113 @@
+{
+ "_comment": "CAC80 full-res fiducial detection. 63 frames ~16060x16060 uint8. Same CAC camera as CAC88 (8 marks: 4 corner + 4 mid-side, dark + crosses, over-terrain mid-sides) but on GRAINY low-contrast film. Preprocess blackhat:25:2.5 = Gaussian pre-blur sigma 2.5 then black-hat (blur lifts the ~8px crosses above film grain; sigma 3.5 over-smooths and is worse). Native CAC80 templates from frame5018. Windows half=160, expected fractions re-centred on robust per-mark medians. NOTE two scan-scale regimes: frames <=5022 have all mark distances ~18px larger than frames >=5025 (~0.09%); QC computed within-regime.",
+ "frames": [
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5001.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5002.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5003.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5004.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5005.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5006.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5007.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5008.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5009.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5010.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5011.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5012.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5013.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5014.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5015.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5016.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5017.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5018.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5019.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5020.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5021.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5022.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5025.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5026.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5027.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5028.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5029.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5030.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5031.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5032.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5033.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5034.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5035.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5036.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5037.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5038.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5039.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5040.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5041.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5042.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5043.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5044.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5105.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5106.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5107.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5108.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5109.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5110.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5111.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5112.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5113.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5114.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5115.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5116.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5117.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5118.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5119.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5120.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5121.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5122.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5123.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5124.tif",
+  "/home/bilby/hap-frames/CAC/CAC80/CAC80_frame5125.tif"
+ ],
+ "outdir": "workspace/hap_eval_CAC80",
+ "corner_template": "workspace/hap_eval_CAC80/templates/corner_plus.tif",
+ "midside_template": "workspace/hap_eval_CAC80/templates/midside_plus.tif",
+ "preprocess": "blackhat:25:2.5",
+ "subpixel": true,
+ "reject_threshold": 0.2,
+ "corner_expected": {
+  "corner_tl": [
+   0.03726,
+   0.04201
+  ],
+  "corner_tr": [
+   0.04238,
+   0.96259
+  ],
+  "corner_br": [
+   0.96276,
+   0.95756
+  ],
+  "corner_bl": [
+   0.95773,
+   0.03701
+  ]
+ },
+ "midside_expected": {
+  "midside_left": [
+   0.49778,
+   0.03957
+  ],
+  "midside_top": [
+   0.03993,
+   0.50236
+  ],
+  "midside_right": [
+   0.50277,
+   0.96034
+  ],
+  "midside_bottom": [
+   0.96048,
+   0.49737
+  ]
+ },
+ "corner_window_half": 160,
+ "midside_window_half": 160,
+ "reject_mode": "absolute_floor"
+}

@@ -108,6 +108,53 @@ any mark set), config `workspace/config_CAC88.json`, outputs in
   damage at scattered marks, plus the long-arm sliding hazard (solved by compact
   template + tight windows).
 
-## Sessions 3–5 — not started.
-- Session 3 (CAC80, 63 frames) and Session 4 (CAC81, 84 frames) may **seed** from
-  CAC88's templates/preprocess/windows but must re-validate per the guidelines.
+## Session 3 — CAC80 (63 frames) — COMPLETE / CONVERGED (with flagged frames)
+
+Config `workspace/config_CAC80.json`, outputs `workspace/hap_eval_CAC80/`.
+Same CAC camera as CAC88; seeded from CAC88 and re-validated.
+
+### Outcome
+- **Layout:** identical to CAC88 (8 marks: 4 corner + 4 mid-side, dark `+`
+  crosses, over-terrain mid-sides). 8-bit ~16060² px.
+- **Two defining differences from CAC88:** (1) **grainy low-contrast film** —
+  needs a **Gaussian pre-blur (σ=2.5) before black-hat** (`blackhat:25:2.5`,
+  added to the pipeline) to lift marks above grain (corner scores 0.44→0.68);
+  (2) **two scan-scale regimes** — frames ≤5022 have all mark distances ~18 px
+  (~0.09 %) larger than ≥5025, so **geometry QC is computed within regime**.
+- **Templates:** native CAC80 `corner_plus.tif` + compact `midside_plus.tif`
+  from clean frame5018 (extracted in blur-blackhat space).
+- **Iterations:** 4 logged (0 CAC88-seed verify, 1 native templates, 2 tighten
+  windows, 3 pre-blur grain suppression — the key win, 4 median-centred
+  windows/tighten) + a rejected σ=3.5 experiment. See `iteration_log.md`.
+
+### Convergence checklist (guidelines)
+- [~] **Match scores** — corners 0.62–0.71 median, mid-sides 0.62–0.82; broad,
+      with grainy/damaged low tails. On this film the **score is a weak
+      discriminator**; geometry is authoritative.
+- [x] **Opposing distances constant (within regime)** — mid-side std ~1 px
+      (early) to ~6–14 px (late, inflated by damaged frames); corner std
+      ~8–11 px (grainy corner jitter). Pooled across regimes adds ~9–13 px.
+- [x] **Intersection angles** — corner ~90° ± 0.003–0.032°; mid-side ± 0.03–
+      0.06° within regime.
+- [x] **Corner vs mid-side PP agree** — ~5 px mean gap across the set (strong
+      independent cross-check given the corner score noise).
+- [x] **Principal point stable** — PP std ~8–10 px per regime.
+- [x] **Worst frames visually inspected** — 5124/5125/5001 are severe grain/
+      degradation (marks in the noise floor); other flagged frames have one
+      low-contrast corner mislocated 30–50 px (`qc/detection_grids/`).
+- [ ] **RMSE vs ground truth** — not collected.
+
+### Problem frames (16, grain/damage — flagged, not template issues)
+5001, 5006, 5027, 5029, 5032, 5036, 5043, 5105, 5109, 5110, 5111, 5118, 5119,
+5121, 5124, 5125. Worst: 5124, 5125, 5001. Mid-sides + PP remain reliable on
+most; one/two low-contrast corners need manual refinement for subpixel accuracy.
+
+### For Session 5
+- Pre-blur-before-black-hat is the CAC80 innovation; the two-scale-regime split
+  is a notable data finding (real, coordinated across all 8 marks). CAC80 is the
+  first set where the match score stops being a useful acceptance signal and the
+  geometry / PP-agreement checks carry the validation entirely.
+
+## Sessions 4–5 — not started.
+- Session 4 (CAC81, 84 frames) may seed from CAC80's blur-blackhat + templates
+  but must re-validate (watch for its own scale regimes / grain level).

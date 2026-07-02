@@ -67,12 +67,19 @@ def preprocess(a, mode):
     if mode.startswith("blackhat"):
         # Isolate thin DARK marks (fiducial crosses) on a lighter background by
         # morphological black-hat: closing(a) - a. Structures thinner than the
-        # kernel (the ~6px cross arms) survive as bright; broad terrain does not.
-        # Marks come out BRIGHT on a dark field, so templates must be extracted
-        # from a black-hat frame too. Optional kernel size: "blackhat:25".
-        k = 25
-        if ":" in mode:
-            k = int(mode.split(":", 1)[1])
+        # kernel (the ~6-8px cross arms) survive as bright; broad terrain does
+        # not. Marks come out BRIGHT on a dark field, so templates must be
+        # extracted from a black-hat frame too.
+        #   "blackhat"          -> kernel 25, no pre-blur
+        #   "blackhat:25"       -> kernel 25
+        #   "blackhat:25:2.5"   -> kernel 25, Gaussian pre-blur sigma 2.5 to
+        #                          suppress film grain on noisy scans (grain is
+        #                          finer than the arms, so blur lifts mark SNR).
+        parts = mode.split(":")
+        k = int(parts[1]) if len(parts) > 1 else 25
+        sigma = float(parts[2]) if len(parts) > 2 else 0.0
+        if sigma > 0:
+            a = cv2.GaussianBlur(a, (0, 0), sigma)
         ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
         return cv2.morphologyEx(a, cv2.MORPH_BLACKHAT, ker)
     raise ValueError(f"unknown preprocess mode {mode}")
