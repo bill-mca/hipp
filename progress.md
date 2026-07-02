@@ -155,6 +155,53 @@ most; one/two low-contrast corners need manual refinement for subpixel accuracy.
   first set where the match score stops being a useful acceptance signal and the
   geometry / PP-agreement checks carry the validation entirely.
 
-## Sessions 4–5 — not started.
-- Session 4 (CAC81, 84 frames) may seed from CAC80's blur-blackhat + templates
-  but must re-validate (watch for its own scale regimes / grain level).
+## Session 4 — CAC81 (84 frames) — COMPLETE / CONVERGED (with flagged frames)
+
+Config `workspace/config_CAC81.json`, outputs `workspace/hap_eval_CAC81/`.
+Same CAC camera; seeded from CAC80 and re-validated.
+
+### Outcome
+- **Layout:** identical CAC 8-mark layout. 8-bit ~16080² px.
+- **Between CAC80 and CAC88 in difficulty:** moderate grain (CAC80's
+  `blackhat:25:2.5` pre-blur is right; CAC80 compact templates score *better*
+  than CAC81-native ones, so they were reused). **Single** scan-scale regime
+  (no CAC80-style split). Distinctive trait: **per-frame translation ±~100 px +
+  dimension variation** → windows must stay moderately wide (corner 220 /
+  mid-side 180); **geometry, not pixel position, is the outlier test**.
+- **Iterations:** 0 coarse (CAC80 seed) → 1 native-templates+tight-160
+  (rejected: worse) → 2 CAC80 templates + windows 220 + median fractions → 3
+  mid-side window 180. See `iteration_log.md`.
+
+### Convergence checklist (guidelines)
+- [x] **60 / 84 frames converge to CAC88 quality:** corner distance
+      20942/20938 px (std 2.8/3.0), mid-side 14806/14812 px (std 2.0/2.2),
+      angles 90° ± 0.002–0.004°.
+- [x] **Opposing distances constant** on the clean set (std 2–3 px).
+- [x] **Angles** within 0.004°.
+- [x] **Corner vs mid-side PP agree** ~5–6 px across all 84 frames.
+- [x] **PP stable.**
+- [x] **Worst frames inspected** — clean frame5060 all-dead-on; slip frame5037
+      (midside_bottom 0.26, ~40 px up over mottled terrain); catastrophic
+      frame5026 (`qc/detection_grids/`).
+- [ ] **RMSE vs ground truth** — not collected.
+- **Rejection threshold 0.30 does real work here:** the ~15 slipped top/bottom
+  mid-sides score below it → reject + recover from the symmetric layout.
+
+### Weak position & problem frames
+- **Weak position: top/bottom mid-side** (V-cross over busy terrain), slips on
+  ~15 frames (low score, symmetry-recoverable).
+- **24 flagged frames:** 5001–5003, 5009, 5010, 5019, 5020, 5022–5028, 5030,
+  5031, 5035, 5037, 5039, 5040, 5043, 5050, 5052, 5089. Worst: **5026**
+  (catastrophic damage). Remaining 60 are clean.
+
+### For Session 5 (all four sets)
+- Difficulty ladder: **SO345** (4 bright X, one weak TL) < **CAC88** (8 dark +,
+  clean film, localized damage) < **CAC81** (moderate grain, translation, weak
+  top/bottom mid-side) < **CAC80** (heavy grain, two scale regimes, noisy
+  corners). Preprocess evolved raw → black-hat → black-hat+pre-blur. The match
+  score degrades as a discriminator across this ladder; geometry invariants and
+  corner/mid-side PP agreement carry validation on the harder CAC sets.
+
+## Session 5 — Final report — not started.
+- Write `docs/hap-frames-fiducial-report.md` from the four `characterization.md`
+  + `iteration_log.md` + QC artifacts. All inputs are now in place.

@@ -116,11 +116,17 @@ pipeline allows, and expect per-frame dimensions to vary within a film.
 
 ## Session 4 — CAC81 (84 frames)
 
-- [ ] Same process as Session 3, seeding from whichever CAC template
-      performed best so far and re-validating.
-- [ ] Largest set: batch processing and per-frame memory hygiene matter most
-      here. Record wall-clock and any performance notes for the report.
-- [ ] Convergence checklist, problem frames, commit + push.
+- [x] Same process as Session 3, seeded from CAC80 (its `blackhat:25:2.5`
+      pre-blur + compact templates — which scored better than CAC81-native
+      re-extraction) and re-validated. Single scale regime (unlike CAC80).
+- [x] Largest set: processed one frame at a time (each frame loaded, matched,
+      freed — see `hap_fiducials.py`); ~2 min wall-clock per full 84-frame pass.
+      CAC81's trait is per-frame translation (±~100 px), so windows stay
+      moderately wide and **geometry, not pixel position, is the outlier test**.
+- [x] Convergence checklist, problem frames, commit + push. (60/84 clean at
+      CAC88 quality, std 2–3 px; corner/mid-side PP agree ~5 px; weak position =
+      top/bottom mid-side, ~15 low-score slips recoverable via symmetry; 24
+      frames flagged, 5026 catastrophic.)
 
 ## Session 5 — Final report
 
