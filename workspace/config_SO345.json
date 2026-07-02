@@ -1,0 +1,48 @@
+{
+  "_comment": "SO345 full-res fiducial detection. 15 frames ~19730x20650 uint16. FIDUCIALS: 4 corner X-crosses (bright white X w/ central dot on black border). NO mid-side fiducials (round objects on left border are instrument dials, not fiducials). Template re-extracted from SO345_frame029 TR corner (seed chips in input_data were unusable). Windows proportional per-frame.",
+  "frames": [
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame029.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame030.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame031.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame032.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame079.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame080.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame081.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame082.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame083.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame112.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame113.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame114.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame115.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame116.tif",
+    "/home/bilby/hap-frames/SO/SO345/SO345_frame117.tif"
+  ],
+  "outdir": "workspace/hap_eval_SO345",
+  "corner_template": "workspace/hap_eval_SO345/templates/corner_xcross.tif",
+  "midside_template": null,
+  "corner_template_hr": "workspace/hap_eval_SO345/templates/corner_xcross_hr8.tif",
+  "midside_template_hr": null,
+  "preprocess": "raw",
+  "subpixel": true,
+  "reject_threshold": 0.3,
+  "corner_expected": {
+    "corner_tl": [
+      0.0488,
+      0.09293
+    ],
+    "corner_tr": [
+      0.05098,
+      0.95232
+    ],
+    "corner_br": [
+      0.94943,
+      0.95124
+    ],
+    "corner_bl": [
+      0.94824,
+      0.09287
+    ]
+  },
+  "corner_window_half": 650,
+  "reject_mode": "absolute_floor"
+}

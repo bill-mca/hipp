@@ -59,26 +59,31 @@ pipeline allows, and expect per-frame dimensions to vary within a film.
 
 ## Session 1 — SO345 (15 frames)
 
-- [ ] Stage 1: characterize SO345 — mark layout (corner/mid-side/both), mark
+- [x] Stage 1: characterize SO345 — mark layout (corner/mid-side/both), mark
       appearance, polarity, per-frame pixel dimensions, resolution. Record in
       `workspace/hap_eval_SO345/characterization.md`.
-- [ ] Stage 2: seed templates from the existing
+      (4 corner X-crosses only; no mid-side marks; ~19730×20650 px per-frame.)
+- [x] Stage 2: seed templates from the existing
       `workspace/input_data/fiducials/` chips (they derive from
       SO345_frame028); verify they match this set's marks at full res, else
-      re-extract.
-- [ ] Stage 3: run windowed detection over all 15 frames; capture the full
-      per-mark, per-frame score table.
-- [ ] Stage 4: iterate templates per the guidelines until the score
+      re-extract. (Seed chips **unusable** — re-extracted corner X template from
+      SO345_frame029; midside chip was blank noise, dropped.)
+- [x] Stage 3: run windowed detection over all 15 frames; capture the full
+      per-mark, per-frame score table. (`fiducial_coordinates.csv`.)
+- [x] Stage 4: iterate templates per the guidelines until the score
       distribution is high and unimodal; log every iteration in
-      `iteration_log.md`; tune the rejection threshold last.
-- [ ] Stage 5: compute geometric QC over the set — opposing-mark distances,
+      `iteration_log.md`; tune the rejection threshold last. (3 iterations;
+      threshold = 0.30 absolute floor.)
+- [x] Stage 5: compute geometric QC over the set — opposing-mark distances,
       intersection angles, principal-point consistency and stability. Flag
-      outlier frames.
-- [ ] Stage 6: adversarial visual spot-check (worst scores, worst geometry,
-      random control); save the crop grids to `qc/`.
-- [ ] Work through the convergence checklist; record its state in
-      `progress.md`. List any individual problem frames with cause.
-- [ ] Commit configs, templates, summary metrics, logs; push to Gitea.
+      outlier frames. (dist std <0.7 px; angle 90.00°±0.002°; PP std ~4 px;
+      no outlier frames.)
+- [x] Stage 6: adversarial visual spot-check (worst scores, worst geometry,
+      random control); save the crop grids to `qc/`. (`qc/detection_grids/`.)
+- [x] Work through the convergence checklist; record its state in
+      `progress.md`. List any individual problem frames with cause. (Converged;
+      no failing frames; TL is weakest-scoring but correctly located.)
+- [x] Commit configs, templates, summary metrics, logs; push to Gitea.
 
 ## Session 2 — CAC88 (14 frames)
 
