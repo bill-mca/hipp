@@ -64,6 +64,17 @@ def preprocess(a, mode):
         p_min, p_max = np.percentile(a, (0.1, 99.9))
         out = np.clip((a.astype(np.float32) - p_min) / max(p_max - p_min, 1e-6), 0, 1)
         return (out * 255).astype(np.uint8)
+    if mode.startswith("blackhat"):
+        # Isolate thin DARK marks (fiducial crosses) on a lighter background by
+        # morphological black-hat: closing(a) - a. Structures thinner than the
+        # kernel (the ~6px cross arms) survive as bright; broad terrain does not.
+        # Marks come out BRIGHT on a dark field, so templates must be extracted
+        # from a black-hat frame too. Optional kernel size: "blackhat:25".
+        k = 25
+        if ":" in mode:
+            k = int(mode.split(":", 1)[1])
+        ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+        return cv2.morphologyEx(a, cv2.MORPH_BLACKHAT, ker)
     raise ValueError(f"unknown preprocess mode {mode}")
 
 
@@ -151,6 +162,16 @@ CORNER_LABELS = ["corner_tl", "corner_tr", "corner_br", "corner_bl"]
 MIDSIDE_LABELS = ["midside_left", "midside_top", "midside_right", "midside_bottom"]
 
 
+def _tpl_for(templates, label):
+    """templates may be a single ndarray (shared across labels) or a dict
+    {label: ndarray}. Returns the template for `label` or None."""
+    if templates is None:
+        return None
+    if isinstance(templates, dict):
+        return templates.get(label)
+    return templates
+
+
 def detect_frame(path, cfg, corner_tpl, midside_tpl):
     img = load_gray8(path)
     img = preprocess(img, cfg.get("preprocess", "raw"))
@@ -171,14 +192,31 @@ def detect_frame(path, cfg, corner_tpl, midside_tpl):
         else:
             cwins = hipp.core.define_corner_windows(img)
         for lab, win in zip(CORNER_LABELS, cwins):
-            cy, cx, sc = match_in_window(img, corner_tpl, win, cfg.get("subpixel", True))
+            tpl = _tpl_for(corner_tpl, lab)
+            if tpl is None:
+                continue
+            cy, cx, sc = match_in_window(img, tpl, win, cfg.get("subpixel", True))
             row[f"{lab}_y"], row[f"{lab}_x"], row[f"{lab}_score"] = cy, cx, sc
             coords[lab] = (cy, cx)
 
     if midside_tpl is not None:
-        mwins = hipp.core.define_midside_windows(img)
+        mexp = cfg.get("midside_expected")
+        if mexp:
+            half = int(cfg.get("midside_window_half", cfg.get("corner_window_half", 700)))
+            H, W = img.shape[:2]
+            mwins = []
+            for lab in MIDSIDE_LABELS:
+                fy, fx = mexp[lab]
+                cy, cx = int(fy * H), int(fx * W)
+                mwins.append([max(0, cy - half), min(H, cy + half),
+                              max(0, cx - half), min(W, cx + half)])
+        else:
+            mwins = hipp.core.define_midside_windows(img)
         for lab, win in zip(MIDSIDE_LABELS, mwins):
-            cy, cx, sc = match_in_window(img, midside_tpl, win, cfg.get("subpixel", True))
+            tpl = _tpl_for(midside_tpl, lab)
+            if tpl is None:
+                continue
+            cy, cx, sc = match_in_window(img, tpl, win, cfg.get("subpixel", True))
             row[f"{lab}_y"], row[f"{lab}_x"], row[f"{lab}_score"] = cy, cx, sc
             coords[lab] = (cy, cx)
 
@@ -198,8 +236,17 @@ def main():
     outdir = cfg["outdir"]
     os.makedirs(outdir, exist_ok=True)
 
-    corner_tpl = cv2.imread(cfg["corner_template"], cv2.IMREAD_GRAYSCALE) if cfg.get("corner_template") else None
-    midside_tpl = cv2.imread(cfg["midside_template"], cv2.IMREAD_GRAYSCALE) if cfg.get("midside_template") else None
+    def load_tpls(single_key, dict_key):
+        """Load a single shared template, or a {label: path} dict of per-position
+        templates (dict_key takes precedence). Returns ndarray | dict | None."""
+        d = cfg.get(dict_key)
+        if d:
+            return {lab: cv2.imread(p, cv2.IMREAD_GRAYSCALE) for lab, p in d.items()}
+        p = cfg.get(single_key)
+        return cv2.imread(p, cv2.IMREAD_GRAYSCALE) if p else None
+
+    corner_tpl = load_tpls("corner_template", "corner_templates")
+    midside_tpl = load_tpls("midside_template", "midside_templates")
 
     frames = cfg["frames"]
     if args.limit:

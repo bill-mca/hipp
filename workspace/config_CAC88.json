@@ -1,0 +1,64 @@
+{
+ "_comment": "CAC88 full-res fiducial detection. 14 frames ~16110x16110 uint8. FIDUCIALS: 8 marks = 4 corner + 4 mid-side, all DARK + crosses on light film (reversed polarity vs SO345). Corner=small symmetric +; mid-side=asymmetric + (long fine arm perpendicular to edge, short arm parallel) sitting over terrain. Preprocess=blackhat:25 isolates thin dark crosses from terrain (marks become bright). Mid-side needs per-orientation templates: H (left/right) vs V (top/bottom), 90deg rotations. Templates extracted from black-hat CAC88_frame5083. Windows proportional per-frame.",
+ "frames": [
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5078.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5079.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5080.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5081.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5082.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5083.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5084.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5085.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5086.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5087.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5088.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5089.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5090.tif",
+  "/home/bilby/hap-frames/CAC/CAC88/CAC88_frame5091.tif"
+ ],
+ "outdir": "workspace/hap_eval_CAC88",
+ "corner_template": "workspace/hap_eval_CAC88/templates/corner_plus.tif",
+ "preprocess": "blackhat:25",
+ "subpixel": true,
+ "reject_threshold": 0.12,
+ "corner_expected": {
+  "corner_tl": [
+   0.0375,
+   0.0436
+  ],
+  "corner_tr": [
+   0.04389,
+   0.96255
+  ],
+  "corner_br": [
+   0.96275,
+   0.95634
+  ],
+  "corner_bl": [
+   0.95642,
+   0.03733
+  ]
+ },
+ "midside_expected": {
+  "midside_left": [
+   0.49718,
+   0.04049
+  ],
+  "midside_top": [
+   0.04054,
+   0.50283
+  ],
+  "midside_right": [
+   0.50307,
+   0.95951
+  ],
+  "midside_bottom": [
+   0.95977,
+   0.49699
+  ]
+ },
+ "corner_window_half": 180,
+ "midside_window_half": 180,
+ "reject_mode": "absolute_floor",
+ "midside_template": "workspace/hap_eval_CAC88/templates/midside_plus.tif"
+}

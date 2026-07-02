@@ -87,13 +87,17 @@ pipeline allows, and expect per-frame dimensions to vary within a film.
 
 ## Session 2 — CAC88 (14 frames)
 
-- [ ] Same Stage 1–6 process as Session 1, but seed templates from scratch
-      (Stage 2: pick a clean CAC88 frame; corner and mid-side marks get
-      separate templates if both exist).
-- [ ] Note in `characterization.md` anything that distinguishes the CAC
-      camera from SO345 (mark shape, layout, frame format) — Session 5 needs
-      this comparison.
-- [ ] Convergence checklist, problem frames, commit + push as in Session 1.
+- [x] Same Stage 1–6 process as Session 1, seeded from scratch. (8 marks: 4
+      corner + 4 mid-side, all dark `+` crosses. Corner template shared; a
+      single compact symmetric `+` covers all four mid-sides. Black-hat
+      preprocess isolates the crosses from terrain.)
+- [x] Note in `characterization.md` what distinguishes the CAC camera from
+      SO345. (8 vs 4 marks; dark `+` vs bright `X`; over-terrain mid-sides;
+      8-bit ~16110² vs 16-bit ~19730×20650; black-hat vs raw preprocess.)
+- [x] Convergence checklist, problem frames, commit + push as in Session 1.
+      (Converged in 3 iterations; all distances std <1 px, corner & mid-side PP
+      agree to ~3 px; flagged frame5091 midside_bottom + frame5089 corner_br as
+      damaged but verified-located.)
 
 ## Session 3 — CAC80 (63 frames)
 
