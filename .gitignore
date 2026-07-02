@@ -130,3 +130,7 @@ dmypy.json
 
 #Macos files
 **.DS_Store
+
+# Visual-QC review artifacts (large; regenerate with scripts/hap_qc_visual.py)
+workspace/hap_eval_*/qc/overlays/
+workspace/hap_eval_*/qc/closeups/

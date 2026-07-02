@@ -1,0 +1,59 @@
+{
+  "set": "CAC81",
+  "camera": "CAC",
+  "mark_form": "dark axis-aligned + cross",
+  "polarity": "dark-on-light",
+  "preprocess": "blackhat:25:2.5",
+  "subpixel": true,
+  "reject_threshold": 0.3,
+  "reject_mode": "absolute_floor",
+  "marks": {
+    "corner": {
+      "count": 4,
+      "template": "corner_plus.tif",
+      "window_half": 220,
+      "expected_fractions": {
+        "corner_tl": [
+          0.03722,
+          0.04327
+        ],
+        "corner_tr": [
+          0.04322,
+          0.96233
+        ],
+        "corner_br": [
+          0.96275,
+          0.95658
+        ],
+        "corner_bl": [
+          0.95684,
+          0.03736
+        ]
+      }
+    },
+    "midside": {
+      "count": 4,
+      "template": "midside_plus.tif",
+      "window_half": 180,
+      "expected_fractions": {
+        "midside_left": [
+          0.49726,
+          0.04033
+        ],
+        "midside_top": [
+          0.04042,
+          0.50282
+        ],
+        "midside_right": [
+          0.50322,
+          0.95949
+        ],
+        "midside_bottom": [
+          0.96001,
+          0.49703
+        ]
+      }
+    }
+  },
+  "notes": "Same CAC camera; moderate grain (CAC80 pre-blur + CAC80 templates transfer, and score better than CAC81-native). Single scale regime. Distinctive: per-frame translation ~+-100px, so windows stay moderately wide (corner 220 / mid-side 180) and GEOMETRY, not pixel position, is the outlier test. Weak position: top/bottom mid-side over busy terrain (low-score slips, recover via symmetry)."
+}
