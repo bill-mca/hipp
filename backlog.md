@@ -133,23 +133,23 @@ pipeline allows, and expect per-frame dimensions to vary within a film.
 Write `docs/hap-frames-fiducial-report.md` covering, for each image set and
 across the four:
 
-- [ ] **Characteristics of each image set:** camera/mark layout, mark
+- [x] **Characteristics of each image set:** camera/mark layout, mark
       appearance, polarity, resolution, frame-dimension variability, frame
       count, and anything unusual (damage, data strips, scanner artifacts).
-- [ ] **How detection was progressively constrained:** the iteration
+- [x] **How detection was progressively constrained:** the iteration
       narrative per set, reconstructed from the `iteration_log.md` files —
       initial template choice, what the score distributions showed, what was
       changed at each iteration and why, how the rejection threshold was
       placed, and how many iterations each set took.
-- [ ] **Metrics:** per set, the final numbers behind the convergence
+- [x] **Metrics:** per set, the final numbers behind the convergence
       checklist — match-score distribution (median/spread per mark
       position), opposing-distance spread across frames, intersection-angle
       deviation, principal-point stability (and corner vs mid-side agreement
       where both exist), RMSE vs hand-clicked marks if any were made.
       Present as tables; include the QC plots.
-- [ ] **Problem frames:** every frame that failed convergence, with cause and
+- [x] **Problem frames:** every frame that failed convergence, with cause and
       disposition.
-- [ ] **Process assessment:** what in the guidelines worked, what needed
+- [x] **Process assessment:** what in the guidelines worked, what needed
       adaptation (e.g. full-res memory handling, template transfer between
       CAC films), and recommended guideline amendments.
-- [ ] Commit the report; push to Gitea.
+- [x] Commit the report; push to Gitea.

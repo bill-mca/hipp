@@ -202,6 +202,16 @@ Same CAC camera; seeded from CAC80 and re-validated.
   score degrades as a discriminator across this ladder; geometry invariants and
   corner/mid-side PP agreement carry validation on the harder CAC sets.
 
-## Session 5 — Final report — not started.
-- Write `docs/hap-frames-fiducial-report.md` from the four `characterization.md`
-  + `iteration_log.md` + QC artifacts. All inputs are now in place.
+## Session 5 — Final report — COMPLETE
+
+`docs/hap-frames-fiducial-report.md` written, covering all four sets:
+characteristics table, per-set iteration narrative, metrics tables (score
+distribution, opposing-distance/angle spread, PP stability + corner↔mid-side
+agreement), problem-frame inventory, and a process assessment (what worked, what
+needed adaptation — set-specific preprocessing, mid-side sliding, mixed-
+resolution regimes, translation-vs-position, full-res memory hygiene).
+
+**All 5 sessions complete.** 176 frames, 1 060 mark detections. SO345 & CAC88
+fully clean; CAC80 (47/63) and CAC81 (60/84) converged with documented grain/
+damage/slip problem frames. Corner↔mid-side principal points agree to ≤6 px on
+every CAC set.
