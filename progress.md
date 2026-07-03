@@ -274,3 +274,61 @@ and `config_AUSC142.json`; outputs `workspace/hap_eval_AUSC91/` and
 - Unresolved: AUSC142 top/bottom rings are low-contrast; scores ~0.7 are fine
   geometrically but a per-position or averaged ring template could lift them if
   a report wants tighter score modes.
+
+## Session 7 — CAC60 (5 frames) — COMPLETE / CONVERGED
+
+Config `workspace/config_CAC60.json`, outputs `workspace/hap_eval_CAC60/`.
+Same CAC camera family as Phase 1; seeded from CAC80 + `blackhat:25:2.5`,
+re-validated.
+
+### Outcome
+- **Layout:** identical CAC 8-mark layout (4 corner + 4 mid-side, dark `+`
+  crosses, over-terrain mid-sides). 8-bit, but frame is **14848×15104 — wider
+  than tall (W>H)**, ~7 % smaller per side than the ~16060² Phase-1 CAC films,
+  shifting mark fractions inward → windows re-centred on CAC60 medians.
+- **Mid-sides converged at iter 0:** the CAC80 `midside_plus` template + fractions
+  transferred directly — distA/B std 0.34/0.39 px, angle 89.999°, scores
+  0.75–0.81. No mid-side iteration needed.
+- **Corners are the whole story here — the faintest CAC corners yet.** The CAC80
+  `corner_plus` chip located them but at very low NCC (0.15–0.52), letting the
+  faint crosses slip; TR was locking on a distractor ~112 px off. Fixed by
+  (a) locating the true cross centres with a synthetic cross matched-filter and
+  recentering windows, then (b) replacing the terrain-contaminated real chip with
+  a **150 px synthetic idealized cross** template.
+- **Templates:** `templates/corner_ideal150.tif` (synthetic bright thin `+` on
+  grey) + `templates/midside_plus.tif` (CAC80 seed reused). Preprocess
+  `blackhat:25:2.5`; windows corner half=110, mid-side half=150.
+- **Iterations:** 0 CAC80-seed (mid converge, corner poor) → 1 native corner chip
+  (rejected, overfits) → 2 re-centre+tighten (corner geom good, TR distractor) →
+  3 true-cross recentre + tight window (corners correct, faint) → 4a averaged/
+  220 px templates (rejected, degenerate no-search) → **4 synthetic 150 px cross
+  (converged)**. See `workspace/hap_eval_CAC60/iteration_log.md`.
+
+### Convergence checklist (guidelines)
+- [x] **Match scores** — mid-sides 0.75–0.81; corners 0.47–0.59 median
+      (synthetic template lifted them from ~0.2). Corners intrinsically fainter
+      than mid-sides but unimodal per position.
+- [x] **Opposing distances constant** — corner std 0.55/0.29 px, mid-side
+      0.34/0.39 px (single scan-scale regime).
+- [x] **Intersection angles** — corner 89.987°±0.002°, mid-side 89.999°±0.001°.
+- [x] **Corner vs mid-side PP agree** — corner PP (7345.5, 7540.0) vs mid-side
+      (7347.3, 7538.9), **~2 px** (CAC88-quality; the synthetic corner template
+      removed the ~30–44 px bias the real chip carried).
+- [x] **PP stable** — std ~5–7 px across the 5 frames.
+- [x] **Worst frames inspected** — frame5114 (TL 0.35, weakest corner) grid shows
+      all 8 marks on their cross intersections; 0 geometry-review flags, 1
+      weak-score flag (`qc/FLAGGED_FRAMES.txt`).
+- [ ] **RMSE vs ground truth** — not collected.
+
+### Key finding for Session 12
+- **Synthetic idealized-cross template beats a real chip for faint over-terrain
+  corners.** Averaging real crops flattens template variance (→ near-zero NCC);
+  a real single chip carries terrain that biases localization (dragged corner PP
+  30–44 px). A clean synthetic `+` scores higher *and* localizes to the true
+  centre → ~2 px corner/mid-side PP agreement.
+- **`matchTemplate` search-window trap:** OpenCV slides the smaller array over
+  the larger, so a template ≥ the window gives a ≤(21×21) or 1×1 surface and the
+  match pins to the window centre (false "perfect" geometry). Templates must be
+  meaningfully smaller than the window to actually search.
+- CAC60 is the smaller, wider-than-tall CAC frame — first W>H frame in the
+  library; fractions do not transfer 1:1 from the square CAC films.

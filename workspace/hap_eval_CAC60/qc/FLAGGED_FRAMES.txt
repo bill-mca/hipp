@@ -1,0 +1,4 @@
+CAC60: 0 REVIEW (red CHECK), 1 weak-score (amber), 4 OK, of 5 frames.
+REVIEW = a geometry outlier (verify the CHECK mark); weak = low score but geometry OK.
+
+WEAK    CAC60_frame5114.tif  —  weak score (geometry OK): TL 0.35

@@ -1,0 +1,31 @@
+{
+ "_comment": "CAC60 full-res fiducial detection. 5 frames 14848x15104 uint8 (NOTE: wider than tall, W>H, unlike the ~16060^2 square Phase-1 CAC films). Same CAC camera family as CAC88/CAC80/CAC81: 8 marks = 4 corner + 4 mid-side, dark + crosses, over-terrain mid-sides. SEEDED from CAC80 templates (corner_plus 240x240, midside_plus 220x220) + preprocess blackhat:25:2.5 (verified as iter 0), then re-validated. Expected fractions re-centred on CAC60 per-mark medians (iter 1). Windows tightened to half=150.",
+ "frames": [
+  "/home/bilby/hap-frames/CAC/CAC60/CAC60_frame5101.tif",
+  "/home/bilby/hap-frames/CAC/CAC60/CAC60_frame5103.tif",
+  "/home/bilby/hap-frames/CAC/CAC60/CAC60_frame5105.tif",
+  "/home/bilby/hap-frames/CAC/CAC60/CAC60_frame5113.tif",
+  "/home/bilby/hap-frames/CAC/CAC60/CAC60_frame5114.tif"
+ ],
+ "outdir": "workspace/hap_eval_CAC60",
+ "corner_template": "workspace/hap_eval_CAC60/templates/corner_ideal150.tif",
+ "midside_template": "workspace/hap_eval_CAC60/templates/midside_plus.tif",
+ "preprocess": "blackhat:25:2.5",
+ "subpixel": true,
+ "reject_threshold": 0.2,
+ "corner_expected": {
+  "corner_tl": [0.02936, 0.03900],
+  "corner_tr": [0.02687, 0.95723],
+  "corner_br": [0.96094, 0.95981],
+  "corner_bl": [0.96350, 0.04178]
+ },
+ "midside_expected": {
+  "midside_left": [0.49663, 0.04025],
+  "midside_top": [0.02767, 0.49716],
+  "midside_right": [0.49315, 0.95822],
+  "midside_bottom": [0.96210, 0.50068]
+ },
+ "corner_window_half": 110,
+ "midside_window_half": 150,
+ "reject_mode": "absolute_floor"
+}

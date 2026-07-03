@@ -42,7 +42,8 @@ SHORT = {"corner_tl": "TL", "corner_tr": "TR", "corner_br": "BR", "corner_bl": "
          "midside_bottom": "MB"}
 # Per-set "weak score" floor (below this a match is worth an eyeball even if its
 # geometry checks out). Keyed by set name; default 0.40.
-SCORE_FLOOR = {"SO345": 0.50, "CAC88": 0.35, "CAC80": 0.35, "CAC81": 0.40}
+SCORE_FLOOR = {"SO345": 0.50, "CAC88": 0.35, "CAC80": 0.35, "CAC81": 0.40,
+               "CAC60": 0.35}
 DIST_TOL = 12.0    # px deviation of an opposing distance that flags its pair
 ANG_TOL = 0.10     # deg deviation of an intersection angle that flags its group
 PAIRS = {  # opposing pairs behind distA / distB, per mark group

@@ -61,10 +61,17 @@ pipeline allows, and expect per-frame dimensions to vary within a film.
 
 ## Session 7 — CAC60 (5 frames)
 
-- [ ] Full pipeline, seeded from the Phase-1 CAC templates + `blackhat:25:2.5`
+- [x] Full pipeline, seeded from the Phase-1 CAC templates + `blackhat:25:2.5`
       preprocess (verified as iter 0), then re-validated. Note the smaller
       15104×14848 frame vs the ~16060² Phase-1 CAC films and whether that shifts
       the mark windows.
+      DONE: same CAC 8-mark camera; frame is **14848×15104, wider than tall
+      (W>H)** and ~7 % smaller/side → windows re-centred on CAC60 medians.
+      Mid-sides converged iter 0 on the CAC80 template (dist std 0.34/0.39 px,
+      angle 89.999°, scores 0.75–0.81). Corners are the faintest CAC corners yet
+      (NCC ~0.2 with the real chip); solved with a **150 px synthetic idealized
+      cross** template → scores 0.47–0.59, corner dist std 0.55/0.29 px, angle
+      89.987°, corner↔mid-side PP agree ~2 px. 0 geometry flags, 1 weak-score.
 
 ## Session 8 — CAG67 (5 frames)
 
