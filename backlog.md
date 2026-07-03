@@ -134,10 +134,20 @@ MAP films.
 
 ## Session 10 — MAP (MAP449 + MAP450 + MAP451 + MAP454, 5 frames total)
 
-- [ ] Full pipeline. 16-bit with a **distinct wide aspect** (~19959×14573) →
-      probably a different camera format; characterize the mark layout carefully.
-      Only 1–2 frames per film, so geometry stats will be thin — lean on visual
-      spot-checks for verification.
+- [x] Full pipeline. Confirmed **distinct wide aspect (W:H ≈ 1.37)** = a
+      different camera format. **Layout: 4 mid-side long `+` crosses only, NO
+      corner marks** (corners are 45° chamfered). Each cross has a long arm ⟂ its
+      edge (reaching the rebate) + short arm ∥ edge; template matching **slides**
+      along the long arm, so detection uses a new **line-projection** method
+      (`cross_projection`, `detect_cross_junction`) with a central-band rebate
+      guard. The four **16-bit** frames (MAP449, MAP450×2, MAP454) CONVERGED in
+      `config_MAP.json`: L–R 17627–17652 px (range 0.14 %), T–B 12650–12664 px,
+      angle 89.96–89.99°, all reticles dead-on (1 REVIEW = benign +20 px
+      cross-film scale on MAP454). **MAP451 PARKED as a blocker** (see
+      `BLOCKERS.md`): 8-bit, single under-exposed frame, dark-cross-in-bright-box
+      marks, mid-side-only → no cross-frame reproducibility possible with n=1;
+      needs more MAP451 frames. Added a `dark_cross_projection` method (located
+      3/4 MAP451 marks) for when they arrive / for Session 17's 8-bit MAPs.
 
 ## Session 11 — SVY (SVY306 + SVY447 + SVY1358, 5 + 5 + 5 frames)
 

@@ -119,6 +119,104 @@ def match_in_window(img, tpl, window, subpixel=True):
     return cy, cx, float(maxv)
 
 
+def _synth_plus(L=121, t=9):
+    """Synthetic bright thin '+' on a dark field, for scoring cross junctions."""
+    a = np.zeros((L, L), np.uint8)
+    c = L // 2
+    h = t // 2
+    a[c - h:c + h + 1, :] = 255
+    a[:, c - h:c + h + 1] = 255
+    return a
+
+
+def _parab_offset(v, i):
+    """Sub-pixel offset of a 1-D peak at index i via parabolic fit."""
+    if 0 < i < len(v) - 1:
+        a, b, c = float(v[i - 1]), float(v[i]), float(v[i + 1])
+        d = a - 2 * b + c
+        if abs(d) > 1e-9:
+            return float(np.clip(0.5 * (a - c) / d, -1, 1))
+    return 0.0
+
+
+def detect_cross_junction(proc, window, band=0.15, subpixel=True):
+    """Locate the junction of a long thin '+' fiducial by line projection.
+
+    `proc` must be a preprocess where the mark's thin lines are BRIGHT (e.g.
+    blackhat). The junction is the intersection of the dominant bright vertical
+    line (peak of the column-sum) and the dominant bright horizontal line (peak
+    of the row-sum). Because each coordinate comes from the *whole* line's
+    position, this cannot slide along the long arm the way template matching
+    does, and it is robust to busy terrain crossing the stem.
+
+    `band` guards against the film rebate edge: the peak search is restricted to
+    the central (1-2*band) fraction of the window, so the strong straight rebate
+    line near the window's outer margin is excluded (the junction sits at the
+    window centre by construction). Returns (cy, cx, score) in full-frame coords;
+    score is the NCC of a synthetic '+' at the found junction (0-1), for QC.
+    """
+    y1, y2, x1, x2 = window
+    sub = proc[y1:y2, x1:x2].astype(np.float32)
+    h, w = sub.shape
+    colsum = sub.sum(axis=0)
+    rowsum = sub.sum(axis=1)
+    bx, by = int(w * band), int(h * band)
+    cx = bx + int(np.argmax(colsum[bx:w - bx]))
+    ry = by + int(np.argmax(rowsum[by:h - by]))
+    dx = _parab_offset(colsum, cx) if subpixel else 0.0
+    dy = _parab_offset(rowsum, ry) if subpixel else 0.0
+    cyf, cxf = y1 + ry + dy, x1 + cx + dx
+    # QC score: correlate a synthetic '+' with a patch around the junction.
+    tpl = _synth_plus()
+    r = tpl.shape[0]
+    py1, px1 = int(round(cyf)) - r, int(round(cxf)) - r
+    patch = proc[max(0, py1):py1 + 3 * r, max(0, px1):px1 + 3 * r]
+    score = 0.0
+    if patch.shape[0] >= r and patch.shape[1] >= r:
+        res = cv2.matchTemplate(patch, tpl, cv2.TM_CCOEFF_NORMED)
+        score = float(res.max())
+    return cyf, cxf, score
+
+
+def detect_dark_cross_junction(gray, window, band=0.15, pct=20, blur=1.5,
+                               subpixel=True):
+    """Locate a DARK '+' fiducial junction on a light-ish box / terrain by
+    projecting a dark-pixel mask.
+
+    Variant of detect_cross_junction for scans where the cross is a dark line
+    that sits inside an over-exposed bright box (e.g. the 8-bit under-exposed
+    MAP films): there, a blackhat lights up the box's internal terrain and
+    swamps the thin cross. Thresholding the *raw* gray at a low percentile keeps
+    only genuinely dark pixels — the bright box interior drops out — so the dark
+    cross lines dominate the column/row projections. `gray` is the raw uint8
+    image (preprocess "raw"); `pct` is the dark-pixel percentile. Same central
+    `band` rebate guard and synthetic-'+' QC score as detect_cross_junction.
+    """
+    y1, y2, x1, x2 = window
+    sub = gray[y1:y2, x1:x2]
+    if blur > 0:
+        sub = cv2.GaussianBlur(sub, (0, 0), blur)
+    h, w = sub.shape
+    dm = (sub < np.percentile(sub, pct)).astype(np.float32)
+    colsum = dm.sum(axis=0)
+    rowsum = dm.sum(axis=1)
+    bx, by = int(w * band), int(h * band)
+    cx = bx + int(np.argmax(colsum[bx:w - bx]))
+    ry = by + int(np.argmax(rowsum[by:h - by]))
+    dx = _parab_offset(colsum, cx) if subpixel else 0.0
+    dy = _parab_offset(rowsum, ry) if subpixel else 0.0
+    cyf, cxf = y1 + ry + dy, x1 + cx + dx
+    # QC score: NCC of a synthetic dark '+' (inverted) with a patch.
+    tpl = 255 - _synth_plus()
+    r = tpl.shape[0]
+    py1, px1 = int(round(cyf)) - r, int(round(cxf)) - r
+    patch = gray[max(0, py1):py1 + 3 * r, max(0, px1):px1 + 3 * r]
+    score = 0.0
+    if patch.shape[0] >= r and patch.shape[1] >= r:
+        score = float(cv2.matchTemplate(patch, tpl, cv2.TM_CCOEFF_NORMED).max())
+    return cyf, cxf, score
+
+
 def _parabolic_subpixel(res, py, px):
     """Sub-pixel peak offset via 1-D parabolic fit on the correlation surface."""
     h, w = res.shape
@@ -219,24 +317,41 @@ def detect_frame(path, cfg, corner_tpl, midside_tpl):
             row[f"{lab}_y"], row[f"{lab}_x"], row[f"{lab}_score"] = cy, cx, sc
             coords[lab] = (cy, cx)
 
-    if midside_tpl is not None:
+    if (midside_tpl is not None
+            or cfg.get("midside_method") in ("cross_projection",
+                                             "dark_cross_projection")):
         mexp = cfg.get("midside_expected")
         if mexp:
-            half = int(cfg.get("midside_window_half", cfg.get("corner_window_half", 700)))
             H, W = img.shape[:2]
+            hcfg = cfg.get("midside_window_half", 700)
             mwins = []
             for lab in MIDSIDE_LABELS:
                 fy, fx = mexp[lab]
+                # window half may be a per-label dict (tight windows for faint
+                # marks) or a single int shared across positions.
+                hlab = int(hcfg[lab] if isinstance(hcfg, dict) else hcfg)
                 cy, cx = int(fy * H), int(fx * W)
-                mwins.append([max(0, cy - half), min(H, cy + half),
-                              max(0, cx - half), min(W, cx + half)])
+                mwins.append([max(0, cy - hlab), min(H, cy + hlab),
+                              max(0, cx - hlab), min(W, cx + hlab)])
         else:
             mwins = hipp.core.define_midside_windows(img)
+        mmethod = cfg.get("midside_method", "template")
+        band = float(cfg.get("cross_band", 0.15))
+        pcfg = cfg.get("cross_pct", 20)
+        blur = float(cfg.get("cross_blur", 1.5))
         for lab, win in zip(MIDSIDE_LABELS, mwins):
-            tpl = _tpl_for(midside_tpl, lab)
-            if tpl is None:
-                continue
-            cy, cx, sc = match_in_window(img, tpl, win, cfg.get("subpixel", True))
+            if mmethod == "cross_projection":
+                cy, cx, sc = detect_cross_junction(
+                    img, win, band, cfg.get("subpixel", True))
+            elif mmethod == "dark_cross_projection":
+                pct = int(pcfg[lab] if isinstance(pcfg, dict) else pcfg)
+                cy, cx, sc = detect_dark_cross_junction(
+                    img, win, band, pct, blur, cfg.get("subpixel", True))
+            else:
+                tpl = _tpl_for(midside_tpl, lab)
+                if tpl is None:
+                    continue
+                cy, cx, sc = match_in_window(img, tpl, win, cfg.get("subpixel", True))
             row[f"{lab}_y"], row[f"{lab}_x"], row[f"{lab}_score"] = cy, cx, sc
             coords[lab] = (cy, cx)
 
@@ -282,7 +397,9 @@ def main():
 
     # Geometry per frame
     have_corner = corner_tpl is not None
-    have_midside = midside_tpl is not None
+    have_midside = (midside_tpl is not None
+                    or cfg.get("midside_method") in ("cross_projection",
+                                                     "dark_cross_projection"))
     geo = []
     for _, r in df.iterrows():
         g = {"fileName": r["fileName"]}

@@ -1,0 +1,4 @@
+MAP: 1 REVIEW (red CHECK), 0 weak-score (amber), 3 OK, of 4 frames.
+REVIEW = a geometry outlier (verify the CHECK mark); weak = low score but geometry OK.
+
+REVIEW  MAP454_frame80627.tif  —  REVIEW: ML-MR dist +20px -> ML

@@ -454,3 +454,61 @@ where both films of a "family" turned out to be **different cameras**.
   mid-sides by opposing distance, not intersection angle, and keep the corners
   as the principal-point authority. The QC angle tolerance should be calibrated
   to the mark type (added per-set `ANG_TOL_OVERRIDE` in `hap_qc_visual.py`).
+
+## Session 10 — MAP (MAP449 + MAP450 + MAP454 converged; MAP451 blocked)
+
+Config `workspace/config_MAP.json`, outputs `workspace/hap_eval_MAP/`. A
+**distinct wide-aspect camera** (W:H ≈ 1.37), new to the library.
+
+### Outcome — 16-bit MAP films (MAP449 ×1, MAP450 ×2, MAP454 ×1) — CONVERGED
+- **Format:** 16-bit L, ~19867–20037 × 14533–14573 (wide). One camera at one
+  scale: opposing distances match across all three films.
+- **Layout: 4 mid-side long `+` crosses, NO corner marks.** Corners are **45°
+  chamfered** (no fiducial). Each cross = long thin BLACK arm ⟂ its edge
+  (reaching the rebate) + short arm ∥ edge, junction ~6 % in from the edge.
+  Same mark family as CAC mid-sides but corner-less and much longer-armed.
+- **Key detection finding — template matching cannot detect a long bare cross.**
+  It **slides along the long arm** (busy bright terrain forms false `+`
+  junctions on the stem); MAP454's bottom mark slid 150–360 px in *every*
+  template/window/preprocess combination. Fixed with a new **line-projection**
+  detector: `detect_cross_junction` (config `midside_method:
+  "cross_projection"`) takes the junction as the intersection of the dominant
+  bright column & row after `blackhat:25` — a whole-line position that cannot
+  slide. A **central-band guard** (`cross_band`) excludes the bright film
+  **rebate edge**, which otherwise captured MAP454's right mark at the frame
+  boundary. All 16 marks located to ≤1.5 px of the visually-verified junctions.
+- **Metrics:** L–R 17627–17652 px (range 25, 0.14 %); T–B 12650–12664 px
+  (range 14); angle 89.96–89.99° (std 0.014°); MAP450's two frames agree <1 px.
+  1 REVIEW frame (MAP454) — the +20 px L–R deviation is a real cross-film scale
+  difference (its marks sit ~20 px further apart + ~75 px left), not a
+  misdetection; the closeup shows all 4 reticles dead-on. Scores 0.55–0.89
+  (weak = intrinsically faint / busy-terrain marks; geometry is authoritative,
+  as on CAC80).
+
+### MAP451 (8-bit, single frame) — PARKED / BLOCKED (see BLOCKERS.md)
+- Same camera scaled ~0.79×, but **8-bit and badly under-exposed** (median gray
+  ~6–16), and its crosses are **dark `+` inside an over-exposed bright box** on
+  near-black terrain — blackhat lights the box, so `cross_projection` fails.
+- Added a `dark_cross_projection` method (dark-pixel-mask projection; bright box
+  drops out). It located **3/4 marks** dead-on (ML, MT, MB); the faint **MR** is
+  unrecoverable (box interior is dark-terrain-heavy). **Blocked because n = 1**:
+  the guidelines validate by cross-frame reproducibility, impossible with one
+  mid-side-only under-exposed frame. Needs more MAP451 frames to unblock.
+
+### Pipeline additions this session (`scripts/hap_fiducials.py`)
+- `detect_cross_junction` + `midside_method: "cross_projection"` — line-projection
+  junction detector for long thin `+` crosses (anti-slide), with `cross_band`
+  rebate guard. **This is the reusable win** for long-cross mark cameras.
+- `detect_dark_cross_junction` + `midside_method: "dark_cross_projection"` —
+  dark-mask variant for dark-cross-in-bright-box on under-exposed scans
+  (forward-useful for Session 17's 8-bit MAP films). Per-label
+  `midside_window_half` + `cross_pct` supported.
+
+### For Session 12 (Phase-2 report)
+- New camera format: **wide-aspect, mid-side-only, chamfered corners, long `+`
+  crosses.** New guideline point: **long bare cross fiducials must be detected by
+  line projection, not template matching** — template NCC slides along the long
+  arm and no window/preprocess fixes it. First set in the library with **no
+  corner marks and no template file at all** (templateless projection detector).
+- First **blocker** in the project: a single under-exposed frame (MAP451) is
+  unvalidatable; recorded in `BLOCKERS.md` rather than forced.

@@ -1,0 +1,21 @@
+{
+  "_comment": "MAP 16-bit films (MAP449 x1, MAP450 x2, MAP454 x1) full-res fiducial detection. Frames ~19900-20040 x 14530-14575 uint16 (16-bit L, WIDE aspect W:H~1.37 -- a distinct camera format from the ~square Phase-1/2 films). FIDUCIALS: 4 MID-SIDE marks only, NO corner marks (image corners are 45-deg chamfered, no fiducial). Each mark is a long thin BLACK '+' cross on terrain: the long arm is PERPENDICULAR to its edge (reaching the rebate), the short arm PARALLEL to the edge, crossing at a junction ~6% in from the edge. Because the long arm is very long and terrain is busy, template matching SLIDES along the arm; detected instead by LINE PROJECTION (detect_cross_junction): junction = intersection of the dominant bright vertical & horizontal lines after blackhat. Central-band guard (cross_band) excludes the bright rebate edge. Windows proportional per-frame. MAP451 (8-bit, single frame, under-exposed, smaller) is PARKED as a blocker -- see BLOCKERS.md (same camera scaled, but its faint dark-cross-in-bright-box marks + n=1 make reproducible detection impossible without more frames).",
+  "frames": [
+    "/home/bilby/hap-frames/MAP/MAP449/MAP449_frame80758.tif",
+    "/home/bilby/hap-frames/MAP/MAP450/MAP450_frame81338.tif",
+    "/home/bilby/hap-frames/MAP/MAP450/MAP450_frame81342.tif",
+    "/home/bilby/hap-frames/MAP/MAP454/MAP454_frame80627.tif"
+  ],
+  "outdir": "workspace/hap_eval_MAP",
+  "preprocess": "blackhat:25",
+  "subpixel": true,
+  "midside_method": "cross_projection",
+  "cross_band": 0.15,
+  "midside_expected": {
+    "midside_left":   [0.4994, 0.0565],
+    "midside_top":    [0.0637, 0.5000],
+    "midside_right":  [0.4988, 0.9447],
+    "midside_bottom": [0.9340, 0.4996]
+  },
+  "midside_window_half": 400
+}
