@@ -149,8 +149,11 @@ MAP films.
       needs more MAP451 frames. Added a `dark_cross_projection` method (located
       3/4 MAP451 marks) for when they arrive / for Session 17's 8-bit MAPs.
 
-## Session 11 — SVY (SVY306 + SVY447 + SVY1358, 5 + 5 + 5 frames)
+## Session 11 — SVY (SVY306 + SVY447 + SVY1358, 5 + 5 + 5 frames) — SKIPPED (deferred)
 
+- [~] **SKIPPED for now** (2026-07-04): these frames are judged too hard to be
+      worth the effort at this stage. Revisit after we've kicked some goals on
+      easier sets. Do not attempt in the normal session order.
 - [ ] Full pipeline. SVY306/447 are 16-bit ~20150×19580; **SVY1358 is 8-bit
       15104²** and may be a different camera — characterize it separately and do
       not assume one SVY template covers all three.
