@@ -99,9 +99,18 @@ MAP films.
 
 ## Session 8 — CAG67 (5 frames)
 
-- [ ] Full pipeline. 16-bit single film — try the SO345 corner-X seed as iter 0;
+- [x] Full pipeline. 16-bit single film — try the SO345 corner-X seed as iter 0;
       characterize whether CAG shares SO's bright-X-on-corner layout or the CAC
       dark-`+` layout.
+      DONE: **CAG shares SO's bright-X corners** — SO345 `corner_xcross`
+      template converged at iter 0 (scores 0.90–0.95, diagonals 25055 px ≈
+      SO345's 25050 → *same 16-bit camera*, W>H ~19753×20670). But CAG67 **adds 4
+      mid-side fiducials SO345 lacks**: triangular tab/notch marks cut into the
+      film rebate edge (top apex-up tab, bottom V-notch, left/right outward
+      arrowheads), matched raw with per-position apex-centred templates (scores
+      0.89–1.00). Corner angle 89.994°, mid-side 89.853° (systematic tab-shape
+      asymmetry), corner↔mid PP agree ~14 px. 1 frame flagged (5257, benign
+      ~0.1 % mid-side distance wobble, all marks correct).
 
 ## Session 9 — CAGC (CAGC19 + CAGC7505, 5 + 5 frames)
 

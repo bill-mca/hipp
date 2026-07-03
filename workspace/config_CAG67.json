@@ -1,0 +1,36 @@
+{
+  "_comment": "CAG67 full-res fiducial detection. 5 frames ~19753x20670 uint16 (16-bit L, W>H). FIDUCIALS: 8 marks. CORNERS: 4 bright white X-crosses w/ central dot on black rebate -- IDENTICAL to SO345 (same camera; corner diagonals ~25055 px match SO345's 25050). Reuses the SO345 corner_xcross template, converged at iter 0 (scores 0.90-0.95). MID-SIDES: 4 triangular tab/notch marks cut into the film rebate edge, one per side, DIFFERENT shapes (top bright apex-up tab, bottom dark V-notch, left/right arrowhead tabs pointing outward). Per-position templates centred on each tab apex (extracted from frame5008). Raw preprocess (marks are high-contrast film-vs-rebate silhouettes). Windows proportional per-frame.",
+  "frames": [
+    "/home/bilby/hap-frames/CAG/CAG67/CAG67_frame5008.tif",
+    "/home/bilby/hap-frames/CAG/CAG67/CAG67_frame5028.tif",
+    "/home/bilby/hap-frames/CAG/CAG67/CAG67_frame5121.tif",
+    "/home/bilby/hap-frames/CAG/CAG67/CAG67_frame5251.tif",
+    "/home/bilby/hap-frames/CAG/CAG67/CAG67_frame5257.tif"
+  ],
+  "outdir": "workspace/hap_eval_CAG67",
+  "preprocess": "raw",
+  "subpixel": true,
+  "reject_threshold": 0.3,
+  "reject_mode": "absolute_floor",
+  "corner_template": "workspace/hap_eval_CAG67/templates/corner_xcross.tif",
+  "corner_expected": {
+    "corner_tl": [0.0513, 0.0937],
+    "corner_tr": [0.0511, 0.9508],
+    "corner_br": [0.9478, 0.9512],
+    "corner_bl": [0.9484, 0.0940]
+  },
+  "corner_window_half": 500,
+  "midside_templates": {
+    "midside_left":   "workspace/hap_eval_CAG67/templates/midside_left.tif",
+    "midside_top":    "workspace/hap_eval_CAG67/templates/midside_top.tif",
+    "midside_right":  "workspace/hap_eval_CAG67/templates/midside_right.tif",
+    "midside_bottom": "workspace/hap_eval_CAG67/templates/midside_bottom.tif"
+  },
+  "midside_expected": {
+    "midside_left":   [0.5007, 0.0510],
+    "midside_top":    [0.0063, 0.5227],
+    "midside_right":  [0.4999, 0.9940],
+    "midside_bottom": [0.9943, 0.5210]
+  },
+  "midside_window_half": 350
+}

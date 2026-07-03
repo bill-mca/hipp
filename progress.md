@@ -332,3 +332,63 @@ re-validated.
   meaningfully smaller than the window to actually search.
 - CAC60 is the smaller, wider-than-tall CAC frame — first W>H frame in the
   library; fractions do not transfer 1:1 from the square CAC films.
+
+## Session 8 — CAG67 (5 frames) — COMPLETE / CONVERGED
+
+Config `workspace/config_CAG67.json`, outputs `workspace/hap_eval_CAG67/`.
+16-bit like SO345; seeded from the SO345 corner-X template per the backlog.
+
+### Outcome
+- **Format:** ~19753×20670 uint16 (16-bit L, **W>H**), same aspect/scale family
+  as SO345.
+- **Layout: 8 marks = 4 corner + 4 mid-side.** Corners are **bright white
+  X-crosses** (central dot, on black rebate) — the SO345 layout. Mid-sides are
+  **4 triangular tab/notch marks cut into the film rebate edge**, one per side,
+  each a *different* shape (top bright apex-up tab, bottom dark V-notch,
+  left/right arrowhead tabs pointing outward). Raw preprocess (all marks are
+  high-contrast film-vs-rebate silhouettes — no morphology).
+- **Corners = SO345, same camera.** The SO345 `corner_xcross.tif` template
+  **converged at iter 0**: scores 0.90–0.95, corner diagonals **25055 px
+  (std 0.6, range 1.6)** — essentially identical to SO345's 25050 px.
+- **Mid-sides are new vs SO345** (which was corner-only, its round border objects
+  being instrument dials). Built 4 per-position tab templates centred on each
+  apex from frame5008; raw NCC on the bright-tab-vs-black-rebate silhouette gives
+  scores 0.89–1.00.
+- **Templates:** `templates/corner_xcross.tif` (SO345 seed) + per-position
+  `templates/midside_{left,top,right,bottom}.tif`. Windows corner half=500,
+  mid-side half=350.
+- **Iterations:** 0 SO345 corner seed (converged) → 1 mid-side characterization
+  → 2 per-position apex tab templates (converged). See `iteration_log.md`.
+
+### Convergence checklist (guidelines)
+- [x] **Match scores** — corners 0.90–0.95, mid-sides 0.89–1.00, unimodal per
+      position.
+- [x] **Opposing distances constant** — corner diagonals std 0.6 px; mid-side
+      L–R 19475 (std 6.6), T–B 19492 (std 11.0, inflated almost entirely by
+      frame5257).
+- [x] **Intersection angles** — corner **89.994°±0.003°**; mid-side
+      **89.853°±0.003°** (a consistent ~0.15° off-square from tab-shape
+      asymmetry, not noise — std is 0.003°).
+- [x] **Corner vs mid-side PP agree** — corner PP (9870, 10802) vs mid-side PP
+      (9883, 10788), **~14 px**. (First set where the corner *and* mid PP are
+      both available on a 16-bit SO-style camera — SO345 had no mid marks.)
+- [x] **PP stable** — PP std ~9.5 px across the 5 frames.
+- [x] **Worst frame inspected** — frame5257 (mid-side −14/−24 px distance flag)
+      closeup shows all 8 marks correctly on their fiducials; the CHECK is a
+      benign ~0.1 % apex-localization wobble, not a misdetection
+      (`qc/FLAGGED_FRAMES.txt`, 1 review / 0 weak).
+- [ ] **RMSE vs ground truth** — not collected.
+
+### Key finding for Session 12
+- **CAG67 corners = SO345 (same 16-bit camera):** the SO345 bright-X template
+  transfers with zero adaptation and reproduces the 25050 px diagonal. But CAG67
+  *adds* mid-side fiducials SO345 lacks — **film-edge triangular tabs/notches**,
+  a new mark type: high-contrast silhouettes matched in raw space with
+  per-position templates, giving a mid-side PP cross-check on an SO-style camera
+  for the first time. The ~0.15° off-square mid-side angle is a real,
+  reproducible consequence of the four tabs having different shapes (so their
+  apexes aren't a perfectly rectangular reference set) — a caution that mid-side
+  geometry from asymmetric edge tabs validates by *low spread*, not by hitting
+  exactly 90°.
+- For Session 16 (CAG4054, same CAG family): reuse both the SO345 corner-X
+  template and these 4 per-position edge-tab templates as iter 0.
