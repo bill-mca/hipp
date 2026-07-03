@@ -1,0 +1,30 @@
+{
+ "_comment": "AUSC91 full-res fiducial detection. 5 frames ~19335x20630 RGB 24-bit uint8 (FIRST colour set). CHANNEL: green single-channel reduction (marks sit in neutral black film rebate; green is sharpest, avoids cross-channel blur). FIDUCIALS: 4 mid-side marks only, one per side, of DIFFERING shapes, all BRIGHT features in the DARK rebate: left/right = small bright round DOT; top = triangular TAB apex protruding into the top rebate; bottom = border NOTCH. No corner fiducials. Per-position templates required (dot/tab/notch differ). Templates extracted from AUSC91_frame000 green channel. Preprocess=raw (high contrast bright-on-black; no black-hat needed). Windows proportional per-frame.",
+ "frames": [
+  "/home/bilby/hap-frames/AUSC/AUSC91/AUSC91_frame000.tif",
+  "/home/bilby/hap-frames/AUSC/AUSC91/AUSC91_frame001.tif",
+  "/home/bilby/hap-frames/AUSC/AUSC91/AUSC91_frame006.tif",
+  "/home/bilby/hap-frames/AUSC/AUSC91/AUSC91_frame008.tif",
+  "/home/bilby/hap-frames/AUSC/AUSC91/AUSC91_frame013.tif"
+ ],
+ "outdir": "workspace/hap_eval_AUSC91",
+ "channel": "green",
+ "corner_template": null,
+ "midside_templates": {
+  "midside_left": "workspace/hap_eval_AUSC91/templates/left.tif",
+  "midside_top": "workspace/hap_eval_AUSC91/templates/top.tif",
+  "midside_right": "workspace/hap_eval_AUSC91/templates/right.tif",
+  "midside_bottom": "workspace/hap_eval_AUSC91/templates/bottom.tif"
+ },
+ "preprocess": "raw",
+ "subpixel": true,
+ "reject_threshold": 0.0,
+ "midside_expected": {
+  "midside_left": [0.49868, 0.08163],
+  "midside_top": [0.00621, 0.49937],
+  "midside_right": [0.50209, 0.98134],
+  "midside_bottom": [0.99043, 0.49685]
+ },
+ "midside_window_half": 300,
+ "reject_mode": "absolute_floor"
+}

@@ -1,0 +1,25 @@
+{
+ "_comment": "AUSC142 full-res fiducial detection. 5 frames ~19350x20652 RGB 24-bit uint8. DIFFERENT fiducial system from AUSC91 despite shared family name: 4 mid-side CONCENTRIC-RING (bullseye) targets in the black rebate (left/right high-contrast bright; top/bottom lower-contrast grey, and each sits beside a rectangular cross-block data annotation that must be kept out of / lose to the window match). One shared ring template (green channel, raw preprocess) covers all 4 positions. AUSC91 dot/tab/notch templates do NOT transfer (scores collapsed to ~0.2). Ring template + centres from AUSC142_frame08. Windows proportional per-frame.",
+ "frames": [
+  "/home/bilby/hap-frames/AUSC/AUSC142/AUSC142_frame08.tif",
+  "/home/bilby/hap-frames/AUSC/AUSC142/AUSC142_frame120.tif",
+  "/home/bilby/hap-frames/AUSC/AUSC142/AUSC142_frame140.tif",
+  "/home/bilby/hap-frames/AUSC/AUSC142/AUSC142_frame26.tif",
+  "/home/bilby/hap-frames/AUSC/AUSC142/AUSC142_frame28.tif"
+ ],
+ "outdir": "workspace/hap_eval_AUSC142",
+ "channel": "green",
+ "corner_template": null,
+ "midside_template": "workspace/hap_eval_AUSC142/templates/ring.tif",
+ "preprocess": "raw",
+ "subpixel": true,
+ "reject_threshold": 0.0,
+ "midside_expected": {
+  "midside_left": [0.50168, 0.08658],
+  "midside_top": [0.02816, 0.53143],
+  "midside_right": [0.50364, 0.97356],
+  "midside_bottom": [0.97499, 0.52954]
+ },
+ "midside_window_half": 350,
+ "reject_mode": "absolute_floor"
+}

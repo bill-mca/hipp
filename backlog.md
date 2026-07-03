@@ -1,16 +1,6 @@
 # Backlog — Fiducial detection across the hap-frames test library
 
-**Goal:** identify the fiducial marks in every frame of every image set in
-`~/hap-frames/`, following `docs/fiducial-detection-guidelines.md`, then
-report on the process and results.
-
-**Method:** one work session per image set (Sessions 1–4), then one reporting
-session (Session 5). Each image-set session runs the full guidelines pipeline
-independently — characterize, template, detect, iterate, verify, spot-check —
-and must leave behind enough logged history for Session 5 to reconstruct the
-iteration narrative.
-
-## The image sets
+## Phase 1 image sets (complete)
 
 | Session | Set | Frames | Path | Notes |
 |---|---|---|---|---|
@@ -18,138 +8,95 @@ iteration narrative.
 | 2 | CAC88 | 14 | `~/hap-frames/CAC/CAC88/` | Small set; pilot for the CAC camera |
 | 3 | CAC80 | 63 | `~/hap-frames/CAC/CAC80/` | May seed templates from CAC88 results, but re-validate per guidelines |
 | 4 | CAC81 | 84 | `~/hap-frames/CAC/CAC81/` | Largest set; same seeding caveat |
-| 5 | — | — | — | Final report across all four sets |
+| 5 | — | — | — | Final report across the four Phase-1 sets |
+
+## Phase 2 image sets (new — to do)
+
+Measured 2026-07-03 from one sample frame per film. All are full-resolution GA
+scans; per-frame dimensions vary within a film (assume the numbers below are
+representative, not exact). **New wrinkles vs Phase 1:** the AUSC and CAGC
+families are **24-bit RGB** (Phase 1 was all single-channel) — Stage 1 must
+decide a channel→grayscale reduction before templating; and several families
+are 16-bit like SO345 rather than 8-bit like CAC.
+
+| Session | Set(s) | Frames | Path(s) | Format | Notes |
+|---|---|---|---|---|---|
+| 6 | AUSC91, AUSC142 | 5 + 5 | `~/hap-frames/AUSC/` | RGB 24-bit, ~20630×19335, ~1.2 GB | First colour sets; pick + record the channel→gray reduction |
+| 7 | CAC60 | 5 | `~/hap-frames/CAC/CAC60/` | 8-bit L, 15104×14848, ~214 MB | Same CAC camera family as Phase 1 but smaller frame; seed from CAC88 templates + `blackhat` preprocess, re-validate |
+| 8 | CAG67 | 5 | `~/hap-frames/CAG/CAG67/` | 16-bit, 20670×19753, ~779 MB | Single film; 16-bit like SO345 — try the SO seed as iter 0 |
+| 9 | CAGC19, CAGC7505 | 5 + 5 | `~/hap-frames/CAGC/` | RGB, up to 20803×19732 | Largest frames on disk (CAGC7505 ~2.3 GB ea); plan memory carefully |
+| 10 | MAP449, MAP450, MAP451, MAP454 | 1 + 2 + 1 + 1 | `~/hap-frames/MAP/` | 16-bit, ~19959×14573 | Distinct wide aspect (much shorter than tall dim of others) → likely different camera format; only 5 frames total across 4 films |
+| 11 | SVY306, SVY447, SVY1358 | 5 + 5 + 5 | `~/hap-frames/SVY/` | Mixed | SVY306/447 16-bit ~20150×19580; **SVY1358 8-bit 15104²** — characterize 1358 separately, it may be a different camera |
+| 12 | — | — | — | — | Phase 2 report (same structure as Session 5), across the Phase 2 sets |
 
 Frames are full-resolution 16-bit grayscale TIFFs, roughly 20,000 × 20,000 px
 and up to ~780 MB each. Plan for that: process frames one at a time or in
 small batches, downsample for coarse window/mark localization where the
 pipeline allows, and expect per-frame dimensions to vary within a film.
 
-## Ground rules (all sessions)
-
-- **Originals are immutable.** Never modify anything under `~/hap-frames/`.
-  Copy or hardlink frames into the project workspace; all processing happens
-  there.
-- **Follow the guidelines.** `docs/fiducial-detection-guidelines.md` is the
-  process definition: Stage 1–6 in order, convergence checklist before
-  declaring a set done.
-- **Nothing transfers without re-validation.** Templates or thresholds seeded
-  from another film (or from the low-res preview work) must be re-tuned and
-  re-validated at full resolution on the new set.
-- **Outputs** go in `workspace/hap_eval_<FILM>/` (untracked; large artifacts
-  stay out of git):
-  - `templates/` — final template chips (standard + high-res)
-  - `fiducial_coordinates.csv` — per-frame subpixel coordinates + match
-    scores for every mark position
-  - `qc/` — metric tables and plots (score distributions, opposing
-    distances, angles, principal points, detection-crop grids)
-  - `iteration_log.md` — see logging requirement below
-- **Commit to git** (small files only): configs, final templates,
-  per-set summary metrics, `iteration_log.md` copies if useful, and updates
-  to `backlog.md` / `progress.md`. Push to Gitea only.
-- **Logging requirement (critical for Session 5):** every template iteration
-  must be recorded in the set's `iteration_log.md` at the time it happens:
-  what was changed (template / preprocessing / window / threshold — one
-  change per iteration), and the resulting median + spread of match scores
-  per mark position. Session 5 cannot reconstruct this after the fact.
-- Update `progress.md` at session end: status per set, blockers, and the
-  convergence checklist state.
-
 ---
 
-## Session 1 — SO345 (15 frames)
+# Phase 1 — original CAC + SO sets (complete)
 
-- [x] Stage 1: characterize SO345 — mark layout (corner/mid-side/both), mark
-      appearance, polarity, per-frame pixel dimensions, resolution. Record in
-      `workspace/hap_eval_SO345/characterization.md`.
-      (4 corner X-crosses only; no mid-side marks; ~19730×20650 px per-frame.)
-- [x] Stage 2: seed templates from the existing
-      `workspace/input_data/fiducials/` chips (they derive from
-      SO345_frame028); verify they match this set's marks at full res, else
-      re-extract. (Seed chips **unusable** — re-extracted corner X template from
-      SO345_frame029; midside chip was blank noise, dropped.)
-- [x] Stage 3: run windowed detection over all 15 frames; capture the full
-      per-mark, per-frame score table. (`fiducial_coordinates.csv`.)
-- [x] Stage 4: iterate templates per the guidelines until the score
-      distribution is high and unimodal; log every iteration in
-      `iteration_log.md`; tune the rejection threshold last. (3 iterations;
-      threshold = 0.30 absolute floor.)
-- [x] Stage 5: compute geometric QC over the set — opposing-mark distances,
-      intersection angles, principal-point consistency and stability. Flag
-      outlier frames. (dist std <0.7 px; angle 90.00°±0.002°; PP std ~4 px;
-      no outlier frames.)
-- [x] Stage 6: adversarial visual spot-check (worst scores, worst geometry,
-      random control); save the crop grids to `qc/`. (`qc/detection_grids/`.)
-- [x] Work through the convergence checklist; record its state in
-      `progress.md`. List any individual problem frames with cause. (Converged;
-      no failing frames; TL is weakest-scoring but correctly located.)
-- [x] Commit configs, templates, summary metrics, logs; push to Gitea.
+- [x] Session 1
+- [x] Session 2
+- [x] Session 3
+- [x] Session 4
+- [x] Session 5 --- final report
 
-## Session 2 — CAC88 (14 frames)
+# Phase 2 — new families: AUSC, CAC60, CAG, CAGC, MAP, SVY (to do)
 
-- [x] Same Stage 1–6 process as Session 1, seeded from scratch. (8 marks: 4
-      corner + 4 mid-side, all dark `+` crosses. Corner template shared; a
-      single compact symmetric `+` covers all four mid-sides. Black-hat
-      preprocess isolates the crosses from terrain.)
-- [x] Note in `characterization.md` what distinguishes the CAC camera from
-      SO345. (8 vs 4 marks; dark `+` vs bright `X`; over-terrain mid-sides;
-      8-bit ~16110² vs 16-bit ~19730×20650; black-hat vs raw preprocess.)
-- [x] Convergence checklist, problem frames, commit + push as in Session 1.
-      (Converged in 3 iterations; all distances std <1 px, corner & mid-side PP
-      agree to ~3 px; flagged frame5091 midside_bottom + frame5089 corner_br as
-      damaged but verified-located.)
+## Session 6 — AUSC (AUSC91 + AUSC142, 5 + 5 frames)
 
-## Session 3 — CAC80 (63 frames)
+- [x] Full pipeline. **First RGB family** — Stage 1 must fix the channel→gray
+      reduction before any templating. Both films likely share one AUSC camera;
+      characterize AUSC91 first, then confirm AUSC142 reuses its templates.
+      DONE: channel→gray = **green single-channel** (marks in neutral rebate).
+      **The two films are DIFFERENT cameras**, not one: AUSC91 = 4 mid-side
+      dot/tab/notch marks (per-position templates, converged iter 0, scores
+      0.90–0.996); AUSC142 = 4 mid-side concentric-**ring** bullseyes (one
+      shared template, converged; AUSC91 templates scored ~0.2 — did not
+      transfer). Both: angle ≈ 90° (89.948° / 89.998°), opposing distances
+      std ≤ 3.3 / 0.5 px, 0 flagged frames. No corner marks on either.
 
-- [x] Stage 1 characterization — confirmed **same CAC camera/format as CAC88**
-      (8 marks, dark `+` crosses, 8-bit ~16060²). Two new wrinkles: grainy
-      low-contrast film + two internal scan-scale regimes (≤5022 vs ≥5025).
-- [x] Stage 2: seeded CAC88 templates (verified as iter 0), then re-extracted
-      native CAC80 templates; the real fix was preprocessing, not templates.
-- [x] Stages 3–6 over all 63 frames, distribution-driven. Key iteration:
-      **Gaussian pre-blur before black-hat (`blackhat:25:2.5`)** to beat film
-      grain, then median-centred tight windows. Geometry evaluated within each
-      scale regime.
-- [x] Convergence checklist, problem frames, commit + push. (Mid-sides converged
-      to ~1 px; corners ~8–11 px within regime; corner/mid-side PP agree ~5 px;
-      16 grainy/damaged frames flagged — 5124/5125/5001 worst.)
+## Session 7 — CAC60 (5 frames)
 
-## Session 4 — CAC81 (84 frames)
+- [ ] Full pipeline, seeded from the Phase-1 CAC templates + `blackhat:25:2.5`
+      preprocess (verified as iter 0), then re-validated. Note the smaller
+      15104×14848 frame vs the ~16060² Phase-1 CAC films and whether that shifts
+      the mark windows.
 
-- [x] Same process as Session 3, seeded from CAC80 (its `blackhat:25:2.5`
-      pre-blur + compact templates — which scored better than CAC81-native
-      re-extraction) and re-validated. Single scale regime (unlike CAC80).
-- [x] Largest set: processed one frame at a time (each frame loaded, matched,
-      freed — see `hap_fiducials.py`); ~2 min wall-clock per full 84-frame pass.
-      CAC81's trait is per-frame translation (±~100 px), so windows stay
-      moderately wide and **geometry, not pixel position, is the outlier test**.
-- [x] Convergence checklist, problem frames, commit + push. (60/84 clean at
-      CAC88 quality, std 2–3 px; corner/mid-side PP agree ~5 px; weak position =
-      top/bottom mid-side, ~15 low-score slips recoverable via symmetry; 24
-      frames flagged, 5026 catastrophic.)
+## Session 8 — CAG67 (5 frames)
 
-## Session 5 — Final report
+- [ ] Full pipeline. 16-bit single film — try the SO345 corner-X seed as iter 0;
+      characterize whether CAG shares SO's bright-X-on-corner layout or the CAC
+      dark-`+` layout.
 
-Write `docs/hap-frames-fiducial-report.md` covering, for each image set and
-across the four:
+## Session 9 — CAGC (CAGC19 + CAGC7505, 5 + 5 frames)
 
-- [x] **Characteristics of each image set:** camera/mark layout, mark
-      appearance, polarity, resolution, frame-dimension variability, frame
-      count, and anything unusual (damage, data strips, scanner artifacts).
-- [x] **How detection was progressively constrained:** the iteration
-      narrative per set, reconstructed from the `iteration_log.md` files —
-      initial template choice, what the score distributions showed, what was
-      changed at each iteration and why, how the rejection threshold was
-      placed, and how many iterations each set took.
-- [x] **Metrics:** per set, the final numbers behind the convergence
-      checklist — match-score distribution (median/spread per mark
-      position), opposing-distance spread across frames, intersection-angle
-      deviation, principal-point stability (and corner vs mid-side agreement
-      where both exist), RMSE vs hand-clicked marks if any were made.
-      Present as tables; include the QC plots.
-- [x] **Problem frames:** every frame that failed convergence, with cause and
-      disposition.
-- [x] **Process assessment:** what in the guidelines worked, what needed
-      adaptation (e.g. full-res memory handling, template transfer between
-      CAC films), and recommended guideline amendments.
-- [x] Commit the report; push to Gitea.
+- [ ] Full pipeline. RGB (reuse the Session 6 channel→gray finding as a starting
+      point, re-validate). **Largest frames in the library** — CAGC7505 ~2.3 GB
+      each; process strictly one frame at a time and downsample for coarse
+      localization. Check whether CAGC19 and CAGC7505 are the same camera.
+
+## Session 10 — MAP (MAP449 + MAP450 + MAP451 + MAP454, 5 frames total)
+
+- [ ] Full pipeline. 16-bit with a **distinct wide aspect** (~19959×14573) →
+      probably a different camera format; characterize the mark layout carefully.
+      Only 1–2 frames per film, so geometry stats will be thin — lean on visual
+      spot-checks for verification.
+
+## Session 11 — SVY (SVY306 + SVY447 + SVY1358, 5 + 5 + 5 frames)
+
+- [ ] Full pipeline. SVY306/447 are 16-bit ~20150×19580; **SVY1358 is 8-bit
+      15104²** and may be a different camera — characterize it separately and do
+      not assume one SVY template covers all three.
+
+## Session 12 — Phase 2 report
+
+- [ ] Write `docs/hap-frames-fiducial-report-phase2.md` (same structure as
+      Session 5: per-set characteristics, iteration narrative, metrics tables +
+      QC plots, problem frames, process assessment) across the Phase-2 sets.
+      Note any guideline amendments the new formats forced (RGB reduction,
+      2.3 GB frame memory handling, wide-aspect MAP layout). Commit + push to
+      Gitea.

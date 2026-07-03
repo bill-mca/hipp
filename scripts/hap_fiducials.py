@@ -38,13 +38,26 @@ import hipp  # noqa: E402
 # ---------------------------------------------------------------------------
 # IO / preprocessing
 # ---------------------------------------------------------------------------
-def load_gray8(path):
+def load_gray8(path, channel=None):
     """Load a (possibly 16-bit) TIFF as uint8, replicating cv2 IMREAD_GRAYSCALE
     16->8 linear reduction (divide by 256) so it matches seed chips made with
-    plain cv2.imread."""
+    plain cv2.imread.
+
+    channel: RGB reduction for 3-channel scans. None/"red"/"green"/"blue" pick a
+    single channel (default red, index 0, back-compat); "lum" uses BT.601
+    luminance; an int selects that channel index. Single-channel is preferred
+    for these colour aerial scans because the fiducial marks sit in the neutral
+    black film rebate, so one sharp channel maximises SNR without cross-channel
+    mis-registration blur."""
     a = tifffile.imread(path)
     if a.ndim == 3:
-        a = a[..., 0]
+        cmap = {None: 0, "red": 0, "green": 1, "blue": 2}
+        if channel == "lum":
+            a = (0.299 * a[..., 0] + 0.587 * a[..., 1]
+                 + 0.114 * a[..., 2]).astype(a.dtype)
+        else:
+            idx = channel if isinstance(channel, int) else cmap[channel]
+            a = a[..., idx]
     if a.dtype == np.uint16:
         a = (a.astype(np.float32) / 256.0).clip(0, 255).astype(np.uint8)
     elif a.dtype != np.uint8:
@@ -180,7 +193,7 @@ def _tpl_for(templates, label):
 
 
 def detect_frame(path, cfg, corner_tpl, midside_tpl):
-    img = load_gray8(path)
+    img = load_gray8(path, cfg.get("channel"))
     img = preprocess(img, cfg.get("preprocess", "raw"))
     row = {"fileName": os.path.basename(path), "h": img.shape[0], "w": img.shape[1]}
     coords = {}

@@ -215,3 +215,62 @@ resolution regimes, translation-vs-position, full-res memory hygiene).
 fully clean; CAC80 (47/63) and CAC81 (60/84) converged with documented grain/
 damage/slip problem frames. Corner↔mid-side principal points agree to ≤6 px on
 every CAC set.
+
+---
+
+# Phase 2
+
+## Session 6 — AUSC (AUSC91 + AUSC142, 5 + 5 frames) — COMPLETE / CONVERGED
+
+First **colour (24-bit RGB)** family. Configs `workspace/config_AUSC91.json`
+and `config_AUSC142.json`; outputs `workspace/hap_eval_AUSC91/` and
+`workspace/hap_eval_AUSC142/`.
+
+### Channel → grayscale decision (the RGB wrinkle)
+- **Green single-channel.** Fiducials sit in the neutral black film rebate, so a
+  single sharp channel maximises SNR and avoids RGB→luminance cross-channel
+  blur. Added `load_gray8(path, channel)` support (`green`/`red`/`blue`/`lum`/
+  int) to `scripts/hap_fiducials.py`, threaded via new `"channel"` config key.
+  Back-compatible: default stays red-channel index 0.
+
+### Key finding: AUSC91 and AUSC142 are DIFFERENT cameras
+- The backlog guessed both films share one AUSC camera; they do not. Templates
+  did **not** transfer (AUSC91 templates scored ~0.16–0.43 on AUSC142).
+- **AUSC91:** 4 **mid-side** marks only, one per side, **different shapes**
+  (left/right bright **dot**, top triangular **tab** apex, bottom **notch**),
+  all bright-on-dark in the rebate. Per-position templates. Raw green preprocess.
+  **Converged iter 0** — scores left 0.996 / top 0.968 / right 0.994 /
+  bottom 0.901; L–R 18562 px (std 1.1), T–B 19030 px (std 3.3), angle
+  89.948° ± 0.006°, PP std ~5.5 px. 0 flagged.
+- **AUSC142:** 4 **mid-side concentric-ring (bullseye)** targets; one **shared**
+  ring template. Top/bottom rings lower-contrast (grey) and each ring sits
+  beside a bright rectangular cross-block annotation that wins the NCC match if
+  the ring is clipped → ring-centred windows. Converged in 2 iters (iter 1 ring
+  template; iter 2 re-centre template on true bullseye centre). Scores left 0.99
+  / top 0.71 / right 0.75 / bottom 0.72; L–R 18318 px (std 0.4), T–B 18321 px
+  (std 0.5), angle **89.998° ± 0.001°**, PP (≈9724, 10953) std ~6 px. Square
+  layout. 0 flagged.
+
+### Convergence checklist (guidelines) — both sets
+- [x] Match scores high, unimodal per position (AUSC91 0.90–0.996; AUSC142
+      0.61–0.99 — low top/bottom is intrinsic low ring contrast, not misdetects;
+      NCC is contrast-normalized so localisation is unaffected).
+- [x] Opposing distances constant (AUSC91 std ≤3.3 px; AUSC142 std ≤0.5 px).
+- [x] Intersection angles within a fraction of a degree (89.948° / 89.998°).
+- [n/a] Corner vs mid-side PP agreement — no corner marks on either set.
+- [x] Principal point stable (std ~5.5–6.4 px).
+- [x] Worst-score / worst-geometry survive visual inspection — Stage-6 closeups
+      all [ok], 0 flagged on both sets.
+- [ ] RMSE vs hand-clicked ground truth — not collected (no hand-clicks).
+
+### For Session 12 (Phase-2 report)
+- RGB reduction = green single-channel (documented, back-compatible pipeline flag).
+- "Family name ≠ one camera": AUSC91 (dot/tab/notch) and AUSC142 (rings) are the
+  first case where two films under one family label needed fully independent
+  characterization — a caution for the CAGC pair (Session 9) too.
+- New fiducial types this session: bright dot, triangular tab apex, border
+  notch, concentric-ring bullseye. Ring-vs-annotation-block distractor is a new
+  hazard (bright block wins NCC unless the window is mark-centred).
+- Unresolved: AUSC142 top/bottom rings are low-contrast; scores ~0.7 are fine
+  geometrically but a per-position or averaged ring template could lift them if
+  a report wants tighter score modes.
