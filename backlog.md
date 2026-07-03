@@ -114,10 +114,23 @@ MAP films.
 
 ## Session 9 — CAGC (CAGC19 + CAGC7505, 5 + 5 frames)
 
-- [ ] Full pipeline. RGB (reuse the Session 6 channel→gray finding as a starting
+- [x] Full pipeline. RGB (reuse the Session 6 channel→gray finding as a starting
       point, re-validate). **Largest frames in the library** — CAGC7505 ~2.3 GB
       each; process strictly one frame at a time and downsample for coarse
       localization. Check whether CAGC19 and CAGC7505 are the same camera.
+      DONE: green channel confirmed. **They are DIFFERENT cameras.** Both are
+      8-mark (4 corner + 4 mid-side edge notches) W>H films. CAGC19 = **8-bit**,
+      corners are **crosshair-in-circle reticles** (real chip, scores 0.80–1.0,
+      diagonals ~24617 px, low green contrast). CAGC7505 = **16-bit** (largest
+      frames in library, processed one at a time), corners are bright **×
+      crosses** (synthetic idealized-× template per the CAC60 finding, scores
+      0.78–0.81, diagonals ~25040 px). Corner geometry authoritative on both
+      (angle 89.996–89.998°±≤0.002°, diagonal std ≤1 px). Mid-side triangular
+      notches converge *across* the edge (opposing-dist std ~1–3 px) but their
+      apex slides *along* the edge → mid-side angle wobbles 0.3–0.5° (registered
+      a per-set mid-side angle tolerance in hap_qc_visual). 1 REVIEW frame each:
+      CAGC19 frame5093 (MR slid into the rebate, genuine misdetect), CAGC7505
+      frame835 (MB apex +17 px, benign wobble).
 
 ## Session 10 — MAP (MAP449 + MAP450 + MAP451 + MAP454, 5 frames total)
 

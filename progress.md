@@ -392,3 +392,65 @@ Config `workspace/config_CAG67.json`, outputs `workspace/hap_eval_CAG67/`.
   exactly 90°.
 - For Session 16 (CAG4054, same CAG family): reuse both the SO345 corner-X
   template and these 4 per-position edge-tab templates as iter 0.
+
+## Session 9 — CAGC (CAGC19 + CAGC7505, 5 + 5 frames) — COMPLETE / CONVERGED
+
+Configs `workspace/config_CAGC19.json`, `workspace/config_CAGC7505.json`;
+outputs `workspace/hap_eval_CAGC19/`, `workspace/hap_eval_CAGC7505/`. First set
+where both films of a "family" turned out to be **different cameras**.
+
+### Outcome
+- **Two different cameras**, not one CAGC camera as the backlog wondered:
+  | | CAGC19 | CAGC7505 |
+  |---|---|---|
+  | Format | RGB **8-bit** ~20803×19416 (W>H) | RGB **16-bit** ~20650×19732 (W>H); **largest frames in the library ~2.4 GB** |
+  | Corners | **crosshair-in-circle reticles** (⊕) | bright **× crosses** |
+  | Corner template | real reticle chip (frame4931) | **synthetic idealized ×** (CAC60 method) |
+  | Corner scores | 0.80–1.00 (low green contrast, one 0.39) | 0.77–0.81 (tight) |
+  | Corner diagonals | ~24617 px (distA std 0.28) | ~25040 px (distA std 0.95) |
+  | Corner angle | 89.998°±0.002° | 89.996°±0.001° |
+  | Mid-sides | 4 edge notches (top clean apex-down V; right S-step) | 4 shallow triangular edge notches |
+  | Review frames | 1 (frame5093 MR misdetect) | 1 (frame835 MB +17 px wobble) |
+- Channel→gray = **green** on both (Session-6 finding holds: marks in the
+  neutral black rebate, one sharp channel).
+- **Corners are authoritative on both** (clean, tight geometry). The synthetic ×
+  gave the tightest corner geometry of any Phase-2 set.
+- **Mid-side edge notches: reliable across the edge, loose along it.** Opposing
+  distances converge (std ~1 px on the well-defined axis) but the intersection
+  **angle wobbles 0.3–0.5°** because the symmetric notch apex slides along the
+  edge — the *opposite* trade-off to CAG67's sharp apex tabs (angle std 0.003°,
+  distance looser). Registered per-set mid-side angle tolerances (CAGC7505 1.2°,
+  CAGC19 0.9°) plus score floors (0.35 / 0.40) in `hap_qc_visual.py` so the
+  notch wobble does not false-flag every frame.
+
+### Convergence checklist (guidelines)
+- [x] **Match scores** — corners 0.77–1.00; mid-sides 0.62–0.98 (CAGC19 right is
+      the weakest mark at 0.62).
+- [x] **Opposing distances** — corner std ≤ 0.95 px (both); mid-side across-axis
+      std ~1–3 px. CAGC19 L–R spread (std 60) is entirely frame5093's MR
+      misdetection; the other 4 agree to ~7 px.
+- [x] **Intersection angles** — corner 89.996–89.998° (authoritative); mid-side
+      off-square and wobbly (mark-type limit, not error) — validated by low
+      opposing-distance spread + corner geometry.
+- [x] **Corner vs mid-side PP** — corner PP is the authority (std ~3–7 px);
+      mid-side PP looser (shallow-notch apex wobble).
+- [x] **Worst frames inspected** — CAGC19 frame5093 closeup: 4 ⊕ corners + 3
+      notches perfect, MR slid into the rebate (correctly flagged). CAGC7505
+      frame835: 4 × corners + 3 notches perfect, MB apex 17 px low on a straight
+      edge stretch (benign). 1 REVIEW / 0 weak each (`qc/FLAGGED_FRAMES.txt`).
+- [ ] **RMSE vs ground truth** — not collected.
+
+### Key finding for Session 12
+- **A "family" name does not imply one camera.** CAGC19 (8-bit reticle corners)
+  and CAGC7505 (16-bit × corners) share a layout family but are distinct
+  cameras — templates must not be shared. Check bit depth + corner mark type
+  before assuming transfer (cf. the SOC305/SOC694 caution in Phase 3).
+- **Score and correctness are independent, both directions.** A low-contrast but
+  correct reticle scores 0.39 yet places perfectly; a higher-scoring wrong mark
+  (frame5093 MR at 0.52) is the actual error. Geometry, not score, is the
+  arbiter.
+- **Mark-precision anisotropy:** shallow symmetric edge notches constrain the
+  across-edge coordinate tightly and the along-edge one loosely. Verify such
+  mid-sides by opposing distance, not intersection angle, and keep the corners
+  as the principal-point authority. The QC angle tolerance should be calibrated
+  to the mark type (added per-set `ANG_TOL_OVERRIDE` in `hap_qc_visual.py`).

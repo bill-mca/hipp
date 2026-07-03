@@ -1,0 +1,37 @@
+{
+  "_comment": "CAGC19 full-res fiducial detection. 5 frames ~20803x19416 RGB uint8 (8-bit, W>H, ~1.2 GB ea). CHANNEL: green single-channel (marks in neutral black rebate; matches Session 6 finding). FIDUCIALS: 8 marks. CORNERS: 4 crosshair-in-circle reticles (a ring with a + crosshair through it) on black rebate -- matched with a REAL reticle chip extracted from frame4931 (scores 0.80-1.0, diagonals ~24617 px). Reticle is low-contrast in 8-bit green (max ~95). MID-SIDES: 4 triangular notches cut into the film rebate edge, one per side (per-position real chips centred on each notch apex, extracted from frame4931). DIFFERENT CAMERA from CAGC7505 (that film is 16-bit with X-cross corners). Raw preprocess. Windows proportional per-frame.",
+  "frames": [
+    "/home/bilby/hap-frames/CAGC/CAGC19/CAGC19_frame4931.tif",
+    "/home/bilby/hap-frames/CAGC/CAGC19/CAGC19_frame4953.tif",
+    "/home/bilby/hap-frames/CAGC/CAGC19/CAGC19_frame4973.tif",
+    "/home/bilby/hap-frames/CAGC/CAGC19/CAGC19_frame5093.tif",
+    "/home/bilby/hap-frames/CAGC/CAGC19/CAGC19_frame5097.tif"
+  ],
+  "outdir": "workspace/hap_eval_CAGC19",
+  "channel": "green",
+  "preprocess": "raw",
+  "subpixel": true,
+  "reject_threshold": 0.0,
+  "reject_mode": "absolute_floor",
+  "corner_template": "workspace/hap_eval_CAGC19/templates/corner_ring_raw.tif",
+  "corner_expected": {
+    "corner_tl": [0.0521, 0.1122],
+    "corner_tr": [0.0514, 0.9489],
+    "corner_br": [0.9479, 0.9495],
+    "corner_bl": [0.9485, 0.1129]
+  },
+  "corner_window_half": 500,
+  "midside_templates": {
+    "midside_left": "workspace/hap_eval_CAGC19/templates/midside_left.tif",
+    "midside_top": "workspace/hap_eval_CAGC19/templates/midside_top.tif",
+    "midside_right": "workspace/hap_eval_CAGC19/templates/midside_right.tif",
+    "midside_bottom": "workspace/hap_eval_CAGC19/templates/midside_bottom.tif"
+  },
+  "midside_expected": {
+    "midside_left": [0.5635, 0.0837],
+    "midside_top": [0.0177, 0.5269],
+    "midside_right": [0.5715, 0.9789],
+    "midside_bottom": [0.9822, 0.5057]
+  },
+  "midside_window_half": 350
+}

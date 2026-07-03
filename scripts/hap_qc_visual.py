@@ -43,9 +43,17 @@ SHORT = {"corner_tl": "TL", "corner_tr": "TR", "corner_br": "BR", "corner_bl": "
 # Per-set "weak score" floor (below this a match is worth an eyeball even if its
 # geometry checks out). Keyed by set name; default 0.40.
 SCORE_FLOOR = {"SO345": 0.50, "CAC88": 0.35, "CAC80": 0.35, "CAC81": 0.40,
-               "CAC60": 0.35}
+               "CAC60": 0.35, "CAGC19": 0.35, "CAGC7505": 0.40}
 DIST_TOL = 12.0    # px deviation of an opposing distance that flags its pair
 ANG_TOL = 0.10     # deg deviation of an intersection angle that flags its group
+# Per-(set, group) angle tolerance override. Some cameras mark their mid-sides
+# with shallow, symmetric edge notches whose apex localizes precisely across the
+# edge but slides along it, so the mid-side intersection angle legitimately
+# wobbles ~0.3-0.5 deg frame-to-frame without any misdetection (the corner
+# geometry stays tight). For those sets the mid-side angle is not a per-frame
+# discriminator; widen its tolerance so only genuine outliers flag. Corners keep
+# the strict default.
+ANG_TOL_OVERRIDE = {("CAGC7505", "midside"): 1.2, ("CAGC19", "midside"): 0.9}
 PAIRS = {  # opposing pairs behind distA / distB, per mark group
     "corner": {"distA": ("corner_tl", "corner_br"), "distB": ("corner_tr", "corner_bl")},
     "midside": {"distA": ("midside_left", "midside_right"), "distB": ("midside_top", "midside_bottom")},
@@ -108,7 +116,8 @@ def compute_concerns(df, cfg):
                     reasons.append(f"{SHORT[a]}-{SHORT[b]} dist {dev:+.0f}px -> {SHORT[culprit]}")
             acol = f"{grp}_angle"
             adev = row[acol] - med[rg][acol]
-            if abs(adev) > ANG_TOL:
+            ang_tol = ANG_TOL_OVERRIDE.get((name, grp), ANG_TOL)
+            if abs(adev) > ang_tol:
                 grp_labels = [l for l in labels if l.startswith(grp)]
                 worst = sorted(grp_labels, key=lambda l: row[f"{l}_score"])[:2]
                 for l in worst:
