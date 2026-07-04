@@ -167,10 +167,24 @@ window/mark localization where the pipeline allows.
 
 ## Session 14 — CAB2004 (5 frames)
 
-- [ ] Full pipeline. **New family CAB.** 8-bit single-channel like CAC, so the
+- [x] Full pipeline. **New family CAB.** 8-bit single-channel like CAC, so the
       CAC dark-`+` template is the natural iter-0 seed — but characterize the
       mark layout (corners vs mid-sides, `+`/X/dot) from scratch and don't assume
       it matches CAC. Frame 15883×14886 (W>H).
+      DONE: the CAC dark-`+` seed does **not** apply. CAB2004 is a **4-mark,
+      MID-SIDE-ONLY** camera — all 4 corners are **rounded/chamfered with no
+      fiducial** (verified at native res on all four). Layout = the **MAP
+      pattern** (chamfered corners, mid-side-only) but with **bright wedge/finger
+      tabs** (apex outward into the rebate, + adjacent V-notch), same tab family
+      as the CAC8719/CAC2635 mid-sides. Detected by **native per-position tab
+      chips + NCC** (raw, window 360); tips seeded by a **run-length protrusion
+      finder** (`build_cab2004.py`). CONVERGED, 0 flags, 5/5 OK: opposing dist
+      A(L–R) 14616.8 ±1.95, B(T–B) 14481.3 ±2.91 px (≤0.02 %); mid-side angle
+      **88.381° ±0.005°** (the ~1.6° off-square is a reproducible reference
+      asymmetry — thin left finger vs broader wedges — not a misdetect). Mid-side
+      distance is the sole authority (no corners). `pp_x` spread is just seed
+      frame5133's ~+130 px scan-framing translation. See
+      `workspace/hap_eval_CAB2004/characterization.md`.
 
 ## Session 15 — CAE3001 (5 frames)
 

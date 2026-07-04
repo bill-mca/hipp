@@ -581,3 +581,49 @@ cross-frame reproducibility that validates the detection.
 - New reusable technique: **native per-position tab chip + NCC** for triangular
   edge tabs on busy terrain (generalises the CAG67/CAGC19 mid-side approach to
   low-contrast 8-bit scans).
+
+## Session 14 — CAB2004 (5 frames) — COMPLETE / CONVERGED
+
+Config `workspace/config_CAB2004.json`, outputs in `workspace/hap_eval_CAB2004/`
+(`characterization.md` there). Seed script `workspace/build_cab2004.py`. **New
+family CAB.** Follows Session 13 in the work order (Session 11 SVY still skipped).
+
+### Headline: mid-side-only tab camera — NO corner marks, CAC seed does not apply
+The backlog seeded CAB as "8-bit like CAC, try the dark-`+` seed." **Wrong.**
+CAB2004 has **4 mid-side marks and no corner marks at all** — every image corner
+is **rounded/chamfered** with plain film base in the rebate (checked at native
+resolution on all four; only scratches/dust, no cross/reticle/dot). The layout
+is the **MAP pattern** (chamfered corners, mid-side-only) but the marks are
+**bright wedge/finger tabs** (apex protruding into the rebate + adjacent
+V-notch), the same tab family as the CAC8719/CAC2635 mid-sides.
+
+### Detection method
+- Native **per-position tab chips** (240×240) from seed frame5133; finger tips
+  pinned with a **run-length protrusion finder** (extreme edge start of a solid
+  ≥18 px foreground run — real fingers count, rebate speckle/scratches do not).
+- **NCC, raw**, `midside_window_half=360`, `reject_threshold=0.3`. Finger+notch
+  is distinctive in both axes → no slide. Windows re-centred to median fractions
+  after the first pass (detections unchanged → robust).
+
+### Outcome — CONVERGED, 0 flags, 5/5 OK
+- Scores ML 0.949 / MT 0.880 / MR 0.971 / MB 0.961 (medians), min 0.766.
+- Opposing distances: A (L–R) **14616.8 ± 1.95 px** (0.013 %), B (T–B)
+  **14481.3 ± 2.91 px** (0.020 %). Mid-side distance is the **sole geometric
+  authority** (no corners) — reproducibility is excellent.
+- Mid-side angle **88.381° ± 0.005°**. The ~1.6° off-square is a **reproducible
+  reference asymmetry** (thin flat left finger vs broader wedges → tip
+  references at slightly different y-offsets; L–R axis tilts ~1.5°), constant
+  across all 5 frames, not a misdetection.
+- `pp_x` std 58.6 px (range 137) is entirely **seed frame5133**, whose whole
+  mark constellation is translated ~+130 px in x (scan framing); all 4 marks
+  move together so distances/angle are unaffected. Other 4 frames agree ~10 px.
+
+### For the Phase-2 report
+- **First mid-side-only *tab* camera.** MAP was the only prior corner-less set
+  but used long `+` crosses (line projection); CAB is corner-less with CAC-style
+  protrusion tabs, detected by native-chip NCC.
+- Reusable: the **finger-tip run-length pin** (`build_cab2004.py`) seeds native
+  tab chips speckle-robustly with no corner authority to lean on.
+- With no corners, **cross-frame opposing-distance reproducibility is the whole
+  validation** — here ≤0.02 %. Reinforces (again) that the family prefix (`CAB`)
+  says nothing about the camera.

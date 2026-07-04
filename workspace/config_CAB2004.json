@@ -1,0 +1,29 @@
+{
+ "_comment": "CAB2004 full-res fiducial detection (Session 14, NEW family CAB). 5 frames ~15883x14886 uint8 (8-bit L, W>H). LAYOUT: 4 MID-SIDE marks only, NO corner marks -- image corners are rounded/chamfered with no fiducial (verified at native res on all 4 corners). Mid-sides are the SOLE geometric authority. Each mid-side mark is a bright triangular WEDGE/FINGER tab protruding from the image into the black film rebate (top ^ up, bottom v down, left < , right >), with an adjacent V-notch -- same tab family as the CAC8719/CAC2635 mid-sides but corner-less (layout like MAP: chamfered corners, mid-side-only). The CAC dark-'+' seed from Phase 1 does NOT apply. Detected by NCC with native per-position tab chips (finger+notch is distinctive in both axes -> locks well); reference is the chip centre (~finger tip), a common-mode offset that cancels in cross-frame reproducibility. Raw preprocess. Fractions = frame5133 iter-0 (finger-tip pin); re-centre to medians after first run.",
+ "frames": [
+  "/home/bilby/hap-frames/CAB/CAB2004/CAB2004_frame5133.tif",
+  "/home/bilby/hap-frames/CAB/CAB2004/CAB2004_frame5174.tif",
+  "/home/bilby/hap-frames/CAB/CAB2004/CAB2004_frame5215.tif",
+  "/home/bilby/hap-frames/CAB/CAB2004/CAB2004_frame5255.tif",
+  "/home/bilby/hap-frames/CAB/CAB2004/CAB2004_frame5296.tif"
+ ],
+ "outdir": "workspace/hap_eval_CAB2004",
+ "channel": null,
+ "preprocess": "raw",
+ "subpixel": true,
+ "reject_threshold": 0.3,
+ "reject_mode": "absolute_floor",
+ "midside_templates": {
+  "midside_top": "workspace/hap_eval_CAB2004/templates/midside_top.tif",
+  "midside_bottom": "workspace/hap_eval_CAB2004/templates/midside_bottom.tif",
+  "midside_left": "workspace/hap_eval_CAB2004/templates/midside_left.tif",
+  "midside_right": "workspace/hap_eval_CAB2004/templates/midside_right.tif"
+ },
+ "midside_expected": {
+  "midside_top": [0.01367, 0.51538],
+  "midside_bottom": [0.98703, 0.51420],
+  "midside_left": [0.52797, 0.05280],
+  "midside_right": [0.50155, 0.97307]
+ },
+ "midside_window_half": 360
+}
