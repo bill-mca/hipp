@@ -134,3 +134,8 @@ dmypy.json
 # Visual-QC review artifacts (large; regenerate with scripts/hap_qc_visual.py)
 workspace/hap_eval_*/qc/overlays/
 workspace/hap_eval_*/qc/closeups/
+
+# Per-session exploration scratch (crops/overviews) + top-level scratch scripts
+workspace/hap_eval_*/qc/explore/
+workspace/*.py
+workspace/*.ipynb

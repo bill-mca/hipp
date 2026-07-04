@@ -148,11 +148,22 @@ window/mark localization where the pipeline allows.
 
 ## Session 13 — CAC extras (CAC2635 + CAC8719, 5 + 5 frames)
 
-- [ ] Full pipeline. Same CAC camera lineage as Phase 1 — seed from the CAC88 /
-      CAC80 templates + `blackhat` preprocess (verify as iter 0), re-centre the
-      mark windows on each film's medians (frames are ~16978×15785 and
-      16550×15747, both W>H), then re-validate. Confirm whether both films reuse
-      one CAC template set or diverge.
+- [x] Full pipeline. **The `CAC` name is misleading — neither film is the
+      Phase-1 CAC dark-`+` camera, and the two films are DIFFERENT cameras from
+      each other.** Both are 8-mark (4 corner + 4 mid-side triangular tabs) W>H
+      8-bit films. The CAC80/CAC88 dark-`+` seed does **not** apply.
+      DONE: **CAC2635** = the **CAGC19 layout** — 4 **crosshair-in-circle
+      reticle** corners (native reticle chip, scores 0.74–1.0) + 4 mid-side tabs
+      (native apex chips, 0.86–1.0). Diagonals 20002 px (±4, 0.06 %), corner
+      angle 89.991°, mid-side angle 89.996°. 0 flags, 5/5 OK.
+      **CAC8719** = **different corners: bright X-crosses** (CAGC7505/SO345 style;
+      native X chip, 0.49–1.0; `bl` weak 0.61 — frame-number annotation overlaps
+      its arms, mark still dead-on) + 4 mid-side tabs (native apex chips,
+      0.72–1.0). Diagonals 19996 px (±1.6, 0.02 %), corner angle 89.996°,
+      mid-side angle 89.980°. 0 flags, 5/5 OK. Busy dark terrain (median 57)
+      defeats boundary auto-location of tabs → apexes pinned visually then NCC'd
+      with native chips. Both films: corners are the geometric authority; left
+      mid-side sits amid the instrument-dial cluster on both.
 
 ## Session 14 — CAB2004 (5 frames)
 

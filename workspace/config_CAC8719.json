@@ -1,0 +1,61 @@
+{
+ "_comment": "CAC8719 full-res fiducial detection. 5 frames ~16563x15761 uint8 (8-bit L, W>H). DIFFERENT CAMERA from CAC2635 despite the shared CAC name: CAC8719 CORNERS are bright X-crosses (not crosshair-in-circle reticles) -> native X chip from frame7, NCC scores 0.57-1.0 (bl lower: the handwritten '8719' annotation overlaps its left arms). MID-SIDES are 4 triangular tabs poking into the rebate (top ^ up, bottom V needle down, left < tab, right > tab), same family as CAC2635; terrain is busy + darker (median 57) so tabs were pinned visually then cut as native per-position chips. Left mid-side sits between the instrument dials, as on CAC2635. Corners AUTHORITATIVE; mid-side apex slides along edge. Raw preprocess. Fractions = frame7 iter-0; re-centre to medians.",
+ "frames": [
+  "/home/bilby/hap-frames/CAC/CAC8719/CAC8719_frame7.tif",
+  "/home/bilby/hap-frames/CAC/CAC8719/CAC8719_frame76.tif",
+  "/home/bilby/hap-frames/CAC/CAC8719/CAC8719_frame164.tif",
+  "/home/bilby/hap-frames/CAC/CAC8719/CAC8719_frame229.tif",
+  "/home/bilby/hap-frames/CAC/CAC8719/CAC8719_frame293.tif"
+ ],
+ "outdir": "workspace/hap_eval_CAC8719",
+ "channel": null,
+ "preprocess": "raw",
+ "subpixel": true,
+ "reject_threshold": 0.3,
+ "reject_mode": "absolute_floor",
+ "corner_template": "workspace/hap_eval_CAC8719/templates/corner_xcross_native.tif",
+ "corner_expected": {
+  "corner_tl": [
+   0.05186,
+   0.09933
+  ],
+  "corner_tr": [
+   0.05294,
+   0.95412
+  ],
+  "corner_br": [
+   0.95133,
+   0.95325
+  ],
+  "corner_bl": [
+   0.95028,
+   0.09846
+  ]
+ },
+ "corner_window_half": 480,
+ "midside_templates": {
+  "midside_top": "workspace/hap_eval_CAC8719/templates/midside_top.tif",
+  "midside_bottom": "workspace/hap_eval_CAC8719/templates/midside_bottom.tif",
+  "midside_left": "workspace/hap_eval_CAC8719/templates/midside_left.tif",
+  "midside_right": "workspace/hap_eval_CAC8719/templates/midside_right.tif"
+ },
+ "midside_expected": {
+  "midside_top": [
+   0.00646,
+   0.52474
+  ],
+  "midside_bottom": [
+   0.99324,
+   0.52397
+  ],
+  "midside_left": [
+   0.49879,
+   0.05488
+  ],
+  "midside_right": [
+   0.49993,
+   0.99395
+  ]
+ },
+ "midside_window_half": 300
+}

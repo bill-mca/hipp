@@ -1,0 +1,4 @@
+CAC8719: 0 REVIEW (red CHECK), 0 weak-score (amber), 5 OK, of 5 frames.
+REVIEW = a geometry outlier (verify the CHECK mark); weak = low score but geometry OK.
+
+

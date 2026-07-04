@@ -1,0 +1,61 @@
+{
+ "_comment": "CAC2635 full-res fiducial detection. 5 frames ~16978x15785 uint8 (8-bit L, W>H). DESPITE the CAC name this is NOT the Phase-1 CAC dark-+ camera: it is the CAGC19 layout -- 4 CORNER crosshair-in-circle reticles (bright ring+X on dark rebate) + 4 MID-SIDE triangular tabs/notches poking into the rebate (top tab up, bottom needle down, left tab left, right tab right). Corners are AUTHORITATIVE (native reticle chip from frame144, NCC scores 0.89-1.0). Mid-sides secondary (per-position native apex chips; apex slides along edge -> loose angle, cf. CAGC19/CAG67). Left mid-side sits behind the instrument cluster. Raw preprocess. Expected fractions = frame144 iter-0; re-centre to medians as iter 1.",
+ "frames": [
+  "/home/bilby/hap-frames/CAC/CAC2635/CAC2635_frame144.tif",
+  "/home/bilby/hap-frames/CAC/CAC2635/CAC2635_frame213.tif",
+  "/home/bilby/hap-frames/CAC/CAC2635/CAC2635_frame291.tif",
+  "/home/bilby/hap-frames/CAC/CAC2635/CAC2635_frame359.tif",
+  "/home/bilby/hap-frames/CAC/CAC2635/CAC2635_frame430.tif"
+ ],
+ "outdir": "workspace/hap_eval_CAC2635",
+ "channel": null,
+ "preprocess": "raw",
+ "subpixel": true,
+ "reject_threshold": 0.3,
+ "reject_mode": "absolute_floor",
+ "corner_template": "workspace/hap_eval_CAC2635/templates/corner_reticle_native.tif",
+ "corner_expected": {
+  "corner_tl": [
+   0.05059,
+   0.11677
+  ],
+  "corner_tr": [
+   0.05045,
+   0.95037
+  ],
+  "corner_br": [
+   0.94728,
+   0.9506
+  ],
+  "corner_bl": [
+   0.9474,
+   0.11701
+  ]
+ },
+ "corner_window_half": 500,
+ "midside_templates": {
+  "midside_top": "workspace/hap_eval_CAC2635/templates/midside_top.tif",
+  "midside_bottom": "workspace/hap_eval_CAC2635/templates/midside_bottom.tif",
+  "midside_left": "workspace/hap_eval_CAC2635/templates/midside_left.tif",
+  "midside_right": "workspace/hap_eval_CAC2635/templates/midside_right.tif"
+ },
+ "midside_expected": {
+  "midside_left": [
+   0.49912,
+   0.08232
+  ],
+  "midside_top": [
+   0.00855,
+   0.53598
+  ],
+  "midside_right": [
+   0.49915,
+   0.99127
+  ],
+  "midside_bottom": [
+   0.98843,
+   0.53599
+  ]
+ },
+ "midside_window_half": 300
+}

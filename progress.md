@@ -512,3 +512,72 @@ Config `workspace/config_MAP.json`, outputs `workspace/hap_eval_MAP/`. A
   corner marks and no template file at all** (templateless projection detector).
 - First **blocker** in the project: a single under-exposed frame (MAP451) is
   unvalidatable; recorded in `BLOCKERS.md` rather than forced.
+
+## Session 13 — CAC extras (CAC2635 + CAC8719, 5 + 5 frames) — COMPLETE / CONVERGED
+
+Configs `workspace/config_CAC2635.json` / `config_CAC8719.json`, outputs in
+`workspace/hap_eval_CAC2635/` and `workspace/hap_eval_CAC8719/`
+(`characterization.md` in each). **Session 11 (SVY) remains skipped**, so this
+follows Session 10 in the work order.
+
+### Headline: the `CAC` name means nothing here — three different cameras
+The backlog seeded this as "same CAC lineage as Phase 1, seed from CAC80/CAC88
+dark-`+` templates." **Wrong on both counts.** Neither film is the Phase-1 CAC
+dark-`+` camera, and **CAC2635 and CAC8719 are different cameras from each
+other.** Both are 8-mark, W>H, 8-bit — 4 corner marks + 4 mid-side triangular
+tabs poking into the film rebate — but their corner marks differ:
+
+- **CAC2635 = the CAGC19 layout.** Corners are **crosshair-in-circle reticles**
+  (bright ring + X + `+` + dot on dark rebate). The CAGC19 reticle chip located
+  them, but a **native reticle chip** from frame144 is brighter and rejects the
+  solid bright image content that fooled the faint green CAGC19 chip (which slid
+  onto content on 2 of 4 corners). Scores 0.74–1.0.
+- **CAC8719 = bright X-cross corners** (CAGC7505 / SO345 style), native X chip,
+  scores 0.49–1.0. `corner_bl` scores ~0.61 only because the handwritten `8719`
+  frame annotation overlaps its left arms — the mark is placed dead on the X
+  centre (verified in the closeup); geometry, not score, is the arbiter.
+
+Both share the **mid-side family**: top tab (apex up), bottom needle (apex down),
+left tab (apex left), right tab (apex right), matched with per-position **native
+apex chips** (NCC). Both have the **instrument-dial cluster** (clock / altimeter /
+data label) in the left margin — the image and left-side marks sit ~9–11 % in, so
+mark positions are **asymmetric** (left corners x-frac ~0.10–0.12, right ~0.95).
+
+### Outcome — both CONVERGED, 0 flags, 5/5 OK
+| | CAC2635 | CAC8719 |
+|---|---|---|
+| dims (W×H) | 16965×15771 | 16544×15741 |
+| corner diag A/B | 20002 / 20001 px (±4) | 19996 / 19993 px (±1.6) |
+| corner angle | 89.991° ±0.003° | 89.996° ±0.002° |
+| mid-side dist A/B | 15420 / 15455 (±3) | 15539 / 15531 (±3) |
+| mid-side angle | 89.996° ±0.001° | 89.980° ±0.005° |
+| corner↔mid PP agree | ~4 y / ~39 x px | ~35 y / ~32 x px |
+
+The ~30–40 px corner↔mid-side PP gap on both films is a **common-mode
+template-centre offset** (the native reticle/X chip centre sits ~20 px off the
+mark's true dot); it is constant across frames and does not affect the
+cross-frame reproducibility that validates the detection.
+
+### Method notes / reusable findings
+- **CAC2635 corners:** a **native reticle chip beats a transferred faint chip.**
+  The CAGC19 green reticle (max ~95) failed to discriminate the reticle ring from
+  solid bright image content; a native high-contrast chip (ring shape vs solid
+  blob → low NCC on the blob) fixed all 4 corners.
+- **CAC8719 mid-sides:** on **busy dark terrain (median 57)**, boundary/threshold
+  auto-location of the tabs is unreliable — it latches onto bright terrain
+  streaks and the instrument dials. **NCC with a native per-position tab chip is
+  robust** where a bare boundary trace is not: the local tab+rebate appearance is
+  discriminative. Tab apexes were pinned visually on the seed frame, then NCC
+  locked them across all 5 frames (scores 0.72–1.0).
+- Reinforces the standing rule (Sessions 9, 6): **a family name does not imply
+  one camera — check the corner mark type and bit depth before assuming template
+  transfer.** Here one session name (`CAC`) spans two cameras, neither matching
+  the Phase-1 `CAC`.
+
+### For the Phase-2 report
+- The `CAC` prefix in hap-frames covers **at least three distinct fiducial
+  cameras**: Phase-1 dark-`+` (CAC88/80/81/60), CAC2635 reticle-corner, CAC8719
+  X-cross-corner. Prefix ≠ camera.
+- New reusable technique: **native per-position tab chip + NCC** for triangular
+  edge tabs on busy terrain (generalises the CAG67/CAGC19 mid-side approach to
+  low-contrast 8-bit scans).
