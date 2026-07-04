@@ -10,14 +10,24 @@
 | 4 | CAC81 | 84 | `~/hap-frames/CAC/CAC81/` | Largest set; same seeding caveat |
 | 5 | — | — | — | Final report across the four Phase-1 sets |
 
-## Phase 2 image sets (new — to do)
+## Phase 2 image sets (all remaining films — to do)
 
-Measured 2026-07-03 from one sample frame per film. All are full-resolution GA
-scans; per-frame dimensions vary within a film (assume the numbers below are
-representative, not exact). **New wrinkles vs Phase 1:** the AUSC and CAGC
-families are **24-bit RGB** (Phase 1 was all single-channel) — Stage 1 must
-decide a channel→grayscale reduction before templating; and several families
-are 16-bit like SO345 rather than 8-bit like CAC.
+Measured 2026-07-03 from one sample frame per film (some via header read, not
+full decode). This phase folds in **every hap-frames film Phase 1 does not
+cover**: the first new families (AUSC, CAG, CAGC, MAP, SVY) plus a smaller CAC
+member (CAC60), then extra CAC/CAG/MAP films and four further new families
+(CAB, CAE, S, SOC) — **~20 films, ~100 frames, across ~14 work sessions with a
+single report at the end.** All are full-resolution GA scans; per-frame
+dimensions vary within a film (numbers below are representative, not exact).
+
+**New wrinkles vs Phase 1:** the AUSC / CAGC / S / SOC families are **RGB**
+(Phase 1 was all single-channel) — Stage 1 must decide a channel→grayscale
+reduction before templating; a **16-bit RGB** family appears (SOC694 — also the
+single largest frame in the whole library at ~2.4 GB); several families are
+16-bit like SO345 rather than 8-bit like CAC; and MAP spans **16-bit
+wide-aspect, 8-bit portrait, and half-res near-square** formats. Plan for the
+size: process frames one at a time or in small batches, downsample for coarse
+window/mark localization where the pipeline allows.
 
 | Session | Set(s) | Frames | Path(s) | Format | Notes |
 |---|---|---|---|---|---|
@@ -26,37 +36,15 @@ are 16-bit like SO345 rather than 8-bit like CAC.
 | 8 | CAG67 | 5 | `~/hap-frames/CAG/CAG67/` | 16-bit, 20670×19753, ~779 MB | Single film; 16-bit like SO345 — try the SO seed as iter 0 |
 | 9 | CAGC19, CAGC7505 | 5 + 5 | `~/hap-frames/CAGC/` | RGB, up to 20803×19732 | Largest frames on disk (CAGC7505 ~2.3 GB ea); plan memory carefully |
 | 10 | MAP449, MAP450, MAP451, MAP454 | 1 + 2 + 1 + 1 | `~/hap-frames/MAP/` | 16-bit, ~19959×14573 | Distinct wide aspect (much shorter than tall dim of others) → likely different camera format; only 5 frames total across 4 films |
-| 11 | SVY306, SVY447, SVY1358 | 5 + 5 + 5 | `~/hap-frames/SVY/` | Mixed | SVY306/447 16-bit ~20150×19580; **SVY1358 8-bit 15104²** — characterize 1358 separately, it may be a different camera |
-| 12 | — | — | — | — | Phase 2 report (same structure as Session 5), across the Phase 2 sets |
-
-Frames are full-resolution 16-bit grayscale TIFFs, roughly 20,000 × 20,000 px
-and up to ~780 MB each. Plan for that: process frames one at a time or in
-small batches, downsample for coarse window/mark localization where the
-pipeline allows, and expect per-frame dimensions to vary within a film.
-
-## Phase 3 image sets (new — to do)
-
-Measured 2026-07-03 from one sample frame per film (header read, not full
-decode). These are the films present under `~/hap-frames/` that Phases 1–2 do
-**not** cover: **10 films, 50 frames, across 4 brand-new families** (CAB, CAE,
-S, SOC) plus new members of the known CAC / CAG / MAP families. Dimensions are
-W×H and, like Phase 2, are representative not exact (per-frame dims vary within
-a film). **New wrinkles vs Phase 2:** a **16-bit RGB** family appears for the
-first time (SOC694 — also the single largest frame in the whole library at
-~2.4 GB); MAP gains **8-bit** members including a **portrait** frame and a
-**half-resolution** near-square frame, unlike the 16-bit wide-aspect Phase-2
-MAP films.
-
-| Session | Set(s) | Frames | Path(s) | Format | Notes |
-|---|---|---|---|---|---|
+| 11 | SVY306, SVY447, SVY1358 | 5 + 5 + 5 | `~/hap-frames/SVY/` | Mixed | **SKIPPED (deferred)** — too hard for now; revisit later. SVY306/447 16-bit ~20150×19580; SVY1358 8-bit 15104² may be a different camera |
 | 13 | CAC2635, CAC8719 | 5 + 5 | `~/hap-frames/CAC/` | 8-bit L; 16978×15785 & 16550×15747; ~256 / ~249 MB | Known CAC family (Phase 1). Seed from the CAC88/CAC80 templates + `blackhat` preprocess, re-centre windows per-film, re-validate |
 | 14 | CAB2004 | 5 | `~/hap-frames/CAB/CAB2004/` | 8-bit L, 15883×14886, ~226 MB | **New family CAB.** Single-channel like CAC — try the CAC dark-`+` seed as iter 0, but characterize the mark layout from scratch |
 | 15 | CAE3001 | 5 | `~/hap-frames/CAE/CAE3001/` | 8-bit L, 15954×15761 (~square), ~240 MB | **New family CAE.** Single-channel; characterize layout from scratch (CAC seed is the natural iter-0 guess) |
 | 16 | CAG4054 | 5 | `~/hap-frames/CAG/CAG4054/` | 16-bit L, 20663×19740, ~779 MB | Same CAG family as Session 8 (CAG67). Reuse the CAG67 templates once Session 8 is done; else fall back to the SO345 16-bit seed |
-| 17 | MAP1716, MAP3194 | 5 + 5 | `~/hap-frames/MAP/` | 8-bit L; MAP1716 12236×14616 (**portrait**), MAP3194 8999×9133 (~square, **half-res**); ~171 / ~79 MB | MAP family but **8-bit** (Phase-2 MAP was 16-bit wide-aspect). MAP1716 is taller-than-wide; MAP3194 is near-square at ~half the pixels — characterize each separately, don't assume one MAP template covers all |
+| 17 | MAP1716, MAP3194 | 5 + 5 | `~/hap-frames/MAP/` | 8-bit L; MAP1716 12236×14616 (**portrait**), MAP3194 8999×9133 (~square, **half-res**); ~171 / ~79 MB | MAP family but **8-bit** (the Session-10 MAP was 16-bit wide-aspect). MAP1716 is taller-than-wide; MAP3194 is near-square at ~half the pixels — characterize each separately, don't assume one MAP template covers all |
 | 18 | S113 | 5 | `~/hap-frames/S/S113/` | RGB 8-bit, 20832×19447, ~1.2 GB | **New family S.** First colour set outside AUSC — start from the Session-6 green-channel→gray reduction, re-validate the channel choice |
 | 19 | SOC305, SOC694 | 5 + 5 | `~/hap-frames/SOC/` | RGB; SOC305 8-bit 20601×19302 (~1.2 GB), **SOC694 16-bit 21289×19870 (~2.4 GB)** | **New family SOC.** SOC694 is the **first 16-bit RGB set and the largest frame in the whole library** — process strictly one frame at a time. Different bit depths suggest 305 and 694 may be different cameras; check before sharing templates |
-| 20 | — | — | — | — | Phase 3 report (same structure as Sessions 5 / 12), across the Phase-3 sets |
+| 20 | — | — | — | — | **Single Phase-2 report** (same structure as Session 5), across every set above |
 
 ---
 
@@ -68,7 +56,7 @@ MAP films.
 - [x] Session 4
 - [x] Session 5 --- final report
 
-# Phase 2 — new families: AUSC, CAC60, CAG, CAGC, MAP, SVY (to do)
+# Phase 2 — all remaining families: AUSC, CAC60, CAG, CAGC, MAP, SVY + CAC/CAG/MAP extras + new CAB, CAE, S, SOC (to do)
 
 ## Session 6 — AUSC (AUSC91 + AUSC142, 5 + 5 frames)
 
@@ -158,17 +146,6 @@ MAP films.
       15104²** and may be a different camera — characterize it separately and do
       not assume one SVY template covers all three.
 
-## Session 12 — Phase 2 report
-
-- [ ] Write `docs/hap-frames-fiducial-report-phase2.md` (same structure as
-      Session 5: per-set characteristics, iteration narrative, metrics tables +
-      QC plots, problem frames, process assessment) across the Phase-2 sets.
-      Note any guideline amendments the new formats forced (RGB reduction,
-      2.3 GB frame memory handling, wide-aspect MAP layout). Commit + push to
-      Gitea.
-
-# Phase 3 — additional films: CAC/CAG/MAP extras + new families CAB, CAE, S, SOC (to do)
-
 ## Session 13 — CAC extras (CAC2635 + CAC8719, 5 + 5 frames)
 
 - [ ] Full pipeline. Same CAC camera lineage as Phase 1 — seed from the CAC88 /
@@ -198,10 +175,10 @@ MAP films.
 
 ## Session 17 — MAP extras (MAP1716 + MAP3194, 5 + 5 frames)
 
-- [ ] Full pipeline. MAP family but **8-bit** (Phase-2 MAP was 16-bit
+- [ ] Full pipeline. MAP family but **8-bit** (the Session-10 MAP was 16-bit
       wide-aspect). MAP1716 is 12236×14616 — **portrait** (taller than wide),
       unusual for the library; MAP3194 is 8999×9133, near-square at ~half the
-      pixel count. Characterize each separately; do not assume the Phase-2 MAP
+      pixel count. Characterize each separately; do not assume the Session-10 MAP
       template (or one MAP template) covers these. Only 5 frames each, so lean on
       visual spot-checks.
 
@@ -222,9 +199,14 @@ MAP films.
       before sharing a template. Reuse the Session-6 channel→gray finding as a
       starting point, re-validate.
 
-## Session 20 — Phase 3 report
+## Session 20 — Phase 2 report (single report, all sets)
 
-- [ ] Write `docs/hap-frames-fiducial-report-phase3.md` (same structure as
-      Sessions 5 / 12) across the Phase-3 sets. Note any new guideline amendments
-      (16-bit RGB handling, 2.4 GB frame memory, portrait/half-res MAP layouts,
-      the CAB/CAE/S/SOC camera characterizations). Commit + push to Gitea.
+- [ ] Write `docs/hap-frames-fiducial-report-phase2.md` (same structure as
+      Session 5: per-set characteristics, iteration narrative, metrics tables +
+      QC plots, problem frames, process assessment) across **every set in this
+      phase** — AUSC, CAC60, CAG67, CAGC, MAP (Sessions 6–10), plus the
+      CAC/CAG/MAP extras and the new CAB/CAE/S/SOC families (Sessions 13–19).
+      Note the SVY skip (Session 11). Record all guideline amendments the new
+      formats forced: RGB channel→gray reduction, 2.3–2.4 GB frame memory
+      handling, 16-bit RGB, wide-aspect / portrait / half-res MAP layouts, and
+      the CAB/CAE/S/SOC camera characterizations. Commit + push to Gitea.

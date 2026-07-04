@@ -263,7 +263,7 @@ and `config_AUSC142.json`; outputs `workspace/hap_eval_AUSC91/` and
       all [ok], 0 flagged on both sets.
 - [ ] RMSE vs hand-clicked ground truth — not collected (no hand-clicks).
 
-### For Session 12 (Phase-2 report)
+### For Session 20 (Phase-2 report)
 - RGB reduction = green single-channel (documented, back-compatible pipeline flag).
 - "Family name ≠ one camera": AUSC91 (dot/tab/notch) and AUSC142 (rings) are the
   first case where two films under one family label needed fully independent
@@ -320,7 +320,7 @@ re-validated.
       weak-score flag (`qc/FLAGGED_FRAMES.txt`).
 - [ ] **RMSE vs ground truth** — not collected.
 
-### Key finding for Session 12
+### Key finding for Session 20 (Phase-2 report)
 - **Synthetic idealized-cross template beats a real chip for faint over-terrain
   corners.** Averaging real crops flattens template variance (→ near-zero NCC);
   a real single chip carries terrain that biases localization (dragged corner PP
@@ -379,7 +379,7 @@ Config `workspace/config_CAG67.json`, outputs `workspace/hap_eval_CAG67/`.
       (`qc/FLAGGED_FRAMES.txt`, 1 review / 0 weak).
 - [ ] **RMSE vs ground truth** — not collected.
 
-### Key finding for Session 12
+### Key finding for Session 20 (Phase-2 report)
 - **CAG67 corners = SO345 (same 16-bit camera):** the SO345 bright-X template
   transfers with zero adaptation and reproduces the 25050 px diagonal. But CAG67
   *adds* mid-side fiducials SO345 lacks — **film-edge triangular tabs/notches**,
@@ -440,7 +440,7 @@ where both films of a "family" turned out to be **different cameras**.
       edge stretch (benign). 1 REVIEW / 0 weak each (`qc/FLAGGED_FRAMES.txt`).
 - [ ] **RMSE vs ground truth** — not collected.
 
-### Key finding for Session 12
+### Key finding for Session 20 (Phase-2 report)
 - **A "family" name does not imply one camera.** CAGC19 (8-bit reticle corners)
   and CAGC7505 (16-bit × corners) share a layout family but are distinct
   cameras — templates must not be shared. Check bit depth + corner mark type
@@ -504,7 +504,7 @@ Config `workspace/config_MAP.json`, outputs `workspace/hap_eval_MAP/`. A
   (forward-useful for Session 17's 8-bit MAP films). Per-label
   `midside_window_half` + `cross_pct` supported.
 
-### For Session 12 (Phase-2 report)
+### For Session 20 (Phase-2 report)
 - New camera format: **wide-aspect, mid-side-only, chamfered corners, long `+`
   crosses.** New guideline point: **long bare cross fiducials must be detected by
   line projection, not template matching** — template NCC slides along the long
