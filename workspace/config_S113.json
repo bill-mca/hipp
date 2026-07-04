@@ -1,0 +1,37 @@
+{
+ "_comment": "S113 full-res fiducial detection. 5 frames RGB 8-bit ~19447x20832 (NEW family S, first colour set outside AUSC). CHANNEL: RED single-channel (re-validated vs Session-6 green default: reticle contrast in RED is ~2x green on all 4 corners, p99 97-113 vs 35-87; tabs similar). Green is NOT the right channel for this film. FIDUCIALS: 8 marks = 4 corner crosshair-in-circle RETICLES (dark-grey on black rebate; one shared reticle template) + 4 mid-side triangular EDGE TABS (bright terrain protruding into the rebate; per-position apex-centred templates: top spike up, bottom V down, left/right tabs outward). Same layout family as CAC2635/CAGC19. Preprocess=raw (NCC contrast-normalized). Templates extracted from RED channel of S113_frame3617. Windows proportional per-frame.",
+ "frames": [
+  "/home/bilby/hap-frames/S/S113/S113_frame3617.tif",
+  "/home/bilby/hap-frames/S/S113/S113_frame3643.tif",
+  "/home/bilby/hap-frames/S/S113/S113_frame3669.tif",
+  "/home/bilby/hap-frames/S/S113/S113_frame3696.tif",
+  "/home/bilby/hap-frames/S/S113/S113_frame3723.tif"
+ ],
+ "outdir": "workspace/hap_eval_S113",
+ "channel": "red",
+ "preprocess": "raw",
+ "subpixel": true,
+ "corner_template": "workspace/hap_eval_S113/templates/reticle.tif",
+ "corner_expected": {
+  "corner_tl": [0.0527, 0.1154],
+  "corner_tr": [0.0509, 0.9511],
+  "corner_br": [0.9419, 0.9478],
+  "corner_bl": [0.9444, 0.1203]
+ },
+ "corner_window_half": 380,
+ "midside_templates": {
+  "midside_left": "workspace/hap_eval_S113/templates/left.tif",
+  "midside_top": "workspace/hap_eval_S113/templates/top.tif",
+  "midside_right": "workspace/hap_eval_S113/templates/right.tif",
+  "midside_bottom": "workspace/hap_eval_S113/templates/bottom.tif"
+ },
+ "midside_expected": {
+  "midside_left": [0.4998, 0.0785],
+  "midside_top": [0.0104, 0.5331],
+  "midside_right": [0.4982, 0.9905],
+  "midside_bottom": [0.9884, 0.5349]
+ },
+ "midside_window_half": 320,
+ "reject_threshold": 0.0,
+ "reject_mode": "absolute_floor"
+}

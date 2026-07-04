@@ -767,3 +767,48 @@ both; fractions had to be recentred per film.
   MAP451). Also: watch for a **bottom data strip** on portrait MAP scans — it
   shifts the image mid-height off 0.50 and puts a `bottom` fraction into the lens
   plate.
+
+## Session 18 — S113 (5 frames) — COMPLETE / CONVERGED
+
+Config `workspace/config_S113.json`, outputs in `workspace/hap_eval_S113/`
+(`characterization.md` + `iteration_log.md` there). Seed/template script
+`workspace/build_s113.py`, explore `workspace/explore_s113*.py`. **New family S**,
+first RGB colour set outside AUSC.
+
+### Headline: channel→gray is RED here, not green — the Session-6 default flips
+The backlog said to start from Session-6's **green** reduction and re-validate.
+Re-validation says **green is wrong for S113 — use RED.** The corner reticles are
+printed strongest in the red record: red p99 97–113 vs green 35–87 vs blue 20–40
+across all 4 corners (~2× green contrast); the mid-side tabs read similarly in R
+and G. So the "green single-channel for RGB films" rule from AUSC does NOT
+generalise — the right channel depends on which record the marks were exposed in;
+measure per-film.
+
+### Layout: 4 reticle corners + 4 edge tabs (CAGC19/CAC2635 family, new camera)
+8 marks: **4 corner crosshair-in-circle reticles** (ring + X + `+` + dot, dark-grey
+on black rebate; one shared symmetric chip) + **4 mid-side triangular edge tabs**
+(bright terrain into the rebate, apex outward: top up, bottom V-down, left/right
+outward; per-position apex chips). Constellation is **offset right of frame centre**
+(PP ≈ (0.499, 0.534)) — the left reticles sit at x≈2440 not the naive mirror x≈1020,
+and the left tab is amid the aircraft instrument-dial cluster + a vertical scratch.
+Distinct camera from CAGC19 (diag 24621 vs 24617) and CAC2635 (24621 vs 20002).
+
+### Outcome — CONVERGED at iter 0, 0 flags, 5/5 OK
+- Corner diagonals 24621.0 / 24622.5 px (std 1.5 / 1.0), corner angle
+  89.999°±0.001°. Mid-side dist L–R 18996.4 / T–B 19017.0 px (std 1.0 / 0.7),
+  mid-side angle 89.984°±0.002° (near-square, unlike CAG67's off-square tabs).
+- **Corner↔mid-side PP agree ~8 px** ((9709.9,11121.5) vs (9702.3,11122.5)); PP
+  std ~6 px. Scores corners 0.94–1.00, mid-sides 0.87–1.00 (unimodal; ML min 0.87
+  is the scratch frame, apex still dead-on). Worst-frame closeup all 8 marks on-target.
+- Templates built with a robust apex pin (largest bright connected component +
+  ±band restriction + light 3×3 open) after naive extreme-pixel / 5×5-open picks
+  mislocated the thin top spike and grabbed a rebate speck for the bottom tab.
+
+### For Session 20 (Phase-2 report)
+- **RGB channel→gray is per-film, not a fixed "green".** AUSC/CAGC used green;
+  S113 needs RED (reticles strongest in the red record). Always measure
+  per-channel mark contrast in Stage 1 rather than assuming green.
+- S113 is a clean textbook convergence: reticle corners + edge tabs, raw NCC, one
+  pass. Reinforces that the reticle-corner + edge-tab layout (CAGC19/CAC2635/S113)
+  detects reliably with a shared reticle chip + per-position tab chips, with
+  corner and mid-side PP agreement as the decisive cross-check.

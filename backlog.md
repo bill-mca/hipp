@@ -263,10 +263,24 @@ window/mark localization where the pipeline allows.
 
 ## Session 18 — S113 (5 frames)
 
-- [ ] Full pipeline. **New family S.** RGB 8-bit, 20832×19447 (~1.2 GB) — first
+- [x] Full pipeline. **New family S.** RGB 8-bit, 20832×19447 (~1.2 GB) — first
       colour set outside AUSC. Start from the Session-6 green-channel→gray
       reduction and re-validate the channel choice before templating; then
       characterize the mark layout.
+      DONE: **channel→gray = RED, not green** — re-validation shows the reticles
+      are printed strongest in the red record (~2× green contrast on all 4
+      corners; tabs similar). Green (Session-6 default) is wrong for S113.
+      Layout = **8 marks: 4 corner crosshair-in-circle RETICLES + 4 mid-side
+      triangular EDGE TABS** (the CAGC19/CAC2635 family, but a distinct camera —
+      diagonal 24621 px). Constellation offset right of frame centre
+      (PP ≈ (0.499, 0.534)); left tab sits amid the instrument-dial cluster.
+      Shared reticle chip + 4 per-position tab chips (RED, raw NCC), windows
+      corner 380 / mid-side 320. **CONVERGED at iter 0, 0 flags, 5/5 OK:**
+      corner diagonals 24621/24622 px (std ≤1.5), corner angle 89.999°±0.001°,
+      mid-side dist 18996/19017 px (std ≤1.0), mid-side angle 89.984°±0.002°,
+      corner↔mid-side PP agree ~8 px, scores 0.94–1.00 corners / 0.87–1.00
+      mid-sides. See `workspace/hap_eval_S113/characterization.md` +
+      `iteration_log.md`.
 
 ## Session 19 — SOC (SOC305 + SOC694, 5 + 5 frames)
 
