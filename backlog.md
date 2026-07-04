@@ -188,9 +188,28 @@ window/mark localization where the pipeline allows.
 
 ## Session 15 — CAE3001 (5 frames)
 
-- [ ] Full pipeline. **New family CAE.** 8-bit single-channel, near-square
+- [x] Full pipeline. **New family CAE.** 8-bit single-channel, near-square
       15954×15761. Characterize the layout from scratch; try the CAC seed as
       iter 0 and record whether it transfers.
+      DONE: the CAC dark-`+` seed does **not** transfer. CAE3001 is a **4-mark,
+      MID-SIDE-ONLY** camera — all 4 corners are **black/empty** (no fiducial,
+      verified at native res). Each mid-side is a **DARK long-`+` cross whose
+      junction sits on a bright over-exposed BOX** (long arm ⟂ edge, short arm ∥
+      edge): the **MAP long-cross layout** (Session 10) but 8-bit and box-anchored.
+      The central image `+` is the principal-point mark, not a fiducial. Detected
+      by per-position box+cross chips + raw **NCC** (`build_cae.py`, window 300)
+      — but NCC **slides along the long arm** (distA std 58 px). Fixed with a new
+      `midside_refine: box_arm` step (keep the template's perpendicular coord,
+      re-pick the along-arm coord as the darkest line — a *local* brightness
+      minimum inside the box — near the expected position). A `dark_box_cross`
+      projection method was tried first and rejected (arms are dark-*grey*, not in
+      the frame's darkest pixels → projection locks onto terrain/rebate).
+      CONVERGED, 0 weak, 4 OK, 1 benign REVIEW (5003, MT–MB +12 px = 0.08 %):
+      opposing dist A(L–R) 14796.8 ±6.5, B(T–B) 14811.4 ±8.3 px (≤0.06 %);
+      mid-side angle **89.87° ±0.15°** (the ~0.25° wobble is along-arm reference
+      jitter, not a misdetect — registered a per-set angle tol like CAGC).
+      Mid-side distance is the sole authority (no corners). See
+      `workspace/hap_eval_CAE3001/characterization.md`.
 
 ## Session 16 — CAG4054 (5 frames)
 

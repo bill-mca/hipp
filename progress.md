@@ -627,3 +627,55 @@ V-notch), the same tab family as the CAC8719/CAC2635 mid-sides.
 - With no corners, **cross-frame opposing-distance reproducibility is the whole
   validation** — here ≤0.02 %. Reinforces (again) that the family prefix (`CAB`)
   says nothing about the camera.
+
+## Session 15 — CAE3001 (5 frames) — COMPLETE / CONVERGED
+
+Config `workspace/config_CAE3001.json`, outputs in `workspace/hap_eval_CAE3001/`
+(`characterization.md` + `iteration_log.md` there). Seed script
+`workspace/build_cae.py`, explore `workspace/explore_cae.py`. **New family CAE.**
+Follows Session 14 in the work order (Session 11 SVY still skipped).
+
+### Headline: mid-side-only DARK long-`+`-on-box camera — the MAP layout, 8-bit
+CAE3001 has **4 mid-side marks and no corner marks** (all 4 corners black/empty
+at native res). Each mid-side is a **dark long-`+` cross whose junction sits on a
+bright over-exposed square BOX** (long arm ⟂ edge, short arm ∥ edge) — the same
+long-cross layout as **MAP** (Session 10) but 8-bit and box-anchored. The central
+image `+` is the principal-point mark, **not** a fiducial. The CAC dark-`+` seed
+(backlog's iter-0 guess) does **not** apply.
+
+### Detection method + the key gotcha
+- Per-position **box+cross chips** (400 px) from seed frame5001, **raw NCC**,
+  `midside_window_half=300`. NCC locks the mark PERPENDICULAR to the long arm but
+  **slides ALONG it** toward the outer/rebate edge (box interior noisy → flat
+  correlation ridge) → distA std blew out to 58 px.
+- **The arms are dark-*grey* (~40–60), NOT among the frame's darkest pixels** (the
+  rebate + dark terrain are darker). So a global dark-mask line projection
+  (`dark_box_cross`, tried first) locks onto terrain/rebate, and the weak short
+  arm is out-voted by the box's parallel edges. Rejected.
+- Fix = **`midside_refine: box_arm`** (new): keep the template's perpendicular
+  coord, re-pick the along-arm coord as the darkest line — a **LOCAL brightness
+  minimum inside the over-exposed box** — within ±along_half of the per-frame
+  expected position. distA 58→6.5 px. Every mark lands on its junction.
+
+### Outcome — CONVERGED, 1 benign REVIEW, 4 OK
+- Opposing distances: A (L–R) **14796.8 ± 6.5 px** (0.04 %), B (T–B)
+  **14811.4 ± 8.3 px** (0.06 %) — mid-side distance is the **sole** authority.
+- Mid-side angle **89.87° ± 0.15°**; the ~0.25° wobble on 5003/5006 is along-arm
+  reference jitter (registered `ANG_TOL_OVERRIDE[("CAE3001","midside")]=0.4`,
+  `SCORE_FLOOR["CAE3001"]=0.30`, cf. CAGC).
+- Scores ~0.40–0.53 (min 0.25) — inherently low (box interior varies);
+  geometry is authoritative. PP wanders ~60 px = scan translation (no corners).
+- 1 REVIEW = frame5003 (MT–MB +12 px = 0.08 %, on-junction, benign).
+
+### For the Phase-2 report
+- **First DARK-cross-on-box mid-side camera.** MAP (Session 10) was the only
+  prior long-`+` mid-side-only set but its crosses had **no box** (line
+  projection); CAE's crosses sit on a bright box and NCC slides along the arm.
+- New reusable capability: **`refine_box_arm` / `midside_refine: box_arm`** —
+  template NCC for the perpendicular lock + a local brightness-minimum line search
+  for the along-arm coordinate. The general fix for long-cross-on-box marks whose
+  arms are too grey for a dark-mask projection. (`dark_box_cross` also added but
+  inferior here.)
+- Reinforces once more: family prefix (`CAE`) says nothing about the camera, and
+  with no corners the opposing-distance reproducibility (≤0.06 %) is the whole
+  validation.

@@ -1,0 +1,31 @@
+{
+ "_comment": "CAE3001 full-res fiducial detection (Session 15, NEW family CAE). 5 frames ~15761x15954 uint8 (8-bit L, near-square, W>H, dark terrain median ~65). LAYOUT: 4 MID-SIDE marks only, NO corner marks -- image corners are black/empty (verified at native res on all 4). Mid-sides are the SOLE geometric authority. Each mid-side mark is a DARK long-'+' cross whose junction sits on a bright over-exposed square BOX: the LONG arm is perpendicular to its edge (reaching toward the rebate/centre), the SHORT arm parallel to the edge. Same long-cross layout as MAP (Session 10) but 8-bit. The central image '+' is the principal-point mark, NOT a fiducial. The CAC dark-'+' compact seed (backlog's iter-0 guess) does NOT apply. DETECTION: per-position box+cross chips (build_cae.py, raw NCC, window_half 300) lock the mark well PERPENDICULAR to the long arm but SLIDE along it toward the outer/rebate edge (box interior noisy -> flat correlation ridge; distA std blew out to ~58px). Fix = midside_refine 'box_arm' (added Session 15): keep the template's reliable perpendicular coordinate, re-pick the ALONG-arm coordinate as the darkest line (min mean brightness inside the over-exposed box) within +/-along_half of the per-frame expected position over a +/-perp_half strip. The arm's dark grey (~40-60) is NOT among the frame's darkest pixels, so a global dark-mask projection fails; a LOCAL brightness minimum inside the bright box does not. Result: distA 5.8 / distB 7.1 px std. Fractions = frame5001 seed (build_cae.py).",
+ "frames": [
+  "/home/bilby/hap-frames/CAE/CAE3001/CAE3001_frame5001.tif",
+  "/home/bilby/hap-frames/CAE/CAE3001/CAE3001_frame5003.tif",
+  "/home/bilby/hap-frames/CAE/CAE3001/CAE3001_frame5006.tif",
+  "/home/bilby/hap-frames/CAE/CAE3001/CAE3001_frame5009.tif",
+  "/home/bilby/hap-frames/CAE/CAE3001/CAE3001_frame5011.tif"
+ ],
+ "outdir": "workspace/hap_eval_CAE3001",
+ "channel": null,
+ "preprocess": "raw",
+ "subpixel": true,
+ "reject_threshold": 0.3,
+ "reject_mode": "absolute_floor",
+ "midside_refine": "box_arm",
+ "box_arm": {"perp_half": 70, "along_half": 95},
+ "midside_templates": {
+  "midside_top": "workspace/hap_eval_CAE3001/templates/midside_top.tif",
+  "midside_bottom": "workspace/hap_eval_CAE3001/templates/midside_bottom.tif",
+  "midside_left": "workspace/hap_eval_CAE3001/templates/midside_left.tif",
+  "midside_right": "workspace/hap_eval_CAE3001/templates/midside_right.tif"
+ },
+ "midside_expected": {
+  "midside_top": [0.03077, 0.50724],
+  "midside_bottom": [0.96931, 0.50392],
+  "midside_left": [0.49886, 0.04303],
+  "midside_right": [0.50102, 0.96915]
+ },
+ "midside_window_half": 300
+}

@@ -217,6 +217,90 @@ def detect_dark_cross_junction(gray, window, band=0.15, pct=20, blur=1.5,
     return cyf, cxf, score
 
 
+MIDSIDE_EDGE = {"midside_left": "left", "midside_top": "top",
+                "midside_right": "right", "midside_bottom": "bottom"}
+
+
+def refine_box_arm(img, cy, cx, win, edge, perp_half=70, along_half=95, blur=1.5):
+    """Refine the ALONG-arm coordinate of a dark long-'+' on a bright box.
+
+    Template NCC localises these marks well perpendicular to the long arm but
+    SLIDES along it (toward the outer/rebate edge), because the box interior is
+    noisy and the correlation ridge is flat along the arm. The cross arm is,
+    however, the darkest line inside the over-exposed box. So keep the template's
+    reliable perpendicular coordinate and re-pick the along-arm coordinate as the
+    darkest line (min mean brightness) within +/-along_half of the per-frame
+    EXPECTED along position (the window centre), over a +/-perp_half strip.
+    The arm's dark grey (~40-60) is not among the frame's darkest pixels, so a
+    global dark-mask projection fails here; a *local* brightness minimum inside
+    the bright box does not."""
+    a = cv2.GaussianBlur(img.astype(np.float32), (0, 0), blur) if blur > 0 \
+        else img.astype(np.float32)
+    eyc, exc = (win[0] + win[1]) / 2.0, (win[2] + win[3]) / 2.0
+    if edge in ("left", "right"):     # refine x (vertical short arm)
+        y0, y1 = int(cy - perp_half), int(cy + perp_half)
+        x0, x1 = int(exc - along_half), int(exc + along_half)
+        prof = a[y0:y1, x0:x1].mean(axis=0)
+        i = int(np.argmin(prof))
+        return cy, x0 + i + _parab_offset(-prof, i)
+    else:                              # refine y (horizontal short arm)
+        x0, x1 = int(cx - perp_half), int(cx + perp_half)
+        y0, y1 = int(eyc - along_half), int(eyc + along_half)
+        prof = a[y0:y1, x0:x1].mean(axis=1)
+        i = int(np.argmin(prof))
+        return y0 + i + _parab_offset(-prof, i), cx
+
+
+def detect_dark_box_cross(gray, window, edge, short_half=110, pct=18, blur=1.5,
+                          subpixel=True):
+    """Locate a DARK long-'+' junction that sits on a bright over-exposed BOX,
+    where the LONG arm is perpendicular to `edge` (e.g. the CAE3001 mid-sides).
+
+    Template NCC slides along the long arm (the box interior is too noisy to pin
+    the along-arm coordinate), so detect by dark-mask projection instead:
+
+    - Long-arm coordinate (perpendicular to the arm): peak of the projection
+      across the WHOLE window. The long arm is a full-width/height dark line, and
+      the film rebate projects uniformly onto this axis, so no false peak.
+    - Short-arm coordinate (along the arm): peak of the perpendicular projection
+      restricted to +/- short_half of the window centre. The window centre is the
+      per-frame expected mark position, so this anchors the weak short arm and
+      keeps the big dark rebate strip near the edge from outvoting it.
+
+    Returns (cy, cx, score); score is NCC of a synthetic dark '+' at the junction.
+    """
+    y1, y2, x1, x2 = window
+    sub = gray[y1:y2, x1:x2].astype(np.float32)
+    if blur > 0:
+        sub = cv2.GaussianBlur(sub, (0, 0), blur)
+    h, w = sub.shape
+    dm = (sub < np.percentile(sub, pct)).astype(np.float32)
+    colsum, rowsum = dm.sum(axis=0), dm.sum(axis=1)
+
+    def peak(proj, half, guard):
+        c = len(proj) // 2
+        lo, hi = (max(guard, c - half), min(len(proj) - guard, c + half)) if half \
+            else (guard, len(proj) - guard)
+        i = lo + int(np.argmax(proj[lo:hi]))
+        d = _parab_offset(proj, i) if subpixel else 0.0
+        return i + d
+
+    if edge in ("top", "bottom"):     # long arm vertical -> x from full colsum
+        cxf = x1 + peak(colsum, None, int(w * 0.12))
+        cyf = y1 + peak(rowsum, short_half, 10)
+    else:                              # long arm horizontal -> y from full rowsum
+        cyf = y1 + peak(rowsum, None, int(h * 0.12))
+        cxf = x1 + peak(colsum, short_half, 10)
+    tpl = 255 - _synth_plus()
+    r = tpl.shape[0]
+    py1, px1 = int(round(cyf)) - r, int(round(cxf)) - r
+    patch = gray[max(0, py1):py1 + 3 * r, max(0, px1):px1 + 3 * r]
+    score = 0.0
+    if patch.shape[0] >= r and patch.shape[1] >= r:
+        score = float(cv2.matchTemplate(patch, tpl, cv2.TM_CCOEFF_NORMED).max())
+    return cyf, cxf, score
+
+
 def _parabolic_subpixel(res, py, px):
     """Sub-pixel peak offset via 1-D parabolic fit on the correlation surface."""
     h, w = res.shape
@@ -319,7 +403,8 @@ def detect_frame(path, cfg, corner_tpl, midside_tpl):
 
     if (midside_tpl is not None
             or cfg.get("midside_method") in ("cross_projection",
-                                             "dark_cross_projection")):
+                                             "dark_cross_projection",
+                                             "dark_box_cross")):
         mexp = cfg.get("midside_expected")
         if mexp:
             H, W = img.shape[:2]
@@ -347,11 +432,23 @@ def detect_frame(path, cfg, corner_tpl, midside_tpl):
                 pct = int(pcfg[lab] if isinstance(pcfg, dict) else pcfg)
                 cy, cx, sc = detect_dark_cross_junction(
                     img, win, band, pct, blur, cfg.get("subpixel", True))
+            elif mmethod == "dark_box_cross":
+                pct = int(pcfg[lab] if isinstance(pcfg, dict) else pcfg)
+                cy, cx, sc = detect_dark_box_cross(
+                    img, win, MIDSIDE_EDGE[lab],
+                    int(cfg.get("short_half", 110)), pct, blur,
+                    cfg.get("subpixel", True))
             else:
                 tpl = _tpl_for(midside_tpl, lab)
                 if tpl is None:
                     continue
                 cy, cx, sc = match_in_window(img, tpl, win, cfg.get("subpixel", True))
+                if cfg.get("midside_refine") == "box_arm":
+                    rc = cfg.get("box_arm", {})
+                    cy, cx = refine_box_arm(
+                        img, cy, cx, win, MIDSIDE_EDGE[lab],
+                        int(rc.get("perp_half", 70)),
+                        int(rc.get("along_half", 95)), blur)
             row[f"{lab}_y"], row[f"{lab}_x"], row[f"{lab}_score"] = cy, cx, sc
             coords[lab] = (cy, cx)
 
@@ -399,7 +496,8 @@ def main():
     have_corner = corner_tpl is not None
     have_midside = (midside_tpl is not None
                     or cfg.get("midside_method") in ("cross_projection",
-                                                     "dark_cross_projection"))
+                                                     "dark_cross_projection",
+                                                     "dark_box_cross"))
     geo = []
     for _, r in df.iterrows():
         g = {"fileName": r["fileName"]}

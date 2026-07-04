@@ -43,7 +43,7 @@ SHORT = {"corner_tl": "TL", "corner_tr": "TR", "corner_br": "BR", "corner_bl": "
 # Per-set "weak score" floor (below this a match is worth an eyeball even if its
 # geometry checks out). Keyed by set name; default 0.40.
 SCORE_FLOOR = {"SO345": 0.50, "CAC88": 0.35, "CAC80": 0.35, "CAC81": 0.40,
-               "CAC60": 0.35, "CAGC19": 0.35, "CAGC7505": 0.40}
+               "CAC60": 0.35, "CAGC19": 0.35, "CAGC7505": 0.40, "CAE3001": 0.30}
 DIST_TOL = 12.0    # px deviation of an opposing distance that flags its pair
 ANG_TOL = 0.10     # deg deviation of an intersection angle that flags its group
 # Per-(set, group) angle tolerance override. Some cameras mark their mid-sides
@@ -53,7 +53,13 @@ ANG_TOL = 0.10     # deg deviation of an intersection angle that flags its group
 # geometry stays tight). For those sets the mid-side angle is not a per-frame
 # discriminator; widen its tolerance so only genuine outliers flag. Corners keep
 # the strict default.
-ANG_TOL_OVERRIDE = {("CAGC7505", "midside"): 1.2, ("CAGC19", "midside"): 0.9}
+# CAE3001: dark long-'+' junctions on bright boxes, mid-side-only. The junction
+# localizes precisely PERPENDICULAR to each long arm (opposing distances tight,
+# <0.06%) but its along-arm reference jitters a few px (box-interior brightness
+# minimum), tilting the connecting lines ~0.25 deg without any misdetection and
+# with no corners to cross-check. Widen the mid-side angle tolerance accordingly.
+ANG_TOL_OVERRIDE = {("CAGC7505", "midside"): 1.2, ("CAGC19", "midside"): 0.9,
+                    ("CAE3001", "midside"): 0.4}
 PAIRS = {  # opposing pairs behind distA / distB, per mark group
     "corner": {"distA": ("corner_tl", "corner_br"), "distB": ("corner_tr", "corner_bl")},
     "midside": {"distA": ("midside_left", "midside_right"), "distB": ("midside_top", "midside_bottom")},
