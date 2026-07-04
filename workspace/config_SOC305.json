@@ -1,0 +1,24 @@
+{
+ "_comment": "SOC305 full-res fiducial detection. 5 frames RGB 8-bit ~19302x20601 (~1.2 GB). NEW family SOC. CHANNEL: GREEN single-channel (bullseye rings sit on black film rebate; all channels high-contrast, green sharp+clean, consistent with AUSC142 ring precedent). FIDUCIALS: 4 mid-side concentric-ring BULLSEYE targets (bright disk + dark ring + centre dot on black rebate), NO corner marks (rounded corners carry only data labels). Same layout family as AUSC142. Constellation shifted inboard on the left (left ring x-frac 0.087, instrument-dial cluster + sprocket rail on the far-left margin). Shared ring template from GREEN channel of SOC305_frame01. Preprocess=raw (NCC contrast-normalized). DIFFERENT camera from SOC694 (which is 16-bit with corner reticles).",
+ "frames": [
+  "/home/bilby/hap-frames/SOC/SOC305/SOC305_frame01.tif",
+  "/home/bilby/hap-frames/SOC/SOC305/SOC305_frame54.tif",
+  "/home/bilby/hap-frames/SOC/SOC305/SOC305_frame107.tif",
+  "/home/bilby/hap-frames/SOC/SOC305/SOC305_frame164.tif",
+  "/home/bilby/hap-frames/SOC/SOC305/SOC305_frame217.tif"
+ ],
+ "outdir": "workspace/hap_eval_SOC305",
+ "channel": "green",
+ "preprocess": "raw",
+ "subpixel": true,
+ "midside_template": "workspace/hap_eval_SOC305/templates/ring.tif",
+ "midside_expected": {
+  "midside_left": [0.4990, 0.0876],
+  "midside_top": [0.0259, 0.5327],
+  "midside_right": [0.5005, 0.9758],
+  "midside_bottom": [0.9741, 0.5313]
+ },
+ "midside_window_half": 300,
+ "reject_threshold": 0.0,
+ "reject_mode": "absolute_floor"
+}

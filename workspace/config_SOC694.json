@@ -1,0 +1,24 @@
+{
+ "_comment": "SOC694 full-res fiducial detection. 5 frames RGB 16-bit ~19891x21309 (~2.4 GB each — FIRST 16-bit RGB set and LARGEST frames in the library). NEW family SOC. Processed strictly one frame at a time (pipeline loads/frees each frame). CHANNEL: RED single-channel (crosshair-in-circle reticles are dark-grey on black rebate; red is the strongest record, corner p99 R/G/B = 64/48/35). FIDUCIALS: 4 corner crosshair-in-circle RETICLES (ring + X diagonals + centre dot), NO mid-side fiducial marks (the film-edge notches/tabs are not designed fiducials; left margin holds altimeter/clock instrument dials + Australian Survey Office logo). Constellation shifted inboard on the LEFT (left reticles x-frac ~0.117 not 0.05) because the instrument-dial cluster occupies the left margin. Shared reticle template = centred chip from RED channel of SOC694_frame2 TR reticle. Preprocess=raw. DIFFERENT camera from SOC305 (8-bit, bullseye-ring mid-sides, no corners).",
+ "frames": [
+  "/home/bilby/hap-frames/SOC/SOC694/SOC694_frame2.tif",
+  "/home/bilby/hap-frames/SOC/SOC694/SOC694_frame42.tif",
+  "/home/bilby/hap-frames/SOC/SOC694/SOC694_frame88.tif",
+  "/home/bilby/hap-frames/SOC/SOC694/SOC694_frame127.tif",
+  "/home/bilby/hap-frames/SOC/SOC694/SOC694_frame163.tif"
+ ],
+ "outdir": "workspace/hap_eval_SOC694",
+ "channel": "red",
+ "preprocess": "raw",
+ "subpixel": true,
+ "corner_template": "workspace/hap_eval_SOC694/templates/reticle.tif",
+ "corner_expected": {
+  "corner_tl": [0.0534, 0.1165],
+  "corner_tr": [0.0496, 0.9503],
+  "corner_br": [0.9428, 0.9537],
+  "corner_bl": [0.9467, 0.1199]
+ },
+ "corner_window_half": 400,
+ "reject_threshold": 0.0,
+ "reject_mode": "absolute_floor"
+}

@@ -812,3 +812,46 @@ Distinct camera from CAGC19 (diag 24621 vs 24617) and CAC2635 (24621 vs 20002).
   pass. Reinforces that the reticle-corner + edge-tab layout (CAGC19/CAC2635/S113)
   detects reliably with a shared reticle chip + per-position tab chips, with
   corner and mid-side PP agreement as the decisive cross-check.
+
+## Session 19 — SOC (SOC305 + SOC694, 5 + 5 frames) — COMPLETE / CONVERGED
+
+Configs `workspace/config_SOC305.json` / `config_SOC694.json`; outputs in
+`workspace/hap_eval_SOC305/` and `workspace/hap_eval_SOC694/`
+(`characterization.md` + `iteration_log.md` in each). Seed/template script
+`workspace/build_soc.py`; explore/finder scripts `workspace/explore_soc*.py`,
+`find_soc305_rings*.py`, `find_soc694_reticles.py`; QC `workspace/qc_soc.py`.
+**New family SOC**, first 16-bit RGB set + largest frames in the library.
+
+### Headline: SOC305 and SOC694 are DIFFERENT cameras (bit-depth tell held)
+Like the Session-9 CAGC pair, the "SOC" family name spans two cameras. The
+differing bit depth (8 vs 16) flagged it; layout confirmed it — nothing shared.
+- **SOC305** (8-bit RGB, ~19302×20601): **4 mid-side bullseye RINGS, no corners**
+  (AUSC142 family). Channel **GREEN**. Left ring shifted inboard (x-frac 0.088;
+  instrument-dial + sprocket margin). Shared ring chip, raw NCC. **Converged
+  iter 0:** scores 0.70–0.81; L–R 18296.7 ± 1.5 px, T–B 18298.2 ± 1.9 px, angle
+  89.998° ± 0.001°, PP std ~7–8 px. Mid-side distance = sole authority. 0 flags.
+- **SOC694** (16-bit RGB, ~19891×21309, ~2.4 GB): **4 corner crosshair-in-circle
+  RETICLES, no mid-side fiducials** (edge notches aren't marks; left margin =
+  altimeter/clock dials + ASO logo). Channel **RED** (S113-consistent). Left
+  reticles inboard (x-frac ~0.117). Shared synthetic-aligned reticle chip, raw
+  NCC. **Converged iter 0:** scores 0.98–1.00 (highest of any set); diag A (TL–BR)
+  25125.3 ± 4.4 px, B (TR–BL) 25133.2 ± 3.4 px, angle 89.997° ± 0.002°, PP std
+  ~5–6 px. 0 flags.
+
+### Memory (the 2.4 GB / 16-bit RGB constraint)
+Processed SOC694 strictly one frame at a time (load → red channel ÷256 → match in
+corner windows → free); whole 5-frame run peaked at **6.1 GB RSS**, never two
+frames resident. Coarse mark-localization on a ×4 downsample of the single
+channel. The existing pipeline handled the largest frames unchanged.
+
+### For Session 20 (Phase-2 report)
+- Channel→gray re-validated per film once more: SOC305 = green (rings), SOC694 =
+  red (reticles) — same physics as S113 (marks brightest in whichever record they
+  were exposed in). Never assume green.
+- Both SOC films are corner-XOR-midside (no film has both mark types): SOC305 is
+  the AUSC142 corner-less ring camera; SOC694 is a clean 4-reticle-corner camera.
+  With only one mark type, opposing-distance + angle reproducibility is the whole
+  validation and was excellent on both (≤0.017 %).
+- Left-shifted constellation recurs (S113/SOC305/SOC694): the instrument-dial
+  cluster on the left margin pushes the left-side marks inboard, so naive mirror
+  fractions miss them — always locate by whole-frame matched-filter scan first.

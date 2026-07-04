@@ -284,13 +284,37 @@ window/mark localization where the pipeline allows.
 
 ## Session 19 — SOC (SOC305 + SOC694, 5 + 5 frames)
 
-- [ ] Full pipeline. **New family SOC.** RGB. **SOC694 is the first 16-bit RGB
+- [x] Full pipeline. **New family SOC.** RGB. **SOC694 is the first 16-bit RGB
       set and the largest frame in the whole library (~2.4 GB each,
       21289×19870)** — process strictly one frame at a time and downsample for
       coarse localization. SOC305 is 8-bit RGB (~1.2 GB, 20601×19302); the
       differing bit depth suggests 305 and 694 may be different cameras — check
       before sharing a template. Reuse the Session-6 channel→gray finding as a
       starting point, re-validate.
+
+  **DONE (Session 19):** SOC305 and SOC694 are **DIFFERENT cameras** (the
+  bit-depth tell held, cf. CAGC Session 9). Both **CONVERGED at iter 0, 0 flags,
+  5/5 OK**; configs `workspace/config_SOC305.json` / `config_SOC694.json`,
+  outputs in `workspace/hap_eval_SOC305/` and `workspace/hap_eval_SOC694/`
+  (`characterization.md` + `iteration_log.md` in each).
+  - **SOC305** (8-bit RGB, ~19302×20601): **4 mid-side concentric-ring BULLSEYE
+    targets, NO corner marks** (AUSC142 layout family). Channel **GREEN** (rings
+    high-contrast on black rebate; green sharp). Constellation shifted inboard on
+    the left (left ring x-frac 0.088, instrument-dial + sprocket margin). Shared
+    ring template, raw NCC. Scores 0.70–0.81 (unimodal). Opposing dist A (L–R)
+    18296.7 ± 1.5 px, B (T–B) 18298.2 ± 1.9 px, angle 89.998° ± 0.001°, PP std
+    ~7–8 px. Mid-side distance is the sole geometric authority.
+  - **SOC694** (16-bit RGB, ~19891×21309, ~2.4 GB): **4 corner crosshair-in-circle
+    RETICLES, NO mid-side fiducials** (film-edge notches are not marks; left
+    margin = altimeter/clock dials + ASO logo). Channel **RED** (reticles
+    strongest in red, p99 R/G/B 64/48/35, S113-consistent). Constellation shifted
+    inboard on the left (left reticles x-frac ~0.117). Shared reticle template
+    (synthetic-aligned centre), raw NCC. Scores 0.98–1.00 (**highest of any
+    set**). Opposing diag A (TL–BR) 25125.3 ± 4.4 px, B (TR–BL) 25133.2 ± 3.4 px,
+    angle 89.997° ± 0.002°, PP std ~5–6 px.
+  - **Memory:** SOC694 processed strictly one 2.4 GB frame at a time, freed
+    between frames; whole run peaked at **6.1 GB RSS**. Coarse mark-localization
+    on a ×4 downsample.
 
 ## Session 20 — Phase 2 report (single report, all sets)
 

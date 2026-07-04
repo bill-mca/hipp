@@ -1,0 +1,4 @@
+SOC SOC305 — Session 19
+Review: 0
+Weak-score: 0
+All 5 frames OK (converged iter 0; geometry constant, all marks visually on-target).
