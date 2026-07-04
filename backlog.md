@@ -213,9 +213,20 @@ window/mark localization where the pipeline allows.
 
 ## Session 16 — CAG4054 (5 frames)
 
-- [ ] Full pipeline. Same CAG family as Session 8 (CAG67), 16-bit. Reuse the
+- [x] Full pipeline. Same CAG family as Session 8 (CAG67), 16-bit. Reuse the
       CAG67 templates as iter 0 once Session 8 is complete; otherwise fall back
       to the SO345 corner-X 16-bit seed. Confirm CAG4054 shares CAG67's layout.
+      DONE: **CAG4054 IS CAG67 — same camera, textbook template reuse.** Same
+      dims/scale (20663×19740, W>H, 16-bit). Layout confirmed identical at native
+      res: 4 bright-X corners + 4 mid-side edge tabs (top apex-up tab, bottom
+      V-notch, L/R outward arrowheads). The CAG67 templates + fractions
+      **converged at iter 0 with zero adaptation**: corner diagonals 25082 px
+      (std ≤0.8, ≈ CAG67's 25055 → same camera), corner angle 89.999°±0.001°,
+      mid-side dist 19438/19467 px (std ≤1.4), mid-side angle 89.884°±0.005° (the
+      same systematic ~0.12° tab asymmetry CAG67 had, 89.853°), corner↔mid PP
+      agree ~18 px, PP std ~1 px. Scores: corners 0.81–0.92, mid-sides 0.86–0.95.
+      0 flags, 5/5 OK. Corner contrast varies (TL bright, TR faint) but NCC
+      handles it. See `workspace/hap_eval_CAG4054/iteration_log.md`.
 
 ## Session 17 — MAP extras (MAP1716 + MAP3194, 5 + 5 frames)
 

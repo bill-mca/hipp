@@ -679,3 +679,52 @@ image `+` is the principal-point mark, **not** a fiducial. The CAC dark-`+` seed
 - Reinforces once more: family prefix (`CAE`) says nothing about the camera, and
   with no corners the opposing-distance reproducibility (≤0.06 %) is the whole
   validation.
+
+## Session 16 — CAG4054 (5 frames) — COMPLETE / CONVERGED
+
+Config `workspace/config_CAG4054.json`, outputs in `workspace/hap_eval_CAG4054/`
+(`iteration_log.md` there). Same CAG family as Session 8 (CAG67); seeded from the
+CAG67 templates per the backlog. Follows Session 15 in the work order (Session 11
+SVY still skipped).
+
+### Headline: CAG4054 IS CAG67 — same camera, cleanest template reuse in Phase 2
+Unlike the CAGC/CAC "extras" (where the family name did *not* imply one camera),
+**CAG4054 and CAG67 are the same camera.** Same dims/scale (20663×19740 uint16,
+W>H — within ~10 px of CAG67's 20670×19753), and the layout is **confirmed
+identical at native resolution**: 4 corner **bright-X crosses** (SO345 lineage) +
+4 mid-side **edge tabs** (top bright apex-up tab, bottom dark V-notch, left/right
+outward arrowhead tabs). Characterized first from frame5001 crops
+(`explore/corner_*.png`, `explore/mid_*.png`) before running.
+
+### Outcome — CONVERGED at iter 0, 0 flags, 5/5 OK
+- The CAG67 `corner_xcross.tif` + 4 per-position `midside_*.tif` templates and
+  the CAG67 expected fractions transferred with **zero adaptation** (raw
+  preprocess, corner window half=500, mid-side half=350, reject floor 0.30). No
+  iter 1/2 needed.
+- **Corners (authoritative):** diagonals **25082 px** (distA std 0.54, distB std
+  0.81, range <2 px) ≈ CAG67's 25055 ≈ SO345's 25050 (~0.1 % larger, a small
+  consistent cross-film scale offset → same 16-bit camera). Angle
+  **89.999° ± 0.001°**. Scores TL 0.916 / TR 0.878 / BR 0.875 / BL 0.806
+  (contrast varies per corner — TL bright, TR faint dark-grey — but NCC's
+  contrast-normalization locates all four regardless).
+- **Mid-sides:** L–R **19438 px** (std 1.4), T–B **19467 px** (std 1.2),
+  range ≤3.5 px. Angle **89.884° ± 0.005°** — the same *systematic* ~0.12°
+  off-square CAG67 showed (89.853°), from the four tabs having different shapes,
+  not noise. Scores ML 0.949 / MT 0.871 / MR 0.948 / MB 0.857.
+- **Corner vs mid-side PP agree** — corner PP (9862.9, 10799.7) vs mid-side
+  (9874.9, 10786.2), **~18 px** (cf. CAG67 ~14 px). **PP std ~1 px** across the 5
+  frames (tighter than CAG67's ~9.5 px).
+- **Worst frame inspected** — frame5311 (MT 0.76, weakest mark) closeup shows all
+  8 marks correctly on their fiducials: four corner crosshairs dead-centre on each
+  faint X-junction, all four tabs apex-located (`qc/closeups/`). 0 review / 0 weak
+  (`qc/FLAGGED_FRAMES.txt`).
+- **RMSE vs ground truth** — not collected; geometry + PP agreement validate all.
+
+### For the Phase-2 report
+- **CAG4054 = CAG67 is the counter-example to the "family name ≠ one camera"
+  rule.** Across Phase 2 the AUSC, CAGC and CAC "extras" families each split into
+  distinct cameras needing rebuilt templates; CAG is the family where the label
+  *does* hold — one film's entire template set + fraction map reproduced the
+  other's geometry (25082 vs 25055 px diagonal, 89.884° vs 89.853° mid-side
+  angle) with zero iteration. Check bit depth + corner mark type + frame scale;
+  when they match, reuse works wholesale.
