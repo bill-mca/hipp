@@ -230,12 +230,36 @@ window/mark localization where the pipeline allows.
 
 ## Session 17 — MAP extras (MAP1716 + MAP3194, 5 + 5 frames)
 
-- [ ] Full pipeline. MAP family but **8-bit** (the Session-10 MAP was 16-bit
+- [x] Full pipeline. MAP family but **8-bit** (the Session-10 MAP was 16-bit
       wide-aspect). MAP1716 is 12236×14616 — **portrait** (taller than wide),
       unusual for the library; MAP3194 is 8999×9133, near-square at ~half the
       pixel count. Characterize each separately; do not assume the Session-10 MAP
       template (or one MAP template) covers these. Only 5 frames each, so lean on
       visual spot-checks.
+      DONE: **both are the MAP family** — 4 mid-side long thin BLACK `+` crosses
+      (long arm ⟂ edge reaching rebate, short arm ∥ edge) + a central `+` PP mark
+      (not a fiducial), **NO corner marks** (chamfered/plain, verified). The
+      Session-10 `cross_projection` (line-projection after `blackhat:25`) method
+      applies to both; fractions had to be recentred per film (Session-10 values
+      mis-centred).
+      **MAP3194 CONVERGED** (`config_MAP3194.json`): recentred fractions + a tight
+      per-label LEFT window (half 110) to reject a false bright column over the
+      dark vegetated left side. Opposing distances **L–R 7596 ± 4.3 px** (0.13 %),
+      **T–B 7611 ± 1.3 px**, angle **89.871° ± 0.014°** (~0.13° off-square,
+      systematic like Session-10 MAP). Left mark score 0.30 (intrinsically faint
+      over vegetation; geometry authoritative). 0 outlier frames, 5/5 marks
+      on-junction in closeups.
+      **MAP1716 PARKED as a blocker** (see `BLOCKERS.md`): 8-bit **portrait**,
+      **under-exposed** (median 16–41), grainy, with a bottom **data strip** (so
+      image mid-height ≈ 0.44 of the TIFF). Long arms detectable (top_x std
+      16 px) but each opposing distance depends on the **short-arm junction
+      coordinate**, which sits below the grain/under-exposure noise floor over
+      terrain — **±40 px even by eye**. Three methods (cross_projection;
+      offset-band dark-mask; directional line-SE blackhat) all leave
+      opposing-distance spread ~100–400 px (best distA std 104, distB std 33) vs
+      MAP3194's 1–4 px. Same root cause as the MAP451 blocker but at n=5, so it's
+      intrinsic mark faintness, not sample size. Best-effort coords + closeups
+      recorded (`workspace/build_map1716.py`).
 
 ## Session 18 — S113 (5 frames)
 

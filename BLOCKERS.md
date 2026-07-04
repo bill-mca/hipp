@@ -42,3 +42,41 @@ angle invariants the same way the 16-bit MAP set was validated.
 
 **Not a template-pipeline defect.** The 16-bit MAP films (MAP449, MAP450×2,
 MAP454) converged cleanly in `config_MAP.json`.
+
+## MAP1716 (Session 17) — under-exposed 8-bit MAP, short arms below noise floor
+
+**Status:** PARKED. Detected to ~±50–70 px but does NOT meet the geometric-
+convergence bar; a data-quality limit, not a method failure.
+
+**Frames:** `~/hap-frames/MAP/MAP1716/` — 5 frames, 8-bit L, **PORTRAIT**
+12236×14616 (taller than wide), **under-exposed** (median gray 16–41), grainy,
+with a bottom **data strip** (clock / "Hueon River Tasmania" label / lens plate /
+altimeter dials) at y≈0.90–0.96 (so the image mid-height is ~0.44 of the TIFF).
+
+**What is established (not blocked):**
+- MAP1716 is the **MAP family**: 4 mid-side long thin BLACK `+` crosses (long arm
+  ⟂ edge, short arm ∥ edge) + a central `+` PP mark (not a fiducial); **no corner
+  marks** (all 4 corners verified plain terrain / rebate).
+- All 4 marks are **located on the correct fiducial on all 5 frames** (see
+  `workspace/hap_eval_MAP1716/qc/closeups/`), and the reliable **long-arm**
+  coordinate is tight (e.g. top mark long vertical arm → top_x std 16 px).
+
+**Why it is blocked, not just hard:**
+- Each **opposing distance** is dominated by the **short-arm (along-arm) junction
+  coordinate**, and on this under-exposed grainy film the short arms sit **at or
+  below the noise floor over terrain**. **Even by eye, the junction along the arm
+  cannot be pinned better than ~±40 px.** Three detection methods
+  (`cross_projection`; offset-band raw dark-mask; directional line-SE blackhat)
+  all leave opposing-distance spread ~100–400 px (best: distA std 104 px, distB
+  std 33 px), vs the **1–4 px** the same `cross_projection` method achieves on
+  the well-exposed sibling **MAP3194**. So the method is sound; MAP1716's
+  exposure/grain is the limit.
+
+**To unblock:** obtain a better-exposed scan/re-scan of MAP1716 (the marks are
+physically present; the emulsion/exposure is the problem), then re-run with
+`cross_projection` + recentred fractions like MAP3194.
+
+**Best-effort record:** `workspace/build_map1716.py` writes
+`workspace/hap_eval_MAP1716/fiducial_coordinates.csv` (positions ±50–70 px) and
+QC closeups. **MAP3194 (the other Session-17 film) converged cleanly** in
+`config_MAP3194.json`.

@@ -1,0 +1,27 @@
+{
+  "_comment": "MAP3194 (Session 17): 8-bit L, near-square ~9000x9133, ~half the pixel count of the 16-bit Session-10 MAP films. Same MAP camera FAMILY: 4 MID-SIDE long thin BLACK '+' crosses, NO corner marks (chamfered). Long arm perpendicular to its edge (reaching the rebate), short arm parallel. Detected by LINE PROJECTION (cross_projection) after blackhat, as in config_MAP.json. A central '+' PP mark exists but is not a fiducial. Windows proportional per-frame; fractions tuned on MAP3194.",
+  "frames": [
+    "/home/bilby/hap-frames/MAP/MAP3194/MAP3194_frame2247.tif",
+    "/home/bilby/hap-frames/MAP/MAP3194/MAP3194_frame2248.tif",
+    "/home/bilby/hap-frames/MAP/MAP3194/MAP3194_frame2269.tif",
+    "/home/bilby/hap-frames/MAP/MAP3194/MAP3194_frame2314.tif",
+    "/home/bilby/hap-frames/MAP/MAP3194/MAP3194_frame2444.tif"
+  ],
+  "outdir": "workspace/hap_eval_MAP3194",
+  "preprocess": "blackhat:25",
+  "subpixel": true,
+  "midside_method": "cross_projection",
+  "cross_band": 0.15,
+  "midside_expected": {
+    "midside_left":   [0.4954, 0.0797],
+    "midside_top":    [0.0772, 0.5037],
+    "midside_right":  [0.4969, 0.9286],
+    "midside_bottom": [0.9156, 0.5040]
+  },
+  "midside_window_half": {
+    "midside_left": 110,
+    "midside_top": 300,
+    "midside_right": 300,
+    "midside_bottom": 300
+  }
+}

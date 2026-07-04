@@ -728,3 +728,42 @@ outward arrowhead tabs). Characterized first from frame5001 crops
   other's geometry (25082 vs 25055 px diagonal, 89.884° vs 89.853° mid-side
   angle) with zero iteration. Check bit depth + corner mark type + frame scale;
   when they match, reuse works wholesale.
+
+## Session 17 — MAP extras (MAP1716 + MAP3194) — MAP3194 CONVERGED / MAP1716 PARKED
+
+Configs `workspace/config_MAP3194.json` (+ `build_map1716.py`), outputs in
+`workspace/hap_eval_MAP3194/` and `workspace/hap_eval_MAP1716/`
+(`characterization.md` / `iteration_log.md` in each).
+
+### Both are the MAP family; exposure decides whether they converge
+Both are 8-bit MAP films (Session-10 MAP was 16-bit): 4 mid-side long thin BLACK
+`+` crosses (long arm ⟂ edge, short arm ∥ edge) + a central `+` PP mark (not a
+fiducial), NO corner marks (verified plain at native res). Session-10's
+`cross_projection` (line-projection after `blackhat:25`) is the right method for
+both; fractions had to be recentred per film.
+
+- **MAP3194** (near-square ~8999×9133, well-exposed) — **CONVERGED**. Recentred
+  fractions + a **tight per-label LEFT window (half 110)** reject a false bright
+  column over the dark vegetated left side. L–R 7596 ± 4.3 px (0.13 %), T–B
+  7611 ± 1.3 px, angle 89.871° ± 0.014° (~0.13° off-square, systematic like the
+  Session-10 MAP set). Left score 0.30 (faint over vegetation; geometry
+  authoritative). 0 outlier frames.
+- **MAP1716** (portrait 12236×14616, **under-exposed** median 16–41, grainy,
+  bottom data strip → image mid-height ≈ 0.44 of the TIFF) — **PARKED / blocker**.
+  Marks located on the right fiducials (long-arm coord tight, top_x std 16 px)
+  but each opposing distance needs the **short-arm junction coordinate**, which is
+  below the grain/under-exposure noise floor (**±40 px even by eye**). Three
+  methods all leave opposing-distance spread ~100–400 px vs MAP3194's 1–4 px.
+  Same root cause as MAP451 (under-exposed 8-bit MAP) but at n=5 → intrinsic mark
+  faintness, not sample size. Recorded in `BLOCKERS.md`.
+
+### Lesson for Session 20
+- **For the MAP mid-side long-cross layout, exposure is the make-or-break
+  variable, not aspect/scale.** The reliable coordinate is the LONG arm
+  (perpendicular to the edge, ∥ to the frame edge); but every opposing DISTANCE is
+  dominated by the faint SHORT-arm junction coordinate. On a well-exposed MAP scan
+  that short arm localises to ~1 px (MAP3194, Session-10 MAP); on an under-exposed
+  one it drops below the noise floor and the film is unvalidatable (MAP1716,
+  MAP451). Also: watch for a **bottom data strip** on portrait MAP scans — it
+  shifts the image mid-height off 0.50 and puts a `bottom` fraction into the lens
+  plate.
