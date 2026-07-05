@@ -862,3 +862,46 @@ channel. The existing pipeline handled the largest frames unchanged.
   the colour / 16-bit-RGB / long-cross / mid-side-only formats forced. Phase 2
   detection is complete; only SVY (deferred) and the two under-exposed MAP
   blockers remain open, both needing a human/more data.
+
+## Session 21 (2026-07-05) — SVY revisited (the deferred Session 11 set)
+
+Picked up the SVY set that Session 11 skipped as "too hard". Characterized all
+three films from scratch (a family/number prefix implies nothing): they are
+**three cameras, not one**.
+
+### SVY1358 — CONVERGED (8-bit 15104², 8-mark reseau-`+`)
+A completely different camera from SVY306/447: 8 thin **dark `+` crosses**
+(4 corner + 4 mid-side) printed into the exposed image. Detector
+`scripts/build_svy1358.py`: black-hat + **synthetic-`+` NCC** (a junction matched
+filter — robust to the straight film-rebate edge that makes column/row
+line-projection lock onto the rebate, the failure I hit first), windows
+**anchored to the per-mark local content boundary + fixed inset** (corner ~395 px,
+mid ~195 px) so a tilted/mis-framed scan can't swallow the rebate, and a
+**two-stage** pass (bottom/left/right edges anchored; top row **mirror-predicted
+across the reliable L–R axis** because the top rebate is thin/absent here).
+Result: mid-side square L–R 13855.1±5.2, T–B 13857.4±3.1, **angle 89.997°±0.002°**;
+corner diagonals 19057/19038±~5 px (4/5 frames); **mid-vs-corner principal-point
+agreement 0.80 px mean / 1.02 px max**. Frame 5133 corners rejected (dark `+` on
+black forest canopy — a physical dropout, mids carry the PP).
+
+### SVY306 + SVY447 — CHARACTERIZED, PARTIAL (16-bit ~20150×19580)
+Same camera as each other: **4-mark mid-side-only, dark rebate tabs** (stepped
+keystone spikes protruding inward — CAB2004 tab family, INVERTED polarity), **no
+corner marks**. Detector `scripts/build_svy306.py` (boundary-protrusion apex,
+run-length rule): **T–B axis reliable** (SVY306 19533±56, SVY447 18043±38; SVY447
+pp_x≈10075 ≈ frame centre → a consistent PP axis), **L–R unstable on ~2/5 frames**
+(flat/stepped left/right tab inner edge slides + near-edge canopy spoofs the
+boundary depth). **Not converged — parked at PARTIAL.** Next step:
+per-position **native tab-chip NCC** (CAB2004 method), seeded from SVY447
+frame5027. See `workspace/hap_eval_SVY306/characterization.md`.
+
+### Reusable findings
+- **`+`-NCC beats line-projection near a rebate edge:** a `+`-shaped matched
+  filter responds to the arm junction, so it ignores the long straight rebate
+  line that out-votes a short cross arm in a column/row sum.
+- **Boundary-anchored + mirror-predicted windows** handle a tilted scan with an
+  asymmetric (thin-top) rebate: anchor to the reliable edges, predict the
+  unreliable edge from rigid geometry.
+- **Flat-edged tabs need shape matching, not extreme-point picking** — a tab with
+  a flat inner edge has no unique apex, so an extreme-point detector slides along
+  it; use a per-position chip NCC.
