@@ -153,10 +153,18 @@ window/mark localization where the pipeline allows.
       Frame 5133 corners rejected (dark `+` on black forest canopy — physical
       dropout); its 4 mid-sides carry the PP. See
       `workspace/hap_eval_SVY1358/characterization.md`.
-- [ ] **SVY306 + SVY447** still TODO — 16-bit ~20150×19580, DARK notch/tab
-      mid-side marks (stepped keystone protrusions from the rebate), chamfered
-      corners with no cross (frame-number handwriting only), thick inset image
-      boundary. Harder; characterize separately. Do NOT reuse the SVY1358
+- [~] **SVY306 + SVY447 CHARACTERIZED, PARTIAL detection** (2026-07-05). Both
+      are the **same camera**: 16-bit, ~20150×19580, **4-mark MID-SIDE-ONLY**,
+      **dark rebate tabs** (stepped keystone spikes protruding inward, apex
+      toward centre — CAB2004 tab family but INVERTED polarity), **no corner
+      marks** (frame-number handwriting only). Detector `scripts/build_svy306.py`
+      (boundary-protrusion apex, run-length rule): **T–B axis reliable** (SVY306
+      19533±56, SVY447 18043±38; SVY447 pp_x≈10075≈frame-centre → a consistent
+      PP axis), **L–R unstable on ~2/5 frames** (flat/stepped left/right tab
+      inner edge slides + near-edge canopy spoofs the boundary). **Not converged
+      — parked at PARTIAL.** Next: per-position **native tab-chip NCC** (CAB2004
+      method), seeded from SVY447 frame5027. See
+      `workspace/hap_eval_SVY306/characterization.md`. Do NOT reuse the SVY1358
       `+`-cross template.
 
 ## Session 13 — CAC extras (CAC2635 + CAC8719, 5 + 5 frames)
