@@ -318,7 +318,7 @@ window/mark localization where the pipeline allows.
 
 ## Session 20 — Phase 2 report (single report, all sets)
 
-- [ ] Write `docs/hap-frames-fiducial-report-phase2.md` (same structure as
+- [x] Write `docs/hap-frames-fiducial-report-phase2.md` (same structure as
       Session 5: per-set characteristics, iteration narrative, metrics tables +
       QC plots, problem frames, process assessment) across **every set in this
       phase** — AUSC, CAC60, CAG67, CAGC, MAP (Sessions 6–10), plus the

@@ -855,3 +855,10 @@ channel. The existing pipeline handled the largest frames unchanged.
 - Left-shifted constellation recurs (S113/SOC305/SOC694): the instrument-dial
   cluster on the left margin pushes the left-side marks inboard, so naive mirror
   fractions miss them — always locate by whole-frame matched-filter scan first.
+
+- Session 20: wrote `docs/hap-frames-fiducial-report-phase2.md` — rolls up all 16
+  converged Phase-2 films (10 distinct cameras, ~476 detections), the SVY
+  deferral, and the MAP451/MAP1716 blockers; records the 9 guideline amendments
+  the colour / 16-bit-RGB / long-cross / mid-side-only formats forced. Phase 2
+  detection is complete; only SVY (deferred) and the two under-exposed MAP
+  blockers remain open, both needing a human/more data.
