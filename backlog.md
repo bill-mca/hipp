@@ -137,14 +137,27 @@ window/mark localization where the pipeline allows.
       needs more MAP451 frames. Added a `dark_cross_projection` method (located
       3/4 MAP451 marks) for when they arrive / for Session 17's 8-bit MAPs.
 
-## Session 11 — SVY (SVY306 + SVY447 + SVY1358, 5 + 5 + 5 frames) — SKIPPED (deferred)
+## Session 11 — SVY (SVY306 + SVY447 + SVY1358, 5 + 5 + 5 frames) — REVISITED
 
-- [~] **SKIPPED for now** (2026-07-04): these frames are judged too hard to be
-      worth the effort at this stage. Revisit after we've kicked some goals on
-      easier sets. Do not attempt in the normal session order.
-- [ ] Full pipeline. SVY306/447 are 16-bit ~20150×19580; **SVY1358 is 8-bit
-      15104²** and may be a different camera — characterize it separately and do
-      not assume one SVY template covers all three.
+- [x] **SVY1358 CONVERGED** (2026-07-05). Confirmed a **different camera** from
+      SVY306/447: an **8-mark reseau-`+`** film (4 corner + 4 mid-side thin DARK
+      `+` crosses printed into the image), 8-bit 15104². Detector
+      `scripts/build_svy1358.py`: black-hat + **synthetic-`+` NCC** (junction
+      matched filter — robust to the rebate edge that defeats line-projection),
+      windows **anchored to the local content boundary + fixed inset** (corner
+      ~395 px, mid ~195 px), **two-stage** (bottom/left/right anchored; top row
+      mirror-predicted across the L–R axis, since the top rebate is thin/absent
+      on this tilted scan). Result: mid-side square L–R 13855.1±5.2, T–B
+      13857.4±3.1, **angle 89.997°±0.002°**; corner diagonals 19057/19038±~5 px
+      (4/5 frames); **mid-vs-corner PP agreement 0.80 px mean, 1.02 px max**.
+      Frame 5133 corners rejected (dark `+` on black forest canopy — physical
+      dropout); its 4 mid-sides carry the PP. See
+      `workspace/hap_eval_SVY1358/characterization.md`.
+- [ ] **SVY306 + SVY447** still TODO — 16-bit ~20150×19580, DARK notch/tab
+      mid-side marks (stepped keystone protrusions from the rebate), chamfered
+      corners with no cross (frame-number handwriting only), thick inset image
+      boundary. Harder; characterize separately. Do NOT reuse the SVY1358
+      `+`-cross template.
 
 ## Session 13 — CAC extras (CAC2635 + CAC8719, 5 + 5 frames)
 
