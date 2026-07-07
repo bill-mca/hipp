@@ -171,3 +171,7 @@ Executed locally (nothing pushed — pending review):
 5. This branch is now the archive. Old `fiducial-studio` /
    `claude/fiducial-web-studio` / `agentic` branches left in place here
    until the new repos are reviewed and pushed.
+
+**Update (2026-07-07, later):** `hap-geometry` renamed to `agentic-hipp` and
+published at https://github.com/bill-mca/agentic-hipp (local checkout
+`~/repos/agentic-hipp`).

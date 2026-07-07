@@ -6,7 +6,7 @@
 > out per [RESTRUCTURE.md](./RESTRUCTURE.md). This repo is now an archive plus
 > a plain fork of upstream (no upstream lines were ever changed):
 >
-> - **hap-geometry** — the agentic toolkit (`scripts/` → `src/hap/`), solved
+> - **[agentic-hipp](https://github.com/bill-mca/agentic-hipp)** (né hap-geometry) — the agentic toolkit (`scripts/` → `src/hap/`), solved
 >   cameras (`workspace/hap_eval_*` → `cohorts/`, recipes only), docs, and the
 >   Ralph loop. Fresh history; `hipp` pinned as a git dependency.
 > - **fiducial-studio** — the web app + CLI eval toolkit, extracted from the
@@ -14,7 +14,7 @@
 >
 > The `GA-hap` branch is preserved as the archive of the sessions that
 > produced the cohorts (`progress.md`). Root `fiducial_templates/` was
-> absorbed into `hap-geometry/cohorts/`.
+> absorbed into `agentic-hipp/cohorts/`.
 
 ### Features
 
@@ -38,7 +38,7 @@
 
 ### Outputs
 
-Templates and detection recipes for many common camera types used in Geoscience Australia's aerial imagery campaigns now live in **hap-geometry**'s `cohorts/` directory (formerly `./fiducial_templates` here).
+Templates and detection recipes for many common camera types used in Geoscience Australia's aerial imagery campaigns now live in [**agentic-hipp**](https://github.com/bill-mca/agentic-hipp)'s `cohorts/` directory (formerly `./fiducial_templates` here).
 
 ### Examples
 
