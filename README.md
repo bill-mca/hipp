@@ -1,6 +1,20 @@
 # Historical Image Pre-Processing
 
-> **Fork notice:** this is a fork of [friedrichknuth/hipp](https://github.com/friedrichknuth/hipp) by Knuth _et al._ (see [References](#references)). We're extending it to experiment with using agents to automate solving internal geometry (fiducial detection, restitution) for Australian HAP (Historical Aerial Photography) imagery.
+> **Fork notice:** this is a fork of [friedrichknuth/hipp](https://github.com/friedrichknuth/hipp) by Knuth _et al._ (see [References](#references)). It hosted an experiment in using agents to automate solving internal geometry (fiducial detection, restitution) for Australian HAP (Historical Aerial Photography) imagery.
+
+> **Repo split (2026-07-07):** that experiment outgrew the fork and was split
+> out per [RESTRUCTURE.md](./RESTRUCTURE.md). This repo is now an archive plus
+> a plain fork of upstream (no upstream lines were ever changed):
+>
+> - **hap-geometry** — the agentic toolkit (`scripts/` → `src/hap/`), solved
+>   cameras (`workspace/hap_eval_*` → `cohorts/`, recipes only), docs, and the
+>   Ralph loop. Fresh history; `hipp` pinned as a git dependency.
+> - **fiducial-studio** — the web app + CLI eval toolkit, extracted from the
+>   `fiducial-studio` / `agentic` branches with path-filtered history.
+>
+> The `GA-hap` branch is preserved as the archive of the sessions that
+> produced the cohorts (`progress.md`). Root `fiducial_templates/` was
+> absorbed into `hap-geometry/cohorts/`.
 
 ### Features
 
@@ -24,7 +38,7 @@
 
 ### Outputs
 
-This repo includes OpenCV templates for matching fiducials for many common camera types used in Geoscience Australia's aerial imagery campaigns. See [`fiducial_templates`](./fiducial_templates).
+Templates and detection recipes for many common camera types used in Geoscience Australia's aerial imagery campaigns now live in **hap-geometry**'s `cohorts/` directory (formerly `./fiducial_templates` here).
 
 ### Examples
 

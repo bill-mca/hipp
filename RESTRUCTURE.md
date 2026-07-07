@@ -150,3 +150,24 @@ forever. The full split is recommended.
 4. Retire root `fiducial_templates/` after confirming `cohorts/` supersedes it.
 5. Leave this repo as archive/fork; update its README to point at the new
    repos.
+
+## Execution note (2026-07-07)
+
+Executed locally (nothing pushed — pending review):
+
+1. `fidstudio` extracted to `~/repos/fiducial-studio` via `git filter-repo`
+   (paths `fidstudio/`, `scripts/`, `image_urls.txt`,
+   `hipp-new-imageset-runbook.md`). Branches: `main` (from
+   `fiducial-studio`, public-safe) and `agentic` (main + private inputs,
+   Gitea-only). The 17 GB of runtime data (cache, workspace, node_modules)
+   was moved into the new checkout (gitignored); the directory here is gone.
+2. `hap-geometry` created at `~/repos/hap-geometry` with fresh history:
+   `src/hap/` package + console scripts, 24 cohorts migrated (recipes only,
+   QC PNGs left behind), docs, ops. Config paths rewritten to the new layout.
+3. Verified end-to-end: `uv pip install -e .` then
+   `hap-fiducials` → `hap-qc` → `hap-qc-visual` on CAC80 (3 frames).
+4. Root `fiducial_templates/` retired — TIFs byte-identical in cohorts,
+   manifests copied over.
+5. This branch is now the archive. Old `fiducial-studio` /
+   `claude/fiducial-web-studio` / `agentic` branches left in place here
+   until the new repos are reviewed and pushed.
