@@ -137,5 +137,20 @@ workspace/hap_eval_*/qc/closeups/
 
 # Per-session exploration scratch (crops/overviews) + top-level scratch scripts
 workspace/hap_eval_*/qc/explore/
+workspace/hap_eval_*/explore/
 workspace/*.py
 workspace/*.ipynb
+
+# Local input cache — source of truth is ~/hap-frames/ (see PROMPT.md)
+workspace/input_data/
+
+# Regenerable preview renders / top-level scratch QC crops
+workspace/preview_out/
+workspace/qc/
+
+# Fiducial Studio — tracked on agentic / claude/fiducial-web-studio, not master
+fidstudio/
+
+# Claude Code local state
+.claude/
+PROMPT.md~
