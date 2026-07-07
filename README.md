@@ -1,4 +1,7 @@
 # Historical Image Pre-Processing
+
+> **Fork notice:** this is a fork of [friedrichknuth/hipp](https://github.com/friedrichknuth/hipp) by Knuth et al. (see [References](#references)). We're extending it to experiment with using agents to automate solving internal geometry (fiducial detection, restitution) for HAP (Historical Aerial Photography) imagery.
+
 Library to pre-process scanned historical images for Structure from Motion (SfM) surface reconstruction and photogrammetric analysis. 
 [![DOI](https://zenodo.org/badge/287390486.svg)](https://zenodo.org/badge/latestdoi/287390486)
 
