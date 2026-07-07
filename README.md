@@ -1,33 +1,20 @@
 # Historical Image Pre-Processing
 
-> **Fork notice:** this is a fork of [friedrichknuth/hipp](https://github.com/friedrichknuth/hipp) by Knuth et al. (see [References](#references)). We're extending it to experiment with using agents to automate solving internal geometry (fiducial detection, restitution) for HAP (Historical Aerial Photography) imagery.
-
-Library to pre-process scanned historical images for Structure from Motion (SfM) surface reconstruction and photogrammetric analysis. 
-[![DOI](https://zenodo.org/badge/287390486.svg)](https://zenodo.org/badge/latestdoi/287390486)
-
+> **Fork notice:** this is a fork of [friedrichknuth/hipp](https://github.com/friedrichknuth/hipp) by Knuth _et al._ (see [References](#references)). We're extending it to experiment with using agents to automate solving internal geometry (fiducial detection, restitution) for Australian HAP (Historical Aerial Photography) imagery.
 
 ### Features
 
-#### Data Query and Download
-- Download imagery from historical image archives 
-- Supported archives:
-  - North American Glacier Photography (NAGAP)
-  - USGS Earth Explorer
-
 #### Fiducial Marker Detection 
-- Built-in application to create fiducial marker templates
-- OpenCV template matching to detect fiducial marker coordinates
-- Fiducial markers are detected at sub-pixel precision
-- Can detect 4 midside and/or 4 corner fiducials
-- Replaces poor matches with np.nan based on threshold
-- Computes estimated principal point
-- Quality Control
-  - Outputs window image around detected fiducial marker for visual verification
-  - Creates qc plots for fiducial coordinates and intersection angles before and after affine transformation
+- OpenCV template matching to detect fiducial marker coordinates.
+- Templates provided for common camera's in the [Geoscience Australia collection](https://aerialphotography-geoscience-au.hub.arcgis.com/).
+- Focusses on using agents to solve internal geometry.
+- Fiducial markers are detected at sub-pixel precision.
+- Can detect 4 midside and/or 4 corner fiducials.
+- Computes estimated principal point.
+- Quality Control:
+  - Outputs window image around detected fiducial marker for visual verification.
+  - Creates qc plots for fiducial coordinates and intersection angles before and after affine transformation.
   
-#### Fiducial Marker Proxy Detection 
-- Routines to detect proxy for midside fiducial markers, when actual fiducial markers are cropped out of image frame
-
 #### Image Restitution 
 - Computes affine transform between calibrated (true) fiducial marker coordinates and detected coordinates
 - Affine transforms images
@@ -35,10 +22,18 @@ Library to pre-process scanned historical images for Structure from Motion (SfM)
 - Crops images about principal point to standard size
 - Contrast Limited Adaptive Historgram Equalization (CLAHE) to improve match point detection during SfM processing
 
+### Outputs
+
+This repo includes OpenCV templates for matching fiducials for many common camera types used in Geoscience Australia's aerial imagery campaigns. See [`fiducial_templates`](./fiducial_templates).
+
 ### Examples
-See [notebooks](./examples/) for processing examples.
+
+__TO DO__ Create examples of the agentic workflow
 
 ### Installation
+
+__TO DO__ Consider moving to UV for package management
+
 ```
 $ git clone https://github.com/friedrichknuth/hipp.git
 $ cd ./hipp
